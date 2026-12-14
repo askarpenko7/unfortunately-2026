@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unfortunately, 2026</title>
+<meta name="claude:search" content="Job-search year in review as interactive stories in four themes (Classic, Swiss Poster, Avant-Garde, Career Boy 89) with random default style and live real-time theme switcher. Company names hide in 3 states, any card exports as a 1080 by 1920 PNG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@600;700&family=PT+Mono&family=Press+Start+2P&family=Sofia+Sans+Extra+Condensed:wght@900&family=Sofia+Sans:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#141413;--paper:#f5f2ea;--stage:#181816}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--stage);color:var(--paper);font:500 16px/1.4 "Golos Text","Sofia Sans",system-ui,sans-serif;transition:background .45s ease;overflow:hidden}
+main{height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center;gap:12px;padding:12px 0 14px}
+#row{--cw:min(100vw - 24px,(100dvh - 146px)*9/16);display:flex;align-items:center;justify-content:center;gap:28px;width:100%}
+#card{position:relative;flex:none;width:var(--cw);aspect-ratio:9/16;border-radius:18px;box-shadow:0 26px 76px rgb(0 0 0/.56),0 0 0 1px rgb(255 255 255/.12)}
+canvas{display:block;width:100%;height:100%;border-radius:18px}
+#main{cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.side{flex:none;width:min((100vw - var(--cw) - 112px)/2,var(--cw)*.7);aspect-ratio:9/16;padding:0;border:0;border-radius:18px;background:none;cursor:pointer;opacity:.48;transition:opacity .22s,transform .22s}
+.side:hover{opacity:.82;transform:scale(1.02)}.side[hidden]{display:block;visibility:hidden}
+@media(max-width:859px),(max-aspect-ratio:9/10){.side,.side[hidden]{display:none}}
+#bars{position:absolute;inset:12px 14px auto;display:flex;gap:5px;pointer-events:none;z-index:4}
+#bars i{flex:1;height:4px;border-radius:4px;background:rgb(255 255 255/.28);overflow:hidden;box-shadow:0 1px 3px rgb(0 0 0/.35)}
+#bars b{display:block;height:100%;width:100%;background:#fff;transform-origin:0 0;transform:scaleX(0)}
+[dir=rtl] #bars b{transform-origin:100% 0}
+#play{position:absolute;top:20px;inset-inline-end:6px;width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;z-index:5}
+#play svg{filter:drop-shadow(0 1px 3px rgb(0 0 0/.65))}
+#tools{display:grid;gap:7px;justify-items:center;width:min(100vw - 24px,600px)}
+#acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:24px;border:1.5px solid rgb(245 242 234/.35);background:rgb(255 255 255/.08);color:var(--paper);font:700 14px/1.1 "Golos Text","Sofia Sans",system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s,transform .15s;white-space:nowrap}
+.btn:hover{background:rgb(255 255 255/.18);border-color:rgb(245 242 234/.62)}
+.btn:active{transform:scale(.97)}
+.btn.fill,.btn[data-lv="2"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.fill:hover{background:#fff}
+.btn[data-lv="1"]{background:rgb(245 242 234/.22);border-color:var(--paper)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #ffd02e;outline-offset:3px}
+#note{min-height:24px;display:flex;align-items:center;justify-content:center;gap:4px 10px;font-size:13px;opacity:.82;text-align:center}
+dialog{width:min(100vw - 32px,390px);border:0;border-radius:22px;padding:24px;background:var(--paper);color:var(--ink);box-shadow:0 30px 90px rgb(0 0 0/.7)}
+dialog::backdrop{background:rgb(14 14 13/.66);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 8px;font:700 32px/1.0 "Oswald","Arial Narrow",sans-serif;text-transform:uppercase}
+dialog p{margin:0 0 18px;font-size:14px;line-height:1.45;opacity:.82}
+dialog .btn{width:100%;margin-top:9px;border-color:var(--ink);color:var(--ink);background:none}
+dialog .btn:hover{background:rgb(20 20 19/.08)}
+dialog .btn.fill{background:var(--ink);color:var(--paper)}
+dialog .btn.fill:hover{background:#000}
+</style>
+</head>
+<body>
+<main>
+  <div id="row">
+    <button class="side" id="prev" data-l="prev"><canvas width="540" height="960"></canvas></button>
+    <div id="card">
+      <canvas id="main" width="1080" height="1920" role="img"></canvas>
+      <div id="bars"></div>
+      <button id="play"></button>
+    </div>
+    <button class="side" id="next" data-l="next"><canvas width="540" height="960"></canvas></button>
+  </div>
+  <div id="tools">
+    <div id="acts">
+      <button class="btn" id="anon" data-lv="0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+        <span></span>
+      </button>
+      <button class="btn" id="style" data-l="style">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span></span>
+      </button>
+      <button class="btn fill" id="share">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V2M5.5 6 10 1.8 14.5 6M3 11v5.5A1.5 1.5 0 0 0 4.5 18h11a1.5 1.5 0 0 0 1.5-1.5V11"/></svg>
+        <span data-t="share"></span>
+      </button>
+    </div>
+    <div id="note"><span id="msg" role="status"></span></div>
+  </div>
+</main>
+
+<dialog id="ask" aria-labelledby="askh">
+  <h2 id="askh" data-t="askTitle"></h2>
+  <p data-t="askText"></p>
+  <button class="btn fill" id="askall" data-t="askHideAll"></button>
+  <button class="btn" id="askhide" data-t="askHide"></button>
+  <button class="btn" id="askshow" data-t="askShow"></button>
+</dialog>
+
+<script>
+{
+/* ---------- texts: English by default; page.py inserts translation from lang/ ---------- */
+const T = /*TEXT:START*/{
+  "lang": "en",
+  "no": "NO",
+  "quote": "“{s}”",
+  "named": "{name}, {apps}",
+  "apps": { "one": "{n} application", "other": "{n} applications" },
+  "rejections": { "one": "{n} rejection", "other": "{n} rejections" },
+  "intro": {
+    "hello": ["Alright,", "{name},", "let’s go!"],
+    "perYear": { "one": "application this year", "other": "applications this year" },
+    "answers": "Here’s what they said"
+  },
+  "track": {
+    "title": "Song of the Year",
+    "side": "Side B",
+    "mail": "Re: Your application",
+    "plays": { "one": "{n} play, still stuck in your head", "other": "{n} plays, all on repeat" }
+  },
+  "translate": { "title": ["How to speak", "Recruiter"], "book": "Dictionary" },
+  "artist": {
+    "title": "Artist of the Year",
+    "rejections": { "one": "{n} rejection this year. It’s getting serious", "other": "{n} rejections this year. It’s getting serious" }
+  },
+  "ghost": {
+    "share": "of applications got no reply",
+    "bubble": "We’ll be in touch",
+    "desk": "Recruiter",
+    "lost": { "one": "{n} application vanished into thin air", "other": "{n} applications vanished into thin air" }
+  },
+  "noreply": {
+    "title": ["Closest", "relationship"],
+    "you": "you",
+    "bubble": "Do not reply to this email",
+    "letters": { "one": "{n} email this year", "other": "{n} emails this year" },
+    "never": "And you can’t reply to a single one"
+  },
+  "linkedin": {
+    "title": "LinkedIn",
+    "badge": "Open to Work",
+    "bubble": "Quick 15-min chat?",
+    "applied": "LinkedIn applications",
+    "easy": "Easy Apply: {n}",
+    "outreach": "Recruiter messages",
+    "inmails": "InMails: {n}",
+    "ghosted": "Ghosted in chats",
+    "deduped": "Plus {n} duplicate emails cleaned",
+    "fallback": "And still asked to fill out a form on their site"
+  },
+  "series": {
+    "title": "Series of the Year",
+    "episodes": { "one": "{n} episode", "other": "{n} episodes" },
+    "days": { "one": "{n} day", "other": "{n} days" },
+    "span": "{episodes}, {days}",
+    "studio": "Produced by:",
+    "finale": "Not renewed for season two"
+  },
+  "bingo": { "title": "Rejection Bingo", "shout": "Bingo!", "score": "{n} out of {total}. And you?" },
+  "receipt": {
+    "title": "Year Total",
+    "sub": "receipt for one job hunt",
+    "applied": "Applications",
+    "silent": "Silence",
+    "rejected": "Rejections",
+    "pending": "Still thinking",
+    "interviews": "Interview invites",
+    "viaLinkedin": "Via LinkedIn",
+    "fastest": "Fastest rejection",
+    "longest": "Longest rejection",
+    "offers": "Offers",
+    "noOffers": "Renewed for {year}",
+    "oneOffer": "One is enough",
+    "manyOffers": "Spoilt for choice",
+    "archetype": "Your archetype"
+  },
+  "ui": {
+    "prev": "Previous card",
+    "next": "Next card",
+    "pause": "Pause",
+    "play": "Play",
+    "hide": "Hide names",
+    "hideAll": "Hide completely",
+    "show": "Show names",
+    "style": "Style",
+    "share": "Share",
+    "askTitle": "This card shows company names",
+    "askText": "Everyone you show the picture to will see them. Two letters are often enough to guess.",
+    "askHide": "Keep first and last letters",
+    "askHideAll": "Hide completely",
+    "askShow": "Leave as is",
+    "demo": "Data and companies are made up",
+    "real": "Company names are real",
+    "partly": "Still easy to guess",
+    "full": "Names are fully hidden",
+    "saved": "Picture saved to downloads",
+    "hidden": "No names here, hidden on the other cards",
+    "shown": "Names are visible again",
+    "secret": "name hidden"
+  }
+}/*TEXT:END*/;
+
+/* ---------- data: demo by default; page.py inserts real data between marks ---------- */
+const DATA = /*DATA:START*/{
+  "demo": true,
+  "name": "Sam",
+  "year": 2026,
+  "applied": 214,
+  "silent": 133,
+  "rejected": 62,
+  "pending": 18,
+  "offers": 1,
+  "interviews": 23,
+  "track": { "lines": ["“Unfortunately,", "we’ve decided to move on", "with other candidates”"], "plays": 47, "note": "64× “move forward”, 51× “best of luck”" },
+  "top": [["capy", 6], ["goat", 4], ["pixel", 3], ["sons", 3], ["juns", 2]],
+  "topNote": "CapyBank handed out 6 rejections in a single year",
+  "fastest": { "id": "pixel", "value": "4 min", "note": "at 3:12 am" },
+  "longest": { "id": "sons", "value": "187 days", "note": "no rush" },
+  "archetype": ["Perpetual", "applicant"],
+  "translate": [
+    ["You’re a very strong candidate", "But", 21],
+    ["This was not an easy decision", "It took 4 minutes", 17],
+    ["We’ll keep your resume on file", "File last opened in 2019", 38]
+  ],
+  "ghostNote": "9 companies went silent after interviews",
+  "noreply": 87,
+  "linkedin": { "applied": 48, "easyApply": 34, "outreach": 29, "inmails": 14, "ghosted": 19, "deduped": 16, "quote": "“I came across your profile”", "note": "Still had to re-type the resume on their site" },
+  "series": { "id": "capy", "days": 71, "review": ["“A wasted", "April”", "— your calendar"], "episodes": [
+    ["Quick 15-minute chat", "Mar 3"], ["Take-home for one evening", "Mar 11"], ["Technical", "Apr 2"]
+  ], "finale": "Not renewed for season two" },
+  "bingo": [
+    ["Unfortunately", 1], ["High volume of applicants", 1], ["Let’s stay in touch", 1],
+    ["Dear candidate!", 1], ["An honest reason", 0], ["Role put on hold", 1],
+    ["Rejected on a Sunday", 0], ["Overqualified", 1], ["Rejected by voice note", 0]
+  ],
+  "companies": {
+    "capy": "CapyBank", "goat": "Synergy Goat AI", "pixel": "Pixelburg", "sons": "Data & Sons", "juns": "Two Juniors"
+  }
+}/*DATA:END*/;
+
+/* ---------- initial theme: page.py picks randomly among classic / swiss / avantgarde / careerboy ---------- */
+const INITIAL_THEME = /*THEME:START*/"random"/*THEME:END*/;
+
+/* ---------- shared core ---------- */
+const $ = id => document.getElementById(id);
+const SCRIPT = new Intl.Locale(T.lang).maximize().script;
+const RTL = ['Arab', 'Hebr', 'Syrc', 'Thaa', 'Nkoo', 'Adlm'].includes(SCRIPT);
+const NOTO = { Jpan: 'JP', Kore: 'KR', Hans: 'SC', Hant: 'TC', Arab: 'Arabic', Hebr: 'Hebrew', Deva: 'Devanagari', Thai: 'Thai', Beng: 'Bengali', Taml: 'Tamil', Telu: 'Telugu', Gujr: 'Gujarati', Guru: 'Gurmukhi', Knda: 'Kannada', Mlym: 'Malayalam', Sinh: 'Sinhala', Geor: 'Georgian', Armn: 'Armenian', Khmr: 'Khmer', Laoo: 'Lao', Mymr: 'Myanmar', Ethi: 'Ethiopic' };
+const viet = T.lang.split('-')[0] === 'vi';
+const extra = viet ? 'Noto Sans' : NOTO[SCRIPT] && `Noto Sans ${NOTO[SCRIPT]}`;
+const EN = T.lang.split('-')[0] !== 'ru';
+const S = (ru, en) => EN ? en : ru;
+function pluralRu(n, one, few, many) {
+  const m10 = Math.abs(n) % 10, m100 = Math.abs(n) % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+}
+const pl = (n, r1, r2, r5, e1, e2) => EN ? (Math.abs(n) === 1 ? e1 : e2) : pluralRu(n, r1, r2, r5);
+const num = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+const TAU = Math.PI * 2, W = 1080, H = 1920, SETTLED = 2.4, LEN = 8.5;
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, d) => cl((t - a) / d);
+const out = p => 1 - Math.pow(1 - cl(p), 3);
+const io = p => { const u = cl(p); return u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; };
+const back = p => { const u = cl(p); return u <= 0 ? 0 : 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2); };
+const mix = (a, b, p) => a + (b - a) * cl(p);
+const rnd = n => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+
+let x, now = 0, still = false, mirror = false, hits = [], fx = [];
+const hid = {};
+for (const k in DATA.companies) hid[k] = { lv: 0, from: 0, t: -99 };
+const level = ids => ids.length ? Math.min(...ids.map(k => hid[k].lv)) : 0;
+
+const at = (px, py, r, s, fn) => { x.save(); x.translate(px, py); x.rotate(r); x.scale(s, s); fn(); x.restore(); };
+const rr = (a, b, w, h, r, c) => { x.beginPath(); x.roundRect(a, b, w, h, r); x.fillStyle = c; x.fill(); };
+const disc = (a, b, r, c) => { x.beginPath(); x.arc(a, b, Math.max(0, r), 0, TAU); x.fillStyle = c; x.fill(); };
+const poly = (pts, col) => { x.beginPath(); pts.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.fillStyle = col; x.fill(); };
+
+function mask(name) {
+  const outArr = [];
+  for (const word of String(name).split(/(\s+)/)) {
+    if (/^\s+$/.test(word)) { for (const ch of word) outArr.push(ch); continue; }
+    const chars = [...word];
+    if (chars.length <= 2) { for (const ch of chars) outArr.push(null); }
+    else { chars.forEach((ch, idx) => outArr.push(idx === 0 || idx === chars.length - 1 ? ch : null)); }
+  }
+  return outArr;
+}
+
+function text(s, a, b, font, color, align = 'left') {
+  x.font = font; x.fillStyle = color; x.textAlign = align; x.textBaseline = 'alphabetic';
+  if (!mirror) { x.fillText(String(s), a, b); return; }
+  x.save(); x.translate(a, b); x.scale(-1, 1);
+  x.textAlign = { left: 'right', right: 'left' }[align] ?? align;
+  x.fillText(String(s), 0, 0); x.restore();
+}
+
+function fit(s, maxW, size, fontFn) {
+  let z = size;
+  const str = String(s);
+  while (z > 10) {
+    x.font = fontFn(z);
+    if (x.measureText(str).width <= maxW) return z;
+    z -= 2;
+  }
+  return 10;
+}
+
+function put(s, a, b, fontFn, size, maxW, color, align = 'left') {
+  const z = fit(s, maxW, size, fontFn);
+  text(s, a, b, fontFn(z), color, align);
+  return z;
+}
+
+function wrap(s, maxW, font) {
+  x.font = font;
+  const words = String(s).split(/\s+/);
+  const lines = [];
+  let curLine = '';
+  for (const w of words) {
+    const test = curLine ? curLine + ' ' + w : w;
+    if (x.measureText(test).width <= maxW || !curLine) curLine = test;
+    else { lines.push(curLine); curLine = w; }
+  }
+  if (curLine) lines.push(curLine);
+  return lines;
+}
+
+/* ---------- 4 themes (isolated closures, zero collisions) ---------- */
+let cards = [];
+
+const THEME_LIST = [
+(() => {
+const C = { ink:'#17120f', paper:'#fff6e6', tomato:'#ff4b2b', yellow:'#ffd02e', blue:'#2b59ff', pink:'#ff9ccb', white:'#ffffff', lilac:'#bba4ff', rasp:'#e3225c', night:'#2b1458', green:'#12b070', li:'#0a66c2' };
+
+/* язык: письменность, направление, числа и формы слов выводятся из кода языка.
+   Sofia Sans знает латиницу, кириллицу и греческий, остальное дорисовывает Noto */
+const fam = (a, z) => [viet && extra, a, !viet && extra, z].filter(Boolean).map(f => `"${f}"`).join();
+const D = s => `900 ${s}px ${fam('Sofia Sans Extra Condensed', 'Arial Narrow')},sans-serif`;
+const B = (s, w = 700) => `${w} ${s}px ${fam('Sofia Sans')},system-ui,sans-serif`, B5 = s => B(s, 500);
+const M = s => `400 ${s}px ${fam('PT Mono', 'Sofia Sans')},monospace`;
+const rules = new Intl.PluralRules(T.lang), nf = o => { const f = new Intl.NumberFormat(T.lang, { numberingSystem: 'latn', ...o }); return n => f.format(n); };
+/* у Noto буквы выше, чем у узкого Sofia Sans: ужимаем, чтобы соседние строки не слипались */
+const K = extra ? .8 : 1;
+const num = nf(), pc = nf({ style: 'percent' }), percent = n => pc(n).replace(/\s/g, '');
+const tr = (s, v = {}) => (typeof s === 'string' ? s : s[rules.select(v.n)] ?? s.other).replace(/\{(\w+)\}/g, (m, k) => typeof v[k] === 'number' ? num(v[k]) : v[k] ?? m);
+const quote = s => tr(T.quote, { s });
+const fit = (s, max, size, f = D) => { x.font = f(size); const w = x.measureText(s).width; return w > max ? size * max / w : size; };
+/* надпись, которая ужимается, если перевод длиннее места */
+const put = (s, a, b, f, size, max, c, al) => text(s, a, b, f(fit(s, max, f === D ? size * K : size, f)), c, al);
+const title = (s, b, size, c) => put(s, 540, b, D, size, 940, c, 'center');
+const brand = c => text(`Unfortunately, ${DATA.year}`, 540, 1812, B(36), c, 'center');
+
+/* ---------- звёзды ---------- */
+function star(a, b, r, rot, c, kind = 0, face = false) {
+  if (r < 1) return;
+  const n = kind === 1 ? 4 : kind === 2 ? 9 : 5, inner = kind === 1 ? .34 : kind === 2 ? .72 : .52;
+  x.save(); x.translate(a, b); x.rotate(rot); x.beginPath();
+  for (let i = 0; i < n * 2; i++) { const q = i * Math.PI / n - Math.PI / 2, l = i % 2 ? r * inner : r; x.lineTo(Math.cos(q) * l, Math.sin(q) * l); }
+  x.closePath(); x.lineJoin = 'round'; x.lineWidth = r * .24; x.strokeStyle = x.fillStyle = c; x.stroke(); x.fill();
+  if (face) {
+    const g = still || calm.matches ? .9 : now * 7;
+    for (const s of [-1, 1]) {
+      disc(s * r * .26, -r * .1, r * .23, C.white);
+      disc(s * r * .26 + Math.cos(g * s) * r * .09, -r * .1 + Math.sin(g * s) * r * .09, r * .11, C.ink);
+    }
+    x.beginPath(); x.ellipse(0, r * .33, r * .13, r * .16, 0, 0, TAU); x.fillStyle = C.ink; x.fill();
+  }
+  x.restore();
+}
+
+/* детерминированный взрыв: разлёт, потом несколько звёзд прилипают к плашке */
+function burst({ a, b, w, pw, ph, u, seed, pal, hide }) {
+  const k = ph / 150, n = Math.round(14 + 20 * k);
+  const slots = [[.02, -.5, .34], [.985, -.42, .5], [.93, .52, .3], [.1, .55, .24]];
+  const f = seg(u, .08, .26);
+  if (f > 0 && f < 1) at(a + w / 2, b, f * .5, 1, () => star(0, 0, Math.min(w * .5, 330) * out(f) * (1 - f * f), f, C.white, 2));
+  for (let i = 0; i < n; i++) {
+    const r = j => rnd(seed * 31 + i * 7 + j), sx = a + w * r(1), sy = b + ph * (r(2) - .5) * .6;
+    const ang = Math.atan2(sy - b, (sx - a - w / 2) * .6) + (r(3) - .5) * 1.5, dist = (170 + 430 * r(4)) * (k * .55 + .45);
+    const p = seg(u, .1, .42), o = out(p), slot = hide && slots[i];
+    let px = sx + Math.cos(ang) * dist * o, py = sy + Math.sin(ang) * dist * o + 130 * p * p * k;
+    let size = (16 + 34 * r(5)) * (k * .5 + .5) * cl(p * 5), rot = (r(6) - .5) * 16 * u;
+    const q = io(seg(u, hide ? .5 : .35, .42));
+    if (slot) { px = mix(px, a + pw * slot[0], q); py = mix(py, b + ph * slot[1], q); size = mix(size, ph * slot[2] * .72, q); rot = mix(rot, (r(7) - .5) * .7, q); }
+    else size *= 1 - q;
+    star(px, py, size, rot, pal[i % pal.length], i < 4 ? 0 : i % 3, i === 1 || i % 6 === 4);
+  }
+}
+
+/* «Pixelburg» → P★★★★★★★g: остаются крайние буквы, пробелы и знаки, на месте остальных null */
+const letters = new Intl.Segmenter(T.lang);
+function mask(name) {
+  const g = [...letters.segment(name)].map(s => s.segment), abc = [...g.keys()].filter(i => /[\p{L}\p{N}]/u.test(g[i]));
+  return g.map((c, i) => !abc.includes(i) || (i === abc[0] && abc.length > 1) || (i === abc.at(-1) && abc.length > 2) ? c : null);
+}
+
+/* упоротые звёзды между крайними буквами; возвращает ширину и рисовалку с центром в нуле */
+function masked(name, size, max, st) {
+  const fn = st.font || D;
+  x.font = fn(100);
+  const cells = mask(name).map(c => [c, c ? x.measureText(c).width + (fn === D ? 14 : 6) : 53]), full = cells.reduce((s, c) => s + c[1], 0), z = Math.min(size, max * 96 / full), w = full * z / 100;
+  if (/[\u0590-\u08ff]/.test(name) !== mirror) cells.reverse();
+  return { w, draw() {
+    let a = -w / 2, n = 0;
+    for (const [c, cw] of cells) {
+      const mid = a + cw * z / 200; a += cw * z / 100;
+      if (c) { text(c, mid, z * .34, fn(z), st.color, 'center'); continue; }
+      const r = j => rnd(name.length * 17 + n * 5 + j), wild = still || calm.matches ? 0 : Math.sin(now * (3 + 3 * r(1)) + n * 2) * .16;
+      star(mid, (r(2) - .5) * z * .16, z * (.24 + .05 * r(3)), (r(4) - .5) * .9 + wild, st.pal[n % st.pal.length], n % 3 === 1 ? 2 : 0, n % 2 === 0); n++;
+    }
+  } };
+}
+
+function plate(a, b, pw, ph, s, st) {
+  at(a + pw / 2, b, -.018, s, () => {
+    rr(-pw / 2 + ph * .06, -ph / 2 + ph * .08, pw, ph, ph * .26, st.shade);
+    rr(-pw / 2, -ph / 2, pw, ph, ph * .26, st.plate);
+    for (let i = 0; i < 5; i++) star((i - 2) * pw * .165, 0, ph * .25, (rnd(i + 3) - .5) * .7, st.pal[i % 4] === st.plate ? st.ink : st.pal[i % 4], i % 2 ? 2 : 0, i % 2 === 0);
+  });
+}
+
+/* название компании: текст, крайние буквы или плашка, между ними взрыв; b — вертикальный центр */
+function company(id, a, b, size, max, pw, ph, st) {
+  const s = hid[id], name = DATA.companies[id], fn = st.font || D, z = fit(name, max, size, fn), m = masked(name, z, max, st);
+  x.font = fn(z); const w = [x.measureText(name).width, m.w, pw];
+  const u = still || calm.matches ? 1 : cl((now - s.t) / (s.lv ? 1.25 : .8));
+  const show = (lv, k, rot = 0) => lv === 2 ? plate(a, b, pw, ph, k, st) : at(a + w[lv] / 2, b, rot, k, lv ? m.draw : () => text(name, 0, z * .34, fn(z), st.color, 'center'));
+  hits.push({ id, a, b: b - ph / 2, w: w[s.lv], h: ph });
+  if (s.lv) { if (u < .12) show(s.from, 1 + u, Math.sin(u * 260) * .03); if (u > .4) show(s.lv, back(seg(u, .4, .3))); }
+  else { if (u < .2) show(s.from, 1 - u * 5); if (u > .15) show(0, back(seg(u, .15, .45))); }
+  if (s.lv === 2 || u < 1) fx.push(() => burst({ a, b, w: w[s.from], pw, ph, u, seed: name.length + b, pal: st.pal, hide: s.lv === 2 }));
+}
+
+function no(a, b, w, rot, p, c) {           /* штамп «нет» */
+  if (p <= 0) return;
+  x.save(); x.globalAlpha = cl(p * 4);
+  at(a, b, rot, mix(2.1, 1, out(cl(p * 1.6))), () => {
+    const h = w * .5; x.strokeStyle = c; x.lineWidth = w * .045;
+    x.beginPath(); x.roundRect(-w / 2, -h / 2, w, h, w * .08); x.stroke();
+    put(T.no, 0, w * .145, D, w * .44, w * .82, c, 'center');
+  });
+  x.restore();
+}
+
+/* призрак, сердце, перенос строк */
+const body = (w, h, c, sh) => {
+  const p = new Path2D(); p.moveTo(-w, h); p.lineTo(-w, -h * .25); p.bezierCurveTo(-w, -h * 1.25, w, -h * 1.25, w, -h * .25); p.lineTo(w, h);
+  for (let i = 0; i < 4; i++) { const a = w - i * w / 2; p.quadraticCurveTo(a - w / 8, h + w * .3, a - w / 4, h); p.quadraticCurveTo(a - w * .375, h - w * .24, a - w / 2, h); }
+  x.fillStyle = c; x.fill(p); x.save(); x.clip(p); x.fillStyle = sh; x.beginPath(); x.ellipse(w * 1.12, h * .1, w * .62, h * 1.5, .1, 0, TAU); x.fill(); x.restore();
+};
+const oval = (a, b, rx, ry, c) => { x.beginPath(); x.ellipse(a, b, rx, ry, 0, 0, TAU); x.fillStyle = c; x.fill(); };
+const eyes = (w, y) => { for (const s of [-1, 1]) oval(s * w * .34 - w * .06, y, w * .1, w * .155, C.ink); };
+const heartPath = w => { const p = new Path2D(), q = (...v) => p.bezierCurveTo(...v.map(n => n * w)); p.moveTo(0, -.25 * w); q(-.07, -.46, -.5, -.5, -.5, -.13); q(-.5, .16, -.14, .3, 0, .48); q(.14, .3, .5, .16, .5, -.13); q(.5, -.5, .07, -.46, 0, -.25); return p; };
+const heart = (w, c) => { x.fillStyle = c; x.fill(heartPath(w)); };
+const waits = () => [[T.receipt.fastest, DATA.fastest], [T.receipt.longest, DATA.longest]].filter(w => w[1]);
+const span = () => tr(T.series.span, { episodes: tr(T.series.episodes, { n: DATA.series.episodes.length }), days: tr(T.series.days, { n: DATA.series.days }) });
+const badge = () => { const apps = tr(T.apps, { n: DATA.applied }); return DATA.name ? tr(T.named, { name: DATA.name, apps }) : apps; };
+const finale = () => DATA.series.finale ?? T.series.finale;
+const moral = () => DATA.offerNote ?? tr(DATA.offers ? DATA.offers > 1 ? T.receipt.manyOffers : T.receipt.oneOffer : T.receipt.noOffers, { year: String(DATA.year + 1) });
+/* перенос строк; где слова не разделяют пробелами, режем по словам из словаря браузера */
+const wrap = (s, max, font) => {
+  x.font = font; const o = [], wide = l => x.measureText(l).width > max;
+  for (const w of s.split(' ')) {
+    const bits = [];
+    if (/[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3040-\u30ff\u3400-\u9fff]/.test(w)) for (const g of new Intl.Segmenter(T.lang, { granularity: 'word' }).segment(w)) { if (bits.length && !g.isWordLike) bits[bits.length - 1] += g.segment; else bits.push(g.segment); } else bits.push(w);
+    bits.forEach((b, i) => { const l = o.length ? o[o.length - 1] + (i ? '' : ' ') + b : b; if (o.length && !wide(l)) o[o.length - 1] = l; else o.push(b); });
+  }
+  return o;
+};
+
+/* ---------- карточки ---------- */
+function buildCards() {
+return [
+{ id: 'intro', ltr: true, bg: C.tomato, stage: '#7a1a0a', names: [], len: 10.5, end: 8.6,
+  label: () => `Unfortunately, ${DATA.year}. ${badge()}`,
+  draw(t) {
+    const CUT1 = 1.75, CUT2 = 4.35;
+    const rays = (c, n, sp) => { for (let i = 0; i < n; i++) { const q = i / n * TAU + t * sp, w = TAU / n / 4; poly([[540, 960], [540 + Math.cos(q - w) * 1500, 960 + Math.sin(q - w) * 1500], [540 + Math.cos(q + w) * 1500, 960 + Math.sin(q + w) * 1500]], c); } };
+
+    /* 1. приветствие: слова влетают с радужным шлейфом */
+    const hello = () => {
+      x.fillStyle = C.tomato; x.fillRect(0, 0, W, H); rays('#f2401f', 14, .5);
+      const L = T.intro.hello.filter(l => DATA.name || !l.includes('{name}')).map(l => tr(l, { name: DATA.name })), y0 = 650 + (3 - L.length) * 200;
+      L.forEach((l, i) => {
+        const p = seg(t, .08 + i * .36, .42); if (!p) return;
+        const z = fit(l, 900, 430 * K), s = 1 + 2.4 * (1 - p) ** 3;
+        x.globalAlpha = cl(p * 5);
+        for (let e = 5; e >= 0; e--) at(540 + Math.sin(t * 6 + e * .55 + i) * e * 7, y0 + i * 398 + e * 14 * (1 + .25 * Math.sin(t * 5 + i)), [-.045, .03, -.025][i], s * (1 + (1 - p) * e * .12), () => text(l, 0, 0, D(z), [C.paper, C.yellow, C.pink, C.lilac, C.blue, C.ink][e], 'center'));
+        x.globalAlpha = 1;
+      });
+    };
+
+    /* 2. отклики летят в лицо, счётчик крутится */
+    const count = () => {
+      x.fillStyle = C.blue; x.fillRect(0, 0, W, H); rays('#244ee6', 10, -.35);
+      const past = t - CUT1, fly = past * .5 + past * past * .07;
+      [...Array(54).keys()].map(i => [(rnd(i) + fly) % 1, i]).sort((a, b) => a[0] - b[0]).forEach(([z, i]) => {
+        const q = i * 2.4, d = 190 + z ** 2.3 * 1250, w = 26 + z ** 2 * 250, h = w * .68;
+        x.globalAlpha = cl(z * 5);
+        at(540 + Math.cos(q) * d * .72, 930 + Math.sin(q) * d, Math.sin(i * 5 + t * 2.4) * .5, 1, () => {
+          rr(-w / 2 + w * .04, -h / 2 + w * .05, w, h, w * .07, 'rgba(23,18,15,.22)'); rr(-w / 2, -h / 2, w, h, w * .07, [C.white, C.paper, C.yellow, C.pink][i % 4]);
+          x.strokeStyle = 'rgba(23,18,15,.35)'; x.lineWidth = w * .025; x.beginPath(); x.moveTo(-w * .46, -h * .42); x.lineTo(0, h * .08); x.lineTo(w * .46, -h * .42); x.stroke();
+        });
+      });
+      x.globalAlpha = 1;
+      const p = seg(t, CUT1 + .25, 1.15), n = Math.round(DATA.applied * out(p)), hit = seg(t, CUT1 + 1.4, .35), k = back(seg(t, CUT1 + .15, .4)) * (1 + Math.sin(hit * Math.PI) * .14);
+      at(540, 1090, Math.sin(t * 9) * .02 * (1 - hit), k, () => { const z = fit(num(DATA.applied), 900, 640); for (let e = 4; e >= 0; e--) text(num(n), e * 9, e * 11, D(z), [C.paper, C.tomato, C.tomato, C.ink, C.ink][e], 'center'); });
+      const tail = (s, y, a, max, c) => { const p = seg(t, a, .4); if (!p) return; const z = fit(s, max, 170); at(540, y + (1 - out(p)) * 120, 0, 1, () => { x.globalAlpha = cl(p * 3); x.font = D(z); const w = x.measureText(s).width + 70; rr(-w / 2, -z * .86, w, z * 1.16, 26, c[0]); text(s, 0, 0, D(z), c[1], 'center'); x.globalAlpha = 1; }); };
+      tail(tr(T.intro.perYear, { n: DATA.applied }), 1310, CUT1 + .5, 760, [C.ink, C.yellow]);
+      tail(T.intro.answers, 1540, CUT1 + 1.75, 860, [C.paper, C.ink]);
+    };
+
+    /* 3. слово на весь экран, потом его сжимают соседи, в середину вламывается год */
+    const title = () => {
+      const row = (c, ink, a) => ({ c, ink, a });
+      const rows = [row(C.tomato, C.paper, 1.3), row(C.lilac, C.ink, 1.0), row(C.blue, C.yellow, -1), row(C.yellow, C.ink, 1.75), row(C.pink, C.ink, .85), row(C.green, C.paper, 1.15), row(C.night, C.yellow, 1.45)];
+      const wt = rows.map((q, i) => i === 3 ? 3.9 * back(seg(t, CUT2 + q.a, .55)) : (q.a < 0 ? 1 : back(seg(t, CUT2 + q.a, .5))) * (1 + .62 * Math.sin(t * 2.3 + i * 1.25)));
+      const sum = wt.reduce((a, b) => a + Math.max(0, b), 0); let y = 0, yr;
+      rows.forEach((q, i) => {
+        const h = Math.max(0, wt[i]) / sum * H; if (h < 2) return;
+        x.save(); x.beginPath(); x.rect(0, y, W, h + 1); x.clip(); x.fillStyle = q.c; x.fillRect(0, y, W, h + 1);
+        const s = i === 3 ? String(DATA.year) : 'Unfortunately,'; x.font = D(200); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+        const m = x.measureText(s), up = m.actualBoundingBoxAscent, dn = Math.max(0, m.actualBoundingBoxDescent), k = 1004 / m.width, sy = h * .86 / (up + dn), by = y + h * .07 + up * sy;
+        x.fillStyle = q.ink;
+        [...s].forEach((l, j) => { x.save(); x.translate(38 + x.measureText(s.slice(0, j)).width * k, by); x.scale(k, sy * (1 - (i === 3 ? .07 : .17) * (1 + Math.sin(t * 4.2 + j * .62 + i * 1.7)))); x.fillText(l, 0, 0); x.restore(); });
+        x.restore(); if (i === 3) yr = [y, h]; y += h;
+      });
+      if (!yr) return;
+      const [a, h] = yr, u = seg(t, CUT2 + 1.8, 1.3), pal = [C.tomato, C.blue, C.pink, C.white, C.green];
+      if (u > 0 && u < 1) for (let i = 0; i < 46; i++) { const q = rnd(i) * TAU, d = (260 + 900 * rnd(i + 99)) * out(u); star(540 + Math.cos(q) * d, a + h / 2 + Math.sin(q) * d + 260 * u * u, (26 + 60 * rnd(i + 7)) * cl(u * 6) * (1 - io(seg(u, .55, .45))), u * 9 * (rnd(i + 3) - .5), pal[i % 5], i % 3, i % 4 === 0); }
+      star(946, a + 14, 112 * back(seg(t, CUT2 + 2.2, .4)), .16 + Math.sin(t * 2) * .07, C.tomato, 0, true);
+      star(112, a + h - 40, 84 * back(seg(t, CUT2 + 2.35, .4)), -.2 + Math.sin(t * 2 + 1) * .07, C.blue, 0, true);
+      const l = badge(), z = fit(l, 700, 104); x.font = D(z); const w = x.measureText(l).width + 84;
+      at(570, a + h + 6, -.04, back(seg(t, CUT2 + 2.55, .45)), () => { rr(-w / 2 + 9, -60, w, 138, 32, 'rgba(23,18,15,.28)'); rr(-w / 2, -70, w, 138, 32, C.ink); text(l, 0, z * .34, D(z), C.paper, 'center'); });
+    };
+
+    /* переход: цветные звёзды раскрываются одна за другой */
+    const wipe = (from, cols, next) => {
+      if (t < from) return;
+      if (t > from + .75) { next(); return; }
+      cols.forEach((c, j) => { const p = seg(t, from + j * .09, .5); if (p) star(540, 960, 1650 * p ** 2.2, t * 1.4 + j * .2, c, 2); });
+      const p = seg(t, from + cols.length * .09, .5); if (!p) return;
+      const R = 1650 * p ** 2.2; x.save(); x.beginPath(); for (let i = 0; i < 18; i++) { const q = i * Math.PI / 9 - Math.PI / 2 + t * 1.4, l = i % 2 ? R * .72 : R; x.lineTo(540 + Math.cos(q) * l, 960 + Math.sin(q) * l); } x.closePath(); x.clip(); next(); x.restore();
+    };
+    if (t < CUT1 + .8) hello();
+    if (t < CUT2 + .8) wipe(CUT1, [C.yellow, C.pink], count);
+    wipe(CUT2, [C.ink, C.tomato], title);
+  } },
+
+{ id: 'track', when: () => DATA.track, bg: C.tomato, stage: '#7a1a0a', names: [],
+  label: () => `${T.track.title}: ${DATA.track.lines.join(' ')} ${tr(T.track.plays, { n: DATA.track.plays })}. ${DATA.track.note ?? ''}`,
+  draw(t) {
+    const idle = calm.matches ? 0 : t, up = out(seg(t, .25, 1));
+    for (let i = 5; i > 0; i--) disc(540, 690, 270 + i * 150 + Math.sin(idle * 2 - i * .8) * 12, i % 2 ? '#f2401f' : C.tomato);
+    title(T.track.title, 330, 150, C.paper);
+    poly([[150, 790], [540, 455], [930, 790]], '#e9d9bd'); poly([[205, 790], [540, 500], [875, 790]], C.pink);
+    x.save(); x.beginPath(); x.rect(0, 0, W, 1100); x.clip();
+    at(540, mix(1010, 690, up), 0, 1, () => {
+      disc(0, 0, 300, C.ink);
+      x.lineWidth = 3; x.strokeStyle = '#3b322c';
+      for (let r = 138; r < 290; r += 19) { x.beginPath(); x.arc(0, 0, r, 0, TAU); x.stroke(); }
+      for (const q of [-.95, 2.19]) { x.beginPath(); x.moveTo(0, 0); x.arc(0, 0, 288, q, q + .42); x.closePath(); x.fillStyle = 'rgba(255,246,230,.17)'; x.fill(); }
+      x.save(); x.rotate(idle * 1.1 - .3); disc(0, 0, 112, C.yellow); put(T.no, 0, -30, D, 70, 130, C.ink, 'center'); put(T.track.side, 0, 68, B, 26, 130, C.ink, 'center'); x.restore();
+      disc(0, 0, 13, C.tomato);
+    });
+    x.restore();
+    x.save(); x.beginPath(); x.roundRect(150, 790, 780, 350, [0, 0, 26, 26]); x.clip();
+    x.fillStyle = C.paper; x.fillRect(150, 790, 780, 350);
+    poly([[150, 1140], [540, 900], [930, 1140]], '#f6e6c9'); poly([[150, 790], [520, 968], [150, 1140]], '#fbeed6'); poly([[930, 790], [560, 968], [930, 1140]], '#efdcba');
+    x.restore();
+    at(540, 1010, -.03, 1, () => { rr(-232, -56, 464, 112, 14, C.white); put(T.track.mail, 0, 18, B, 52, 410, C.ink, 'center'); });
+    DATA.track.lines.forEach((l, i) => { const p = out(seg(t, .7 + i * .13, .5)); x.globalAlpha = p; put(l, 540, 1290 + i * 122 + (1 - p) * 50, D, 138, 930, C.paper, 'center'); });
+    const n = Math.round(DATA.track.plays * out(seg(t, 1.1, 1))); x.globalAlpha = seg(t, 1, .3);
+    put(tr(T.track.plays, { n }), 540, 1640, B, 48, 940, C.ink, 'center');
+    if (DATA.track.note) put(DATA.track.note, 540, 1708, B5, 40, 920, C.ink, 'center'); x.globalAlpha = 1;
+    brand(C.paper);
+  } },
+
+{ id: 'translate', when: () => DATA.translate?.length, bg: C.lilac, stage: '#3a2280', names: [],
+  label: () => `${T.translate.title.join(' ')}. ` + DATA.translate.map(([a, b, n]) => `${quote(a)} = ${b}, ×${num(n)}`).join('; '),
+  draw(t) {
+    const idle = calm.matches ? 0 : t;
+    poly([[0, 640], [W, 330], [W, 1180], [0, 1490]], '#c9b8ff');
+    title(T.translate.title[0], 300, 150, C.ink); title(T.translate.title[1], 412, 110, C.ink);
+    at(890, 1752 + Math.sin(idle * 1.5) * 12, Math.sin(idle * .9) * .03, .92, () => {
+      body(158, 200, C.paper, '#e6dcf2'); eyes(158, -78); oval(-10, -26, 13, 13, C.ink);
+      for (const s of [-1, 1]) oval(s * 86 - 10, -44, 22, 13, C.pink);
+      poly([[-150, 22], [0, 44], [150, 22], [150, 260], [-150, 260]], '#d93516'); poly([[-138, 12], [0, 36], [138, 12], [138, 30], [0, 54], [-138, 30]], C.white);
+      rr(-3, 50, 6, 220, 0, '#b02408'); put(T.translate.book, 0, 118, D, 58, 240, C.paper, 'center');
+    });
+    DATA.translate.forEach(([a, b, n], i) => {
+      const y = 540 + i * 356, p = back(seg(t, .3 + i * .65, .4)), q = back(seg(t, .65 + i * .65, .4));
+      if (p) at(80, y, 0, p, () => {
+        poly([[34, 40], [104, 56], [8, 112]], C.white); rr(0, -70, 800, 140, 46, C.white);
+        const l = quote(a), z = fit(l, 690, 54, B); text(l, 42, z * .35, B(z), C.ink);
+        disc(800, -54, 54, C.tomato); put(`\u2066×${num(n)}\u2069`, 800, -33, D, 62, 92, C.paper, 'center');
+      });
+      const z = fit(b, 800, 150); x.font = D(z); const w = x.measureText(b).width + 110;
+      if (q) at(1000 - w / 2, y + 160, i % 2 ? .022 : -.026, q, () => { rr(-w / 2 + 10, -80, w, 172, 34, 'rgba(23,18,15,.22)'); rr(-w / 2, -90, w, 172, 34, C.ink); text(b, 0, z * .34 - 4, D(z), C.yellow, 'center'); });
+    });
+    brand(C.ink);
+  } },
+
+{ id: 'artist', when: () => DATA.top?.length, bg: C.yellow, stage: '#5c4300', names: (DATA.top ?? []).map(r => r[0]),
+  label: () => `${T.artist.title}: ` + DATA.top.map(([id, n]) => `${spoken(id)}, ${tr(T.rejections, { n })}`).join('; '),
+  draw(t) {
+    const st = { color: C.ink, plate: C.ink, ink: C.paper, shade: 'rgba(23,18,15,.25)', pal: [C.tomato, C.blue, C.pink, C.white] };
+    poly([[-60, -20], [130, -20], [1010, 900], [420, 900]], '#ffdf6b'); poly([[1140, -20], [950, -20], [70, 900], [660, 900]], '#ffe78f');
+    x.beginPath(); x.ellipse(540, 900, 600, 120, 0, 0, TAU); x.fillStyle = '#fff0b8'; x.fill();
+    title(T.artist.title, 330, 150, C.ink);
+    const spots = [[235, 490, -.2], [575, 468, .09], [862, 528, .22], [262, 712, .12], [560, 690, -.12], [846, 752, -.08]];
+    for (let i = 0; i < Math.min(6, DATA.top[0][1]); i++) no(...spots[i].slice(0, 2), 310, spots[i][2], seg(t, .3 + i * .2, .35), C.tomato);
+    const [id, n] = DATA.top[0];
+    const two = !!DATA.topNote; company(id, 80, 980, 250, 920, 920, two ? 170 : 190, st);
+    put(tr(T.artist.rejections, { n }), 80, two ? 1154 : 1166, B, 50, 920, C.ink);
+    if (two) put(DATA.topNote, 80, 1210, B5, 42, 920, C.ink);
+    DATA.top.slice(1).forEach(([k, m], i) => {
+      const y = 1292 + i * 106, p = out(seg(t, .9 + i * .12, .5)); x.save(); x.globalAlpha = p; x.translate((1 - p) * 120, 0);
+      x.fillStyle = 'rgba(23,18,15,.2)'; x.fillRect(80, y - 54, 920, 3);
+      text(i + 2, 80, y + 22, D(68), C.ink);
+      company(k, 142, y, 76, 440, 408, 76, st);
+      if (m > 4) text(`\u2066×${num(m)}\u2069`, 880, y + 22, D(68), C.tomato, 'right');
+      for (let j = 0; j < (m > 4 ? 1 : m); j++) no(946 - j * 104, y, 94, j % 2 ? .08 : -.1, 1, C.tomato);
+      x.restore();
+    });
+    brand(C.ink);
+  } },
+
+{ id: 'ghost', when: () => DATA.silent, bg: C.blue, stage: '#0e1f66', names: [],
+  label: () => `${percent(pct() / 100)} ${T.ghost.share}. ${tr(T.ghost.lost, { n: DATA.silent })}. ${DATA.ghostNote ?? ''}`,
+  draw(t) {
+    const idle = calm.matches ? 0 : t;
+    text(percent(Math.round(pct() * out(seg(t, .1, 1))) / 100), 540, 560, D(fit(percent(pct() / 100), 940, 470)), C.paper, 'center');
+    title(T.ghost.share, 680, 96, C.paper);
+    [[150, 900, 74, .5], [935, 1120, 92, 1.7], [142, 1235, 60, 3]].forEach(([a, b, w, f]) =>
+      at(a, b + Math.sin(idle * 1.6 + f) * 22, Math.sin(idle + f) * .08, 1, () => { body(w, w * 1.15, '#6f8dff', '#5c7dff'); eyes(w, -w * .3); }));
+    at(510, mix(1500, 1150, back(seg(t, .4, .8))) + Math.sin(idle * 1.8) * 14, Math.sin(idle * .9) * .025, 1, () => {
+      body(235, 290, C.paper, '#e6dcf2'); eyes(235, -95);
+      x.beginPath(); x.ellipse(-14, -12, 25, 33, 0, 0, TAU); x.fillStyle = C.ink; x.fill();
+      for (const s of [-1, 1]) { x.beginPath(); x.ellipse(s * 122 - 14, -38, 34, 20, 0, 0, TAU); x.fillStyle = C.pink; x.fill(); }
+      poly([[-48, 62], [20, 62], [4, 108], [-32, 108]], '#d93516'); poly([[-32, 108], [4, 108], [34, 290], [-14, 345], [-62, 290]], C.tomato);
+    });
+    const bp = back(seg(t, 1, .45));
+    at(790, 838, .05, bp, () => { poly([[-120, 40], [-40, 60], [-150, 132]], C.yellow); rr(-236, -72, 488, 144, 48, C.yellow); put(T.ghost.bubble, 8, 21, D, 62, 440, C.ink, 'center'); });
+    x.fillStyle = '#1a3bc2'; x.fillRect(0, 1420, W, 500); x.fillStyle = C.tomato; x.fillRect(0, 1380, W, 56);
+    rr(560, 1140, 400, 244, 22, '#c9cfe6'); rr(560, 1140, 400, 30, [22, 22, 0, 0], '#e2e6f5'); rr(520, 1370, 480, 20, 10, '#9aa3c7');
+    star(760, 1262, 40, .2, C.yellow);
+    x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = 3;                        /* паутина: ноутбук давно не открывали */
+    const web = q => [960 + Math.cos(q) * 118, 1384 - Math.sin(q) * 190];
+    for (let i = 0; i < 4; i++) { const [a, b] = web(i * .52); x.beginPath(); x.moveTo(960, 1384); x.lineTo(a, b); x.stroke(); }
+    for (const r of [.38, .68, .95]) { x.beginPath(); for (let i = 0; i < 4; i++) { const [a, b] = web(i * .52), px = mix(960, a, r), py = mix(1384, b, r); if (!i) x.moveTo(px, py); else { const [c, d] = web((i - .5) * .52); x.quadraticCurveTo(mix(960, c, r * .82), mix(1384, d, r * .82), px, py); } } x.stroke(); }
+    rr(96, 1296, 300, 88, 12, C.yellow); poly([[96, 1372], [396, 1372], [414, 1390], [78, 1390]], '#d9a900'); put(T.ghost.desk, 246, 1362, D, 66, 264, C.ink, 'center');
+    title(tr(T.ghost.lost, { n: DATA.silent }), 1592, 96, C.paper);
+    if (DATA.ghostNote) put(DATA.ghostNote, 540, 1668, B5, 46, 940, C.paper, 'center');
+    brand(C.paper);
+  } },
+
+{ id: 'noreply', when: () => DATA.noreply, bg: C.rasp, stage: '#5e0a24', names: [],
+  label: () => `${T.noreply.title.join(' ')}: noreply. ${tr(T.noreply.letters, { n: DATA.noreply })}. ${T.noreply.never}`,
+  draw(t) {
+    const idle = calm.matches ? 0 : t, beat = 1 + Math.max(0, Math.sin(idle * 3)) ** 6 * .025;
+    [[120, 560, 90, 0], [975, 500, 70, 1], [90, 1130, 120, 2], [1000, 1080, 100, 3], [930, 1700, 150, 4], [150, 1690, 110, 5]].forEach(([a, b, w, f]) => at(a, b + Math.sin(idle * 1.3 + f) * 18, (f % 2 ? .2 : -.2) + Math.sin(idle + f) * .06, 1, () => heart(w, '#f04a7c')));
+    title(T.noreply.title[0], 300, 140, C.paper); title(T.noreply.title[1], 416, 140, C.paper);
+    at(540, 890, 0, back(seg(t, .2, .6)) * beat, () => {
+      x.save(); x.translate(16, 20); heart(900, 'rgba(23,18,15,.2)'); x.restore();
+      heart(900, C.paper); const h = heartPath(810); x.fillStyle = C.pink; x.fill(h);
+      x.save(); x.clip(h); oval(0, 420, 520, 330, '#ff7db8'); x.restore();
+      const d = mix(260, 0, out(seg(t, .7, .7)));
+      at(-168 - d, 14 + Math.sin(idle * 2) * 6, .1, 1, () => { oval(6, 148, 110, 16, 'rgba(23,18,15,.16)'); star(0, 0, 134, 0, C.yellow, 0, true); });
+      at(150 + d, 6 + Math.sin(idle * 2 + 1) * 6, -.07, 1, () => {
+        oval(0, 152, 150, 16, 'rgba(23,18,15,.16)');
+        rr(-160, -112, 320, 232, 22, C.white); poly([[-160, 106], [-30, -4], [30, -4], [160, 106], [146, 120], [-146, 120]], '#efe3d2');
+        x.strokeStyle = '#d9c8ae'; x.lineWidth = 6; x.lineJoin = 'round'; x.beginPath(); x.moveTo(-152, -100); x.lineTo(0, 14); x.lineTo(152, -100); x.stroke();
+        for (const s of [-1, 1]) { x.strokeStyle = C.ink; x.lineWidth = 9; x.lineCap = 'round'; x.beginPath(); x.arc(s * 58, -18, 20, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); oval(s * 102, 16, 22, 13, C.pink); }
+        at(0, 46, -.1, 1, () => { rr(-62, -21, 124, 42, 5, C.blue); for (const k of [-34, 0, 34]) rr(k - 3, -21, 6, 42, 0, 'rgba(255,255,255,.3)'); });
+        x.lineCap = 'butt';
+      });
+    });
+    const tag = (s, a, b, q) => at(a, b, q, back(seg(t, 1.2, .4)), () => { const z = fit(s, 220, 58); x.font = D(z); const w = x.measureText(s).width + 48; rr(-w / 2, -38, w, 76, 14, C.ink); text(s, 0, z * .34, D(z), C.paper, 'center'); });
+    tag(T.noreply.you, 360, 1086, -.05); tag('noreply', 690, 1090, .04);
+    at(742, 634, .04, back(seg(t, 1.6, .4)), () => { poly([[-30, 40], [40, 40], [-14, 108]], C.ink); rr(-252, -58, 504, 116, 40, C.ink); put(T.noreply.bubble, 0, 19, D, 56, 450, C.paper, 'center'); });
+    const n = Math.round(DATA.noreply * out(seg(t, .6, 1.1)));
+    text(tr(T.noreply.letters, { n }), 540, 1476, D(fit(tr(T.noreply.letters, { n: DATA.noreply }), 960, 180)), C.paper, 'center');
+    put(T.noreply.never, 540, 1562, B, 54, 940, C.paper, 'center');
+    brand(C.paper);
+  } },
+
+{ id: 'linkedin', when: () => DATA.linkedin, bg: C.li, stage: '#052b54', names: [],
+  label: () => { const l = DATA.linkedin; return `${T.linkedin.title}. ${T.linkedin.applied}: ${num(l.applied)}, ${T.linkedin.outreach}: ${num(l.outreach)}, ${T.linkedin.ghosted}: ${num(l.ghosted)}. ${l.note ?? T.linkedin.fallback}`; },
+  draw(t) {
+    const l = DATA.linkedin, idle = calm.matches ? 0 : t;
+    poly([[0, 560], [W, 240], [W, 1080], [0, 1400]], '#0856a6');
+    disc(960, 1660, 290, '#0d73d6'); disc(110, 380, 180, '#0d73d6');
+    title(T.linkedin.title, 310, 156, C.paper);
+    at(810, 356, .11 + Math.sin(idle * 1.6) * .02, back(seg(t, .3, .45)), () => {
+      const z = fit(T.linkedin.badge, 280, 48); x.font = D(z); const w = x.measureText(T.linkedin.badge).width + 58;
+      rr(-w / 2 + 8, -32, w, 74, 37, 'rgba(23,18,15,.25)'); rr(-w / 2, -40, w, 74, 37, C.green);
+      text(T.linkedin.badge, 0, z * .34 - 2, D(z), C.paper, 'center');
+    });
+    at(270, 650 + Math.sin(idle * 1.7) * 8, -.06, back(seg(t, .2, .5)), () => {
+      rr(-118, -110, 250, 250, 46, 'rgba(23,18,15,.26)'); rr(-130, -125, 250, 250, 46, C.paper);
+      text('in', -5, 62, D(198), C.li, 'center');
+      const badgeN = l.inmails || l.outreach || l.applied;
+      if (badgeN) at(118, -112, .08, back(seg(t, .55, .4)), () => { disc(5, 7, 54, 'rgba(23,18,15,.22)'); disc(0, 0, 54, C.tomato); put(num(Math.round(badgeN * out(seg(t, .55, .7)))), 0, 22, D, 64, 86, C.paper, 'center'); });
+    });
+    at(704, 640 + Math.sin(idle * 1.7 + 1) * 7, .03, back(seg(t, .45, .45)), () => {
+      poly([[-244, 24], [-174, 52], [-274, 108]], C.yellow);
+      rr(-242, -92, 524, 184, 42, 'rgba(23,18,15,.22)'); rr(-252, -102, 524, 184, 42, C.yellow);
+      const q = l.quote || T.linkedin.bubble, lines = wrap(q, 456, D(58 * K)).slice(0, 2), z = Math.min(...lines.map(s => fit(s, 456, 58 * K))), h = z * 1.05 / K;
+      lines.forEach((s, i) => text(s, 10, (i - (lines.length - 1) / 2) * h + z * .28, D(z), C.ink, 'center'));
+    });
+    const cards3 = [
+      { bg: C.paper, fg: C.ink, numC: C.li, val: l.applied, title: T.linkedin.applied, sub: l.easyApply ? tr(T.linkedin.easy, { n: l.easyApply }) : '', pillBg: C.yellow, pillFg: C.ink },
+      { bg: C.yellow, fg: C.ink, numC: C.ink, val: l.outreach, title: T.linkedin.outreach, sub: l.inmails ? tr(T.linkedin.inmails, { n: l.inmails }) : '', pillBg: C.ink, pillFg: C.paper },
+      { bg: C.ink, fg: C.paper, numC: C.pink, val: l.ghosted, title: T.linkedin.ghosted, sub: '', pillBg: C.tomato, pillFg: C.paper },
+    ];
+    cards3.forEach((c, i) => {
+      const y = 948 + i * 192, p = out(seg(t, .65 + i * .18, .45));
+      x.save(); x.globalAlpha = p; x.translate((1 - p) * 90, 0);
+      rr(92, y + 10, 920, 162, 32, 'rgba(23,18,15,.26)'); rr(80, y, 920, 162, 32, c.bg);
+      const n = Math.round(c.val * out(seg(t, .75 + i * .18, .85)));
+      put(num(n), 210, y + 118, D, 132, 230, c.numC, 'center');
+      put(c.title, 344, c.sub ? y + 78 : y + 100, D, 74, 620, c.fg);
+      if (c.sub) {
+        const sz = fit(c.sub, 560, 34, B); x.font = B(sz); const w = x.measureText(c.sub).width + 38;
+        rr(344, y + 98, w, 46, 23, c.pillBg); text(c.sub, 363, y + 131, B(sz), c.pillFg);
+      }
+      x.restore();
+    });
+    x.globalAlpha = seg(t, 1.5, .4);
+    put(l.note || T.linkedin.fallback, 540, 1602, B, 46, 940, C.paper, 'center');
+    if (l.deduped) put(tr(T.linkedin.deduped, { n: l.deduped }), 540, 1676, B5, 38, 920, '#b8dcff', 'center');
+    x.globalAlpha = 1;
+    brand(C.paper);
+  } },
+
+{ id: 'series', when: () => DATA.series, bg: C.night, stage: '#12072b', names: DATA.series ? [DATA.series.id] : [],
+  label: () => `${T.series.title}: ${spoken(DATA.series.id)}. ${span()}. ${DATA.series.episodes.map(e => e.join(', ')).join('; ')}. ${finale()}`,
+  draw(t) {
+    const { id, review, episodes: ep } = DATA.series, n = ep.length, idle = calm.matches ? 0 : t;
+    const st = { color: C.paper, plate: C.paper, ink: C.ink, shade: 'rgba(0,0,0,.4)', pal: [C.tomato, C.yellow, C.pink, C.blue] };
+    title(T.series.title, 300, 150, C.paper);
+    review.forEach((l, i) => put(l, 80, [446, 530, 592][i], i < 2 ? D : B5, i < 2 ? 88 : 38, 680, i < 2 ? C.paper : C.lilac));
+    /* лестница: ступенька на серию, в дверях уже стоит другой */
+    const x0 = 0, x1 = 790, sw = (x1 - x0) / (n - 1), top = i => 900 - i * 50, py = top(n - 1), lit = seg(t, 1.5, .4), base = 980;
+    rr(812, py - 252, 190, 252, [95, 95, 0, 0], '#180a36');
+    x.globalAlpha = lit; rr(826, py - 238, 162, 238, [81, 81, 0, 0], C.yellow); const g = x.createLinearGradient(826, 0, 0, 0); g.addColorStop(0, 'rgba(255,208,46,.42)'); g.addColorStop(1, 'rgba(255,208,46,0)'); poly([[826, py - 225], [826, py], [0, top(0)], [0, top(0) - 200]], g); x.globalAlpha = 1;
+    for (let i = 0; i < n; i++) {
+      const a = x0 + i * sw, w = i === n - 1 ? W - a : sw + 1, p = out(seg(t, .15 + i * .1, .35)), y = mix(base, top(i), p);
+      x.fillStyle = i % 2 ? '#4a2a8c' : '#553399'; x.fillRect(a, y, w, base - y); x.fillStyle = '#7d5bc9'; x.fillRect(a, y, w, 10);
+      if (p > .9) text(i + 1, a + (i === n - 1 ? 118 : sw / 2), y + 60, D(54), C.lilac, 'center');
+    }
+    if (lit) at(907, py - 64, .04, back(lit), () => star(0, 0, 66, 0, C.blue, 0, true));
+    const walk = seg(t, .5, 1.5) * (n - 2), k = Math.min(n - 2, Math.floor(walk)), f = walk - k;
+    const hx = x0 + (walk + .5) * sw, hy = mix(top(k), top(Math.min(n - 2, k + 1)), f) - 70 - Math.sin(f * Math.PI) * 70;
+    oval(hx, top(Math.round(walk)) + 5, 54, 9, 'rgba(0,0,0,.35)');
+    at(hx, hy + (walk === n - 2 ? Math.sin(idle * 2) * 3 : 0), -.1, 1, () => star(0, 0, 72, 0, C.yellow, 0, true));
+    put(span(), 80, 1088, D, 142, 920, C.yellow);
+    const sz = fit(T.series.studio, 440, 42, B5); text(T.series.studio, 80, 1184, B5(sz), C.lilac); const px = 80 + x.measureText(T.series.studio).width + 26;
+    company(id, px, 1170, 84, 420, 420, 74, st);
+    ep.forEach(([a, b], i) => {
+      const y = 1270 + i * 57, p = out(seg(t, .9 + i * .12, .4)), last = i === n - 1; x.save(); x.globalAlpha = p; x.translate((1 - p) * 80, 0);
+      text(i + 1, 80, y, D(54), last ? C.tomato : C.lilac); put(b, 1000, y, B5, 38, 280, last ? C.tomato : C.lilac, 'right');
+      const room = 842 - x.measureText(b).width; put(a, 134, y, last ? B : B5, 42, room, last ? C.tomato : C.paper); x.restore();
+    });
+    x.globalAlpha = seg(t, 2.2, .5); title(finale(), 1660, 96, C.paper); x.globalAlpha = 1;
+    brand(C.lilac);
+  } },
+
+{ id: 'bingo', when: () => DATA.bingo, bg: C.green, stage: '#07402a', names: [],
+  label: () => `${T.bingo.title}: ${DATA.bingo.filter(c => c[1]).map(c => c[0]).join(', ')}. ${score()}`,
+  draw(t) {
+    const idle = calm.matches ? 0 : t, cells = DATA.bingo, S = 290, G = 14, X = 91, Y = 420;
+    disc(60, 470, 300, '#0f9c63'); disc(1040, 1500, 380, '#0f9c63');
+    title(T.bingo.title, 330, 150, C.paper);
+    rr(X - 18, Y - 8, 934, 944, 44, 'rgba(23,18,15,.22)'); rr(X - 30, Y - 26, 958, 948, 44, C.paper);
+    let k = 0; const ends = [];
+    cells.forEach(([s, on], i) => {
+      const a = X + (i % 3) * (S + G), b = Y + Math.floor(i / 3) * (S + G), cx = a + S / 2, cy = b + S / 2;
+      rr(a, b, S, S, 26, on ? '#ffe9b0' : '#f1e4cd');
+      if (on) { const p = seg(t, .4 + k++ * .22, .3); ends[i] = p; if (p) star(cx, cy, 124 * back(p), rnd(i + 4) * 2, [C.yellow, C.pink, '#ff8a70'][i % 3], 2); }
+      const L = wrap(s, 236, D(62 * K)), z = Math.min(...L.map(l => fit(l, 246, 62 * K))), h = z * .97 / K;
+      L.forEach((l, j) => text(l, cx, cy + (j - (L.length - 1) / 2) * h + z * .34, D(z), on ? C.ink : '#a08f78', 'center'));
+    });
+    const lines = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]].filter(l => l.every(i => cells[i][1]));
+    const lp = io(seg(t, 2, .5));
+    if (lp && lines.length) {
+      const c = i => [X + (i % 3) * (S + G) + S / 2, Y + Math.floor(i / 3) * (S + G) + S / 2], [a, b] = c(lines[0][0]), [d, e] = c(lines[0][2]), q = Math.atan2(e - b, d - a), len = Math.hypot(d - a, e - b);
+      at(a, b, q, 1, () => { x.strokeStyle = C.blue; x.lineWidth = 16; x.beginPath(); x.roundRect(-S / 2 + 2, -S / 2 + 2, S - 4 + len * lp, S - 4, 40); x.stroke(); });
+      at(108, 424, -.2, back(seg(t, 2.4, .4)), () => { star(7, 9, 92, 0, 'rgba(23,18,15,.22)', 2); star(0, 0, 92, 0, C.blue, 2); put(T.bingo.shout, 0, 20, D, 58, 140, C.white, 'center'); });
+    }
+    [[112, 1690, 86, C.yellow, DATA.rejected, -.2], [968, 1716, 98, C.pink, DATA.applied, .18]].forEach(([a, b, w, c, n, q], i) => at(a, b, q + Math.sin(idle * 1.4 + i) * .12, 1, () => { disc(8, 10, w, 'rgba(23,18,15,.2)'); disc(0, 0, w, c); disc(0, 0, w * .62, C.white); put(num(n), 0, w * .25, D, w * .72, w * 1.04, C.ink, 'center'); }));
+    title(score(), 1520, 170, C.paper);
+    brand(C.paper);
+  } },
+
+{ id: 'receipt', bg: C.pink, stage: '#6e1d47', names: waits().map(w => w[1].id),
+  label: () => `${T.receipt.title}. ${[...totals(), [T.receipt.offers, DATA.offers]].map(([a, b]) => `${a}: ${num(b)}`).join(', ')}. ${waits().map(([a, f]) => `${a}: ${spoken(f.id)}, ${f.value}`).join('. ')}`,
+  draw(t) {
+    const st = { color: 'rgba(23,18,15,.66)', font: M, plate: 'rgba(23,18,15,.12)', ink: C.ink, shade: 'rgba(23,18,15,.08)', pal: [C.tomato, C.yellow, C.blue, C.pink] };
+    disc(120, 1640, 420, '#ffb3d7'); disc(1010, 420, 360, '#ff8bc1');
+    rr(90, 232, 900, 84, 42, C.ink);
+    const top = 276, h = 1370, p = calm.matches ? 1 : io(seg(t, .2, 1.7)), L = 206, R = 874;
+    x.save(); x.beginPath(); x.rect(0, top, W, H); x.clip(); x.translate(0, Math.round((p - 1) * (h + 28) / 14) * 14);
+    const zig = (dx, c) => { const q = [[150 + dx, top], [930 + dx, top]]; for (let i = 0; i <= 26; i++) q.push([930 - i * 30 + dx, top + h + (i % 2 ? 22 : 0)]); poly(q, c); };
+    zig(20, 'rgba(23,18,15,.16)'); zig(0, C.white);
+    x.fillStyle = 'rgba(23,18,15,.12)'; x.fillRect(150, top, 780, 18);
+    put(T.receipt.title, 540, 408, D, 120, 660, C.ink, 'center');
+    put(T.receipt.sub, 540, 462, M, 36, 660, C.ink, 'center');
+    const rule = y => { x.strokeStyle = C.ink; x.lineWidth = 4; x.setLineDash([14, 12]); x.beginPath(); x.moveTo(L, y); x.lineTo(R, y); x.stroke(); x.setLineDash([]); };
+    const line = (a, b, y, sz = 42) => {
+      put(b, R, y, M, sz, 300, C.ink, 'right'); const v = x.measureText(b).width; put(a, L, y, M, sz, R - L - v - 50, C.ink); const w = x.measureText(a).width;
+      x.fillStyle = 'rgba(23,18,15,.4)'; for (let d = L + w + 18; d < R - v - 14; d += 18) x.fillRect(d, y - 4, 5, 5);
+    };
+    rule(500);
+    const rows = totals(), slow = waits();
+    rows.forEach(([a, b], i) => line(a, num(b), 552 + i * (slow.length ? 258 : 600) / Math.max(1, rows.length - 1)));
+    if (slow.length) rule(842);
+    slow.forEach(([a, f], i) => { const y = slow.length > 1 ? 912 + i * 164 : 994; line(a, f.value, y, 36); company(f.id, L, y + 48, 28, 290, 200, 38, st); put(f.note, R, y + 57, M, 22, 330, 'rgba(23,18,15,.58)', 'right'); });
+    rule(1224);
+    put(T.receipt.offers, L, 1352, D, 140, 540, C.ink); text(num(DATA.offers), R, 1352, D(150), C.tomato, 'right');
+    put(moral(), L, 1410, M, 38, 440, C.ink);
+    for (let i = 0, a = L; a < 560; i++) { const w = 4 + Math.floor(rnd(i + 3) * 4) * 4; x.fillStyle = C.ink; x.fillRect(a, 1460, w, 120); a += w + 5 + Math.floor(rnd(i + 50) * 3) * 4; }
+    x.restore();
+    at(800, 1560, .16, back(seg(t, 1.9, .45)), () => { star(12, 14, 172, 0, 'rgba(23,18,15,.18)', 2); star(0, 0, 172, 0, C.tomato, 2); put(T.receipt.archetype, 0, -56, B, 30, 210, C.paper, 'center'); DATA.archetype.forEach((l, i) => put(l, 0, 10 + i * 60, D, 70, 270, C.paper, 'center')); });
+    brand(C.ink);
+  } },
+].filter(c => !c.when || c.when());
+}
+const pct = () => Math.round(DATA.silent / DATA.applied * 100);
+const spoken = id => [DATA.companies[id], mask(DATA.companies[id]).map(c => c ?? '*').join('').replace(/\*+/g, '…'), T.ui.secret][hid[id].lv];
+const score = () => tr(T.bingo.score, { n: DATA.bingo.filter(c => c[1]).length, total: DATA.bingo.length });
+const totals = () => [
+  ...['applied', 'silent', 'rejected', 'pending', 'interviews'].filter(k => DATA[k]).map(k => [T.receipt[k], DATA[k]]),
+  ...(DATA.linkedin?.applied ? [[T.receipt.viaLinkedin, DATA.linkedin.applied]] : []),
+];
+return {
+  id: 'classic',
+  nameRu: 'Классика',
+  nameEn: 'Classic',
+  stageDefault: '#7a1a0a',
+  settled: 5,
+  len: 8,
+  fontSpecs: [D(40), B(40), B5(40), M(40)],
+  buildCards,
+};
+})(),
+(() => {
+/* === SWISS INTERNATIONAL TYPOGRAPHIC STYLE (10 bespoke interactive cards) === */
+const STYLE_META = {
+  titleSuffix: 'Swiss Poster',
+  stageDefault: '#181816',
+  fontsUrl: 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;600&family=Oswald:wght@600;700&display=swap',
+  fontSpecs: ['700 40px "Oswald"', '700 40px "Golos Text"', '500 40px "Golos Text"', '400 40px "IBM Plex Mono"', '600 40px "IBM Plex Mono"'],
+};
+
+const PAL = { bone: '#f5f2ea', ink: '#0e0e0d', muted: '#66625a', red: '#df2318', rule: 'rgba(14,14,13,0.22)', ruleDark: 'rgba(245,242,234,0.22)' };
+const D = s => `700 ${s}px "Oswald","Arial Narrow",sans-serif`;
+const B = (s, w = 700) => `${w} ${s}px "Golos Text",system-ui,sans-serif`;
+const B5 = s => B(s, 500);
+const B7 = s => B(s, 700);
+const M = (s, w = 400) => `${w} ${s}px "IBM Plex Mono",monospace`;
+const M4 = s => M(s, 400);
+const M6 = s => M(s, 600);
+
+let paperPat = null;
+function swissPaper(ctx, dark) {
+  if (!paperPat) {
+    const c = document.createElement('canvas'); c.width = 220; c.height = 220;
+    const g = c.getContext('2d'), img = g.createImageData(220, 220), d = img.data;
+    let s = 4242; const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = rnd(); if (r > 0.35) continue;
+      const v = r < 0.17 ? 15 : 245;
+      d[i] = v; d[i+1] = v; d[i+2] = v; d[i+3] = Math.round(14 * rnd());
+    }
+    g.putImageData(img, 0, 0);
+    paperPat = ctx.createPattern(c, 'repeat');
+  }
+  ctx.fillStyle = paperPat; ctx.fillRect(0, 0, W, H);
+  if (dark) { ctx.fillStyle = 'rgba(245,242,234,0.025)'; ctx.fillRect(0, 0, W, H); }
+}
+
+function hrule(y, dark = false, x0 = 64, x1 = W - 64, lw = 2) {
+  x.strokeStyle = dark ? PAL.ruleDark : PAL.rule; x.lineWidth = lw;
+  x.beginPath(); x.moveTo(x0, y); x.lineTo(x1, y); x.stroke();
+}
+function vrule(px, y0, y1, dark = false, lw = 2) {
+  x.strokeStyle = dark ? PAL.ruleDark : PAL.rule; x.lineWidth = lw;
+  x.beginPath(); x.moveTo(px, y0); x.lineTo(px, y1); x.stroke();
+}
+
+function masthead(idx, rightLabel, dark = false) {
+  const fg = dark ? PAL.bone : PAL.ink;
+  const mu = dark ? 'rgba(245,242,234,0.58)' : PAL.muted;
+  hrule(72, dark, 64, W - 64, 2);
+  text(`UNFORTUNATELY — ${DATA.year}`, 64, 114, M(24, 600), fg, 'left');
+  text(rightLabel.toUpperCase(), W - 64, 114, M(24, 400), mu, 'right');
+  hrule(142, dark, 64, W - 64, 2);
+  /* footer */
+  hrule(H - 118, dark, 64, W - 64, 2);
+  text(`${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`, 64, H - 72, M(24, 600), mu, 'left');
+  text(S(`АРХИВ ПОИСКА РАБОТЫ · ${DATA.year}`, `JOB SEARCH ARCHIVE · ${DATA.year}`), W - 64, H - 72, M(24, 400), mu, 'right');
+}
+
+/* 3-state Swiss company block: full name -> P★★★★g (in Swiss style P····g) -> solid editorial redaction bar */
+function drawCompany(id, a, b, size, maxW, dark = false, fontFn = D, accentColor = null) {
+  const s = hid[id], name = DATA.companies[id];
+  const fg = accentColor || (dark ? PAL.bone : PAL.ink);
+  const z = fit(name, maxW, size, fontFn);
+  x.font = fontFn(z);
+  const fullW = Math.min(maxW, x.measureText(name).width);
+  const h = Math.max(36, z * 1.12);
+  hits.push({ id, a, b: b - h * 0.8, w: Math.max(fullW + 12, Math.min(maxW, 180)), h });
+
+  if (s.lv === 0) {
+    text(name, a, b, fontFn(z), fg, 'left');
+  } else if (s.lv === 1) {
+    const maskedStr = mask(name).map(ch => ch ?? '▪').join('');
+    const mz = fit(maskedStr, maxW, size, fontFn);
+    text(maskedStr, a, b, fontFn(mz), fg, 'left');
+  } else {
+    const bw = Math.max(120, Math.min(maxW, fullW));
+    const bh = z * 0.88;
+    x.fillStyle = dark ? PAL.bone : PAL.ink;
+    x.fillRect(a, b - bh * 0.88, bw, bh);
+    text('REDACTED', a + 12, b - bh * 0.2, M(Math.max(16, Math.min(22, bh * 0.42)), 600), dark ? PAL.ink : PAL.bone, 'left');
+  }
+}
+
+function buildCards() {
+  const pctSilent = Math.round(DATA.silent / DATA.applied * 100);
+  const waitsList = [['fastest', T.receipt.fastest, DATA.fastest], ['longest', T.receipt.longest, DATA.longest]].filter(w => w[2]);
+
+  return [
+    /* 1. INTRO — Aggressive 3-Act Swiss Kinetic Typographic Assault */
+    { id: 'intro', bg: PAL.bone, stage: '#1a1a18', dark: false, names: [], len: 10.5, end: 8.8,
+      label: () => S(`${DATA.year}: ${DATA.applied} откликов, ${DATA.rejected} отказов, ${DATA.offers} офферов`, `${DATA.year}: ${DATA.applied} applications, ${DATA.rejected} rejections, ${DATA.offers} offers`),
+      draw(t) {
+        const CUT1 = 1.75, CUT2 = 4.35, CUT3 = 6.55;
+
+        /* Act 1: Vermilion Swiss Grid Slam */
+        const actHello = () => {
+          const hit1 = seg(t, .08, .28), hit2 = seg(t, .46, .28);
+          const shake = (hit1 > 0 && hit1 < 1 ? (1 - hit1) * 18 : 0) + (hit2 > 0 && hit2 < 1 ? (1 - hit2) * 22 : 0);
+          x.save();
+          x.translate(Math.sin(t * 70) * shake, Math.cos(t * 63) * shake);
+          x.fillStyle = PAL.red; x.fillRect(-40, -40, W + 80, H + 80);
+
+          /* High-speed rotating Swiss radial hairlines + grid ticks */
+          x.strokeStyle = 'rgba(14,14,13,0.16)'; x.lineWidth = 3;
+          for (let i = 0; i < 16; i++) {
+            const ang = (i / 16) * TAU + t * .55;
+            x.beginPath(); x.moveTo(W/2, H/2); x.lineTo(W/2 + Math.cos(ang) * 1400, H/2 + Math.sin(ang) * 1400); x.stroke();
+          }
+          /* Snapping Swiss architectural grid bars */
+          x.fillStyle = PAL.ink;
+          const gp = out(seg(t, 0, .32));
+          x.fillRect(0, 128, W * gp, 10);
+          x.fillRect(W * (1 - gp), H - 138, W * gp, 10);
+          text(`UNFORTUNATELY — ${DATA.year}`, 64, 96, M6(24), PAL.bone, 'left');
+          text(S('ИНИЦИАЛИЗАЦИЯ АРХИВА', 'ARCHIVE INITIALIZATION'), W - 64, 96, M6(22), PAL.ink, 'right');
+
+          const lines = S(['НУ ЧТО,', 'ПОГНАЛИ!'], ['HERE WE', 'GO AGAIN!']);
+          lines.forEach((word, i) => {
+            const p = seg(t, .06 + i * .38, .38); if (!p) return;
+            const z = fit(word, W - 120, 310, D);
+            const sc = 1 + 2.5 * Math.pow(1 - p, 3);
+            const yBase = 840 + i * 340;
+            const cols = [PAL.bone, PAL.ink, 'rgba(245,242,234,0.55)', PAL.ink, 'rgba(14,14,13,0.35)'];
+            for (let e = 4; e >= 0; e--) {
+              at(540 + Math.sin(t * 10 + e * .6 + i) * e * 9, yBase + e * 15, [-.03, .025][i] * (1 - p * .6), sc * (1 + (1 - p) * e * .14), () => {
+                x.globalAlpha = cl(p * 6) * (e === 0 ? 1 : 0.72);
+                text(word, 0, 0, D(z), cols[e], 'center');
+              });
+            }
+            x.globalAlpha = 1;
+          });
+          x.restore();
+          swissPaper(x, true);
+        };
+
+        /* Act 2: Matte Black Data Warp Tunnel + Counter 0 -> 183 Impact */
+        const actCount = () => {
+          const past = Math.max(0, t - CUT1);
+          const pCnt = seg(t, CUT1 + .22, 1.08);
+          const nVal = Math.round(DATA.applied * out(pCnt));
+          const hit = seg(t, CUT1 + 1.30, .38);
+          const shake = hit > 0 && hit < 1 ? Math.sin(hit * Math.PI) * 24 : 0;
+
+          x.save();
+          x.translate(Math.sin(t * 90) * shake, Math.cos(t * 77) * shake);
+          x.fillStyle = PAL.ink; x.fillRect(-40, -40, W + 80, H + 80);
+
+          /* Perspective Swiss grid tunnel lines */
+          x.strokeStyle = 'rgba(245,242,234,0.08)'; x.lineWidth = 2;
+          for (let i = 0; i < 12; i++) {
+            const ang = (i / 12) * TAU - t * .28;
+            x.beginPath(); x.moveTo(540, 920); x.lineTo(540 + Math.cos(ang) * 1400, 920 + Math.sin(ang) * 1400); x.stroke();
+          }
+
+          /* 46 Swiss dossier index cards + crosshairs rocketing outward */
+          const fly = past * .62 + past * past * .09;
+          [...Array(46).keys()].map(i => [(rnd(i * 3.1) + fly) % 1, i]).sort((a, b) => a[0] - b[0]).forEach(([z, i]) => {
+            const q = i * 2.399, d = 160 + Math.pow(z, 2.35) * 1320;
+            const cw = 26 + z * z * 220, ch = cw * .64;
+            const px = 540 + Math.cos(q) * d * .74, py = 920 + Math.sin(q) * d;
+            x.save();
+            x.globalAlpha = cl(z * 5.5);
+            at(px, py, Math.sin(i * 4 + t * 2.5) * .35, 1, () => {
+              const isRed = i % 5 === 0;
+              x.fillStyle = isRed ? PAL.red : PAL.bone;
+              x.fillRect(-cw/2, -ch/2, cw, ch);
+              x.fillStyle = isRed ? PAL.bone : PAL.ink;
+              x.fillRect(-cw/2 + cw * .1, -ch/2 + ch * .22, cw * .55, Math.max(2, ch * .12));
+              x.fillRect(-cw/2 + cw * .1, -ch/2 + ch * .48, cw * .8, Math.max(1.5, ch * .07));
+            });
+            x.restore();
+          });
+
+          /* Impact flash when counter locks at 183 */
+          if (hit > 0 && hit < .25) {
+            x.fillStyle = `rgba(245,242,234,${(1 - hit / .25) * 0.28})`;
+            x.fillRect(0, 0, W, H);
+          }
+
+          /* Monumental counter with kinetic red echo stack */
+          const pop = back(seg(t, CUT1 + .14, .38)) * (1 + Math.sin(hit * Math.PI) * .18);
+          at(540, 1045, Math.sin(t * 11) * .022 * (1 - hit), pop, () => {
+            const z = fit(num(DATA.applied), 900, 560, D);
+            for (let e = 4; e >= 0; e--) {
+              text(num(nVal), e * 10, e * 12, D(z), e === 0 ? PAL.bone : (e <= 2 ? PAL.red : 'rgba(245,242,234,0.22)'), 'center');
+            }
+          });
+
+          /* Slamming Swiss horizontal caption bars */
+          const barSlam = (label, y, start, fromDir, bg, fg) => {
+            const bp = seg(t, start, .34); if (!bp) return;
+            const shift = (1 - out(bp)) * 960 * fromDir;
+            x.save(); x.globalAlpha = cl(bp * 4);
+            x.fillStyle = bg; x.fillRect(64 + shift, y - 92, W - 128, 122);
+            put(label, 540 + shift, y, D, 88, W - 180, fg, 'center');
+            x.restore();
+          };
+          barSlam(`${pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS')} ${S('ЗА ГОД', 'THIS YEAR')}`, 1320, CUT1 + .46, -1, PAL.red, PAL.bone);
+          barSlam(S('И ВОТ ЧТО ТЕБЕ ОТВЕТИЛИ', 'AND HERE IS WHAT CAME BACK'), 1510, CUT1 + 1.52, 1, PAL.bone, PAL.ink);
+          x.restore();
+          swissPaper(x, true);
+        };
+
+        /* Act 3A: Kinetic Swiss Accordion Bands (4.35 -> 6.55s) */
+        const actBands = () => {
+          const rows = [
+            { c: PAL.ink, ink: PAL.bone, a: .95 },
+            { c: PAL.bone, ink: PAL.ink, a: .65 },
+            { c: PAL.ink, ink: PAL.red, a: -1 },
+            { c: PAL.red, ink: PAL.bone, a: 1.15 },
+            { c: PAL.bone, ink: PAL.ink, a: .5 },
+            { c: PAL.ink, ink: PAL.bone, a: .8 },
+          ];
+          const wt = rows.map((q, i) => i === 3
+            ? 4.1 * back(seg(t, CUT2 + q.a, .48))
+            : (q.a < 0 ? 1 : back(seg(t, CUT2 + q.a, .42))) * (1 + .55 * Math.sin(t * 3.1 + i * 1.4)));
+          const sum = wt.reduce((a, b) => a + Math.max(0, b), 0);
+          let y = 0;
+          rows.forEach((q, i) => {
+            const h = Math.max(0, wt[i]) / sum * H; if (h < 2) return;
+            x.save(); x.beginPath(); x.rect(0, y, W, h + 1); x.clip();
+            x.fillStyle = q.c; x.fillRect(0, y, W, h + 1);
+            const s = i === 3 ? String(DATA.year) : 'UNFORTUNATELY,';
+            x.font = D(200); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+            const m = x.measureText(s), up = m.actualBoundingBoxAscent, dn = Math.max(0, m.actualBoundingBoxDescent);
+            const kx = 1004 / m.width, sy = (h * .86) / (up + dn), by = y + h * .07 + up * sy;
+            x.fillStyle = q.ink;
+            [...s].forEach((ch, j) => {
+              x.save();
+              x.translate(38 + x.measureText(s.slice(0, j)).width * kx, by);
+              x.scale(kx, sy * (1 - (i === 3 ? .06 : .16) * (1 + Math.sin(t * 5.2 + j * .6 + i * 1.6))));
+              x.fillText(ch, 0, 0);
+              x.restore();
+            });
+            x.restore();
+            y += h;
+          });
+          swissPaper(x, false);
+        };
+
+        /* Act 3B: Final Hero Swiss Poster slamming cleanly into place (6.55 -> 10.5s, settled at 8.8s) */
+        const actFinal = () => {
+          const lt = Math.max(0, t - CUT3);
+          const p1 = back(seg(lt, 0, .42)), p2 = back(seg(lt, .18, .42)), p3 = back(seg(lt, .72, .48));
+          const zeroHit = seg(lt, .82, .32);
+          const shake = zeroHit > 0 && zeroHit < 1 ? Math.sin(zeroHit * Math.PI) * 16 : 0;
+
+          x.save();
+          x.translate(Math.sin(t * 85) * shake, Math.cos(t * 72) * shake);
+          x.fillStyle = PAL.bone; x.fillRect(-40, -40, W + 80, H + 80);
+          masthead(0, S('АРХИВ ПОИСКА РАБОТЫ', 'JOB SEARCH ARCHIVE'), false);
+
+          x.save(); x.globalAlpha = cl(lt * 6);
+          put(`${DATA.applied} ${pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS')}`, 64 - (1 - cl(p1)) * 120, 410, D, 210, W - 128, PAL.ink, 'left');
+          x.restore();
+          x.save(); x.globalAlpha = cl((lt - .16) * 6);
+          put(`${DATA.rejected} ${pl(DATA.rejected, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS')}`, 64 + (1 - cl(p2)) * 120, 620, D, 210, W - 128, PAL.ink, 'left');
+          x.restore();
+
+          const rBar = out(seg(lt, .25, .35));
+          hrule(700, false, 64, 64 + (W - 128) * rBar, 3);
+          const rows = [
+            [S('ТИШИНА', 'GHOSTED'), num(DATA.silent)],
+            [S('В ОЖИДАНИИ', 'PENDING'), num(DATA.pending)],
+            [S('ИНТЕРВЬЮ', 'INTERVIEWS'), num(DATA.interviews)],
+            [S('ЧЕРЕЗ LINKEDIN', 'VIA LINKEDIN'), num(DATA.linkedin?.applied || 0)],
+          ];
+          rows.forEach(([k, v], i) => {
+            const rp = out(seg(lt, .32 + i * .09, .32));
+            const y = 788 + i * 98;
+            x.save(); x.globalAlpha = rp;
+            text(k, 64 + (1 - rp) * 48, y, B(34, 500), PAL.ink, 'left');
+            text(v, W - 64 - (1 - rp) * 48, y, M(38, 600), PAL.ink, 'right');
+            hrule(y + 32, false, 64, 64 + (W - 128) * rp, i === rows.length - 1 ? 3 : 1.5);
+            x.restore();
+          });
+
+          const splitX = 330;
+          vrule(splitX, 1114, 1114 + (H - 118 - 1114) * out(seg(lt, .55, .35)), false, 2);
+
+          /* Red shockwave ring behind giant 0 on impact */
+          if (zeroHit > 0 && zeroHit < 1) {
+            x.save();
+            x.strokeStyle = PAL.red; x.lineWidth = (1 - zeroHit) * 26;
+            x.globalAlpha = (1 - zeroHit) * 0.65;
+            x.beginPath(); x.arc(175, 1465, 90 + out(zeroHit) * 340, 0, TAU); x.stroke();
+            x.restore();
+          }
+
+          x.save(); x.globalAlpha = cl((lt - .68) * 5);
+          at(175, 1475, 0, mix(2.2, 1, cl(p3)), () => {
+            put(num(DATA.offers), 0, 150, D, 430, 240, PAL.red, 'center');
+          });
+          put(pl(DATA.offers, 'ОФФЕР', 'ОФФЕРА', 'ОФФЕРОВ', 'OFFER', 'OFFERS'), splitX + 42 + (1 - cl(p3)) * 80, 1465, D, 138, W - splitX - 106, PAL.ink, 'left');
+          put(DATA.offers ? S('ОДИН НАШЁЛСЯ', 'ONE LANDED') : S(`СЕЗОН ПРОДЛЁН НА ${DATA.year + 1}`, `RENEWED FOR SEASON ${DATA.year + 1}`), splitX + 42, 1545, B5, 34, W - splitX - 106, PAL.muted, 'left');
+          put(S('К СОЖАЛЕНИЮ — ХИТ ГОДА', '“UNFORTUNATELY” — HIT OF THE YEAR'), splitX + 42, 1615, M6, 22, W - splitX - 106, PAL.red, 'left');
+          x.restore();
+          x.restore();
+          swissPaper(x, false);
+        };
+
+        /* Modular Swiss Column Shutter Wipe */
+        const shutterWipe = (from, cols, nextFn) => {
+          if (t < from) return;
+          if (t > from + .68) { nextFn(); return; }
+          const n = 6, cw = W / n;
+          cols.forEach((col, j) => {
+            for (let i = 0; i < n; i++) {
+              const p = out(seg(t, from + j * .08 + i * .035, .36));
+              if (p > 0) { x.fillStyle = col; x.fillRect(i * cw, 0, cw + 1, H * p); }
+            }
+          });
+          x.save();
+          x.beginPath();
+          for (let i = 0; i < n; i++) {
+            const p = out(seg(t, from + cols.length * .08 + i * .035, .36));
+            if (p > 0) x.rect(i * cw, 0, cw + 1, H * p);
+          }
+          x.clip();
+          nextFn();
+          x.restore();
+        };
+
+        if (t < CUT1 + .7) actHello();
+        if (t < CUT2 + .7) shutterWipe(CUT1, [PAL.ink, PAL.bone], actCount);
+        if (t < CUT3 + .7) shutterWipe(CUT2, [PAL.red, PAL.ink], actBands);
+        shutterWipe(CUT3, [PAL.ink, PAL.red], actFinal);
+      }
+    },
+
+    /* 2. TRACK */
+    { id: 'track', when: () => DATA.track, bg: PAL.ink, stage: '#080807', dark: true, names: [],
+      label: () => S(`Трек года: ${DATA.track.lines.join(' ')} — ${DATA.track.plays} раз`, `Top track: ${DATA.track.lines.join(' ')} — ${DATA.track.plays} plays`),
+      draw(t) {
+        masthead(1, S('ТРЕК ГОДА', 'TOP TRACK'), true);
+        const p = out(seg(t, 0, .6));
+        text(S('САМАЯ ЧАСТАЯ ФРАЗА В ПОЧТЕ', 'MOST PLAYED LINE IN YOUR INBOX'), 64, 240, M(24, 600), PAL.red, 'left');
+        DATA.track.lines.forEach((l, i) => {
+          const lp = out(seg(t, .08 * i, .5));
+          x.save(); x.globalAlpha = lp;
+          put(l.toUpperCase(), 64, 420 + i * 165 + (1 - lp) * 30, D, 152, W - 128, PAL.bone, 'left');
+          x.restore();
+        });
+        hrule(880, true, 64, W - 64, 3);
+        const split = 430;
+        vrule(split, 880, H - 118, true, 2);
+        put(`×${DATA.track.plays}`, 64, 1280, D, 310, split - 96, PAL.red, 'left');
+        text(S('ПОВТОРЕНИЙ ЗА ГОД', 'PLAYS ON REPEAT'), 64, 1355, M(24, 400), 'rgba(245,242,234,0.62)', 'left');
+        if (DATA.track.note) {
+          const nLines = wrap(DATA.track.note, W - split - 110, B(42, 500));
+          nLines.forEach((ln, idx) => text(ln, split + 44, 1040 + idx * 58, B(42, 500), PAL.bone, 'left'));
+        }
+        text(S('АЛЬБОМ: «МЫ ВЫБРАЛИ ДРУГИХ»', 'ALBUM: “OTHER CANDIDATES”'), split + 44, 1355, M(22, 400), 'rgba(245,242,234,0.52)', 'left');
+        swissPaper(x, true);
+      }
+    },
+
+    /* 3. TRANSLATE */
+    { id: 'translate', when: () => DATA.translate?.length, bg: PAL.bone, stage: '#1c1b18', dark: false, names: [],
+      label: () => S('Переводчик с рекрутерского', 'Recruiter translator'),
+      draw(t) {
+        masthead(2, S('СЛОВАРЬ HR', 'HR DICTIONARY'), false);
+        put(S('С РЕКРУТЕРСКОГО', 'RECRUITER-SPEAK'), 64, 310, D, 132, W - 128, PAL.ink, 'left');
+        put(S('НА ЧЕЛОВЕЧЕСКИЙ', 'TO PLAIN ENGLISH'), 64, 442, D, 132, W - 128, PAL.red, 'left');
+        hrule(510, false, 64, W - 64, 3);
+        DATA.translate.forEach(([orig, mean, count], i) => {
+          const p = out(seg(t, .12 + i * .18, .5));
+          const y0 = 560 + i * 380;
+          x.save(); x.globalAlpha = p;
+          vrule(260, y0 - 20, y0 + 290, false, 2);
+          put(`${count}×`, 64, y0 + 135, D, 138, 175, PAL.red, 'left');
+          text(S('В ПИСЬМАХ', 'IN EMAILS'), 64, y0 + 185, M(20, 600), PAL.muted, 'left');
+          text(S('ЧТО НАПИСАЛИ', 'WHAT THEY WROTE'), 300, y0 + 26, M(20, 600), PAL.muted, 'left');
+          put(S(`«${orig}»`, `“${orig}”`), 300, y0 + 88, B7, 42, W - 364, PAL.ink, 'left');
+          text(S('ЧТО ЭТО ЗНАЧИТ', 'WHAT IT MEANS'), 300, y0 + 168, M(20, 600), PAL.red, 'left');
+          put(mean, 300, y0 + 228, B5, 42, W - 364, PAL.ink, 'left');
+          if (i < DATA.translate.length - 1) hrule(y0 + 325, false, 64, W - 64, 2);
+          x.restore();
+        });
+        swissPaper(x, false);
+      }
+    },
+
+    /* 4. ARTIST (TOP COMPANIES) */
+    { id: 'artist', when: () => DATA.top?.length, bg: PAL.bone, stage: '#1c1b18', dark: false,
+      names: (DATA.top ?? []).map(([id]) => id),
+      label: () => S('Топ компаний по отказам', 'Top rejecting companies'),
+      draw(t) {
+        masthead(3, S('ЛИДЕРЫ ПО ОТКАЗАМ', 'TOP REJECTORS'), false);
+        const [firstId, firstN] = DATA.top[0];
+        text(S('№ 01 · ЧЕМПИОН ГОДА', 'NO. 01 · CHAMPION OF THE YEAR'), 64, 232, M(24, 600), PAL.red, 'left');
+        drawCompany(firstId, 64, 445, 220, W - 128, false, D, PAL.ink);
+        put(`${firstN} ${pl(firstN, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS')}`, 64, 585, D, 112, W - 128, PAL.red, 'left');
+        if (DATA.topNote) {
+          wrap(DATA.topNote, W - 128, B(34, 500)).forEach((ln, idx) => text(ln, 64, 668 + idx * 46, B(34, 500), PAL.muted, 'left'));
+        }
+        hrule(790, false, 64, W - 64, 3);
+        DATA.top.slice(1).forEach(([id, n], idx) => {
+          const y = 925 + idx * 195;
+          const p = out(seg(t, .15 + idx * .12, .45));
+          x.save(); x.globalAlpha = p;
+          text(`0${idx + 2}`, 64, y, M(34, 600), PAL.muted, 'left');
+          vrule(148, y - 64, y + 36, false, 2);
+          drawCompany(id, 184, y + 6, 86, 610, false, D, PAL.ink);
+          put(`${n}×`, W - 64, y + 6, D, 92, 160, PAL.red, 'right');
+          hrule(y + 66, false, 64, W - 64, 1.5);
+          x.restore();
+        });
+        swissPaper(x, false);
+      }
+    },
+
+    /* 5. GHOST */
+    { id: 'ghost', when: () => DATA.silent, bg: PAL.ink, stage: '#080807', dark: true, names: [],
+      label: () => S(`Тишина: ${DATA.silent} из ${DATA.applied} (${pctSilent}%)`, `Ghosted: ${DATA.silent} of ${DATA.applied} (${pctSilent}%)`),
+      draw(t) {
+        masthead(4, S('ИНДЕКС ТИШИНЫ', 'SILENCE INDEX'), true);
+        const p = out(seg(t, 0, .7));
+        put(`${pctSilent}%`, 64, 610, D, 390, W - 128, PAL.bone, 'left');
+        text(S('ОТКЛИКОВ ОСТАЛИСЬ БЕЗ ЕДИНОГО ОТВЕТА', 'OF APPLICATIONS GOT ZERO REPLY'), 64, 705, M(26, 600), PAL.red, 'left');
+        hrule(765, true, 64, W - 64, 2);
+        /* Proportion bar */
+        const bw = W - 128;
+        x.fillStyle = 'rgba(245,242,234,0.14)'; x.fillRect(64, 845, bw, 76);
+        x.fillStyle = PAL.red; x.fillRect(64, 845, bw * (DATA.silent / DATA.applied) * p, 76);
+        text(S(`${DATA.silent} ИЗ ${DATA.applied} ОТКЛИКОВ`, `${DATA.silent} OF ${DATA.applied} APPLICATIONS`), 64, 985, M(32, 600), PAL.bone, 'left');
+        hrule(1060, true, 64, W - 64, 2);
+        if (DATA.ghostNote) {
+          wrap(DATA.ghostNote.toUpperCase(), W - 128, D(92)).forEach((ln, idx) => text(ln, 64, 1220 + idx * 108, D(92), PAL.bone, 'left'));
+        }
+        text(S('СТАТУС: «МЫ ОБЯЗАТЕЛЬНО ВЕРНЁМСЯ С ОБРАТНОЙ СВЯЗЬЮ»', 'STATUS: “WE WILL DEFINITELY GET BACK TO YOU”'), 64, H - 175, M(22, 400), 'rgba(245,242,234,0.52)', 'left');
+        swissPaper(x, true);
+      }
+    },
+
+    /* 6. NOREPLY */
+    { id: 'noreply', when: () => DATA.noreply, bg: PAL.bone, stage: '#1a1a18', dark: false, names: [],
+      label: () => S(`Писем от no-reply: ${DATA.noreply}`, `Emails from no-reply: ${DATA.noreply}`),
+      draw(t) {
+        masthead(5, S('КОРРЕСПОНДЕНЦИЯ', 'CORRESPONDENCE'), false);
+        text(S('ГЛАВНЫЙ СОБЕСЕДНИК ГОДА', 'CLOSEST RELATIONSHIP OF THE YEAR'), 64, 240, M(24, 600), PAL.muted, 'left');
+        put('NO-REPLY@', 64, 420, D, 178, W - 128, PAL.ink, 'left');
+        hrule(485, false, 64, W - 64, 3);
+        const p = out(seg(t, .1, .6));
+        put(num(Math.round(DATA.noreply * p)), 64, 960, D, 440, W - 128, PAL.red, 'left');
+        text(S('АВТОМАТИЧЕСКИХ ПИСЕМ ЗА ГОД', 'AUTOMATED EMAILS THIS YEAR'), 64, 1050, M(28, 600), PAL.ink, 'left');
+        hrule(1125, false, 64, W - 64, 2);
+        const mid = 540;
+        vrule(mid, 1125, 1475, false, 2);
+        hrule(1475, false, 64, W - 64, 2);
+        text(S('РОБОТ НАПИСАЛ', 'BOT SENT'), 64, 1220, M(22, 600), PAL.muted, 'left');
+        put(`${DATA.noreply}`, 64, 1380, D, 150, 420, PAL.ink, 'left');
+        text(S('МОЖНО ОТВЕТИТЬ', 'REPLIES ALLOWED'), mid + 44, 1220, M(22, 600), PAL.muted, 'left');
+        put('0', mid + 44, 1380, D, 150, 420, PAL.red, 'left');
+        put(S('ИДЕАЛЬНЫЕ ОДНОСТОРОННИЕ ОТНОШЕНИЯ', 'THE PERFECT ONE-WAY RELATIONSHIP'), 64, 1590, B5, 34, W - 128, PAL.muted, 'left');
+        swissPaper(x, false);
+      }
+    },
+
+    /* 7. LINKEDIN */
+    { id: 'linkedin', when: () => DATA.linkedin, bg: PAL.bone, stage: '#1a1a18', dark: false, names: [],
+      label: () => S(`LinkedIn: ${DATA.linkedin.applied} откликов, ${DATA.linkedin.outreach} рекрутеров`, `LinkedIn: ${DATA.linkedin.applied} applied, ${DATA.linkedin.outreach} recruiters`),
+      draw(t) {
+        const l = DATA.linkedin;
+        masthead(6, S('КАНАЛ · LINKEDIN', 'CHANNEL · LINKEDIN'), false);
+        put('LINKEDIN', 64, 330, D, 170, W - 128, PAL.ink, 'left');
+        put(l.quote || S('«Созвон на 15 минут?»', '“Quick 15-min chat?”'), 64, 425, B5, 44, W - 128, PAL.red, 'left');
+        hrule(490, false, 64, W - 64, 3);
+        const mid = 540;
+        vrule(mid, 490, 1260, false, 2);
+        hrule(875, false, 64, W - 64, 2);
+        const cells = [
+          [64, 555, S('ОТКЛИКОВ', 'APPLIED'), l.applied, `EASY APPLY: ${l.easyApply}`, PAL.ink],
+          [mid + 44, 555, S('ПИСАЛИ РЕКРУТЕРЫ', 'RECRUITER OUTREACH'), l.outreach, `INMAIL: ${l.inmails}`, PAL.ink],
+          [64, 940, S('ТИШИНА В ЧАТАХ', 'GHOSTED IN DMS'), l.ghosted, S('ПОСЛЕ ПЕРЕПИСКИ', 'AFTER MESSAGING'), PAL.red],
+          [mid + 44, 940, S('ДУБЛЕЙ УБРАНО', 'DUPLICATES MERGED'), l.deduped || 0, S('СОВПАЛО С ПОЧТОЙ', 'MATCHED EMAIL'), PAL.ink],
+        ];
+        cells.forEach(([cx, cy, cap, val, sub, col], idx) => {
+          const p = out(seg(t, idx * .1, .5));
+          x.save(); x.globalAlpha = p;
+          text(cap, cx, cy, M(22, 600), PAL.muted, 'left');
+          put(num(val), cx, cy + 185, D, 185, 420, col, 'left');
+          text(sub, cx, cy + 245, M(22, 400), PAL.muted, 'left');
+          x.restore();
+        });
+        hrule(1260, false, 64, W - 64, 3);
+        if (l.note) {
+          wrap(l.note, W - 128, B(42, 500)).forEach((ln, idx) => text(ln, 64, 1390 + idx * 58, B(42, 500), PAL.ink, 'left'));
+        }
+        swissPaper(x, false);
+      }
+    },
+
+    /* 8. SERIES */
+    { id: 'series', when: () => DATA.series, bg: PAL.ink, stage: '#080807', dark: true,
+      names: DATA.series ? [DATA.series.id] : [],
+      label: () => S(`Сериал года: ${DATA.series.days} дней`, `Series of the year: ${DATA.series.days} days`),
+      draw(t) {
+        const s = DATA.series;
+        masthead(7, S('СЕРИАЛ ГОДА', 'SERIES OF THE YEAR'), true);
+        text(S('ПРОИЗВОДСТВО:', 'PRODUCED BY:'), 64, 228, M(22, 600), PAL.red, 'left');
+        drawCompany(s.id, 64, 385, 160, W - 128, true, D, PAL.bone);
+        put(`${s.days} ${pl(s.days, 'ДЕНЬ', 'ДНЯ', 'ДНЕЙ', 'DAY', 'DAYS')} · ${s.episodes.length} ${pl(s.episodes.length, 'ЭПИЗОД', 'ЭПИЗОДА', 'ЭПИЗОДОВ', 'EPISODE', 'EPISODES')}`, 64, 470, M6, 30, W - 128, PAL.red, 'left');
+        hrule(525, true, 64, W - 64, 3);
+        s.episodes.forEach(([ep, dt], i) => {
+          const y = 650 + i * 215;
+          const p = out(seg(t, .1 + i * .15, .45));
+          x.save(); x.globalAlpha = p;
+          text(`EP.0${i + 1}`, 64, y, M(24, 600), PAL.red, 'left');
+          text(dt.toUpperCase(), 64, y + 44, M(26, 400), 'rgba(245,242,234,0.62)', 'left');
+          vrule(310, y - 34, y + 70, true, 2);
+          wrap(ep, W - 400, B(44, 700)).forEach((ln, k) => text(ln, 348, y + 12 + k * 52, B(44, 700), PAL.bone, 'left'));
+          hrule(y + 110, true, 64, W - 64, 1.5);
+          x.restore();
+        });
+        const rev = s.review.join(' ');
+        wrap(rev, W - 128, B(38, 500)).forEach((ln, idx) => text(ln, 64, 1420 + idx * 50, B(38, 500), 'rgba(245,242,234,0.85)', 'left'));
+        if (s.finale) text(s.finale.toUpperCase(), 64, 1650, M(24, 600), PAL.red, 'left');
+        swissPaper(x, true);
+      }
+    },
+
+    /* 9. BINGO */
+    { id: 'bingo', when: () => DATA.bingo, bg: PAL.bone, stage: '#1a1a18', dark: false, names: [],
+      label: () => S('Бинго отказов', 'Rejection bingo'),
+      draw(t) {
+        masthead(8, S('БИНГО ОТКАЗОВ', 'REJECTION BINGO'), false);
+        const hitsCount = DATA.bingo.filter(c => c[1]).length;
+        put(S('БИНГО ОТКАЗОВ', 'REJECTION BINGO'), 64, 305, D, 134, W - 128, PAL.ink, 'left');
+        const gx = 64, gy = 370, size = (W - 128) / 3;
+        DATA.bingo.slice(0, 9).forEach(([txt, on], i) => {
+          const cx = gx + (i % 3) * size, cy = gy + Math.floor(i / 3) * size;
+          const p = out(seg(t, i * .06, .35));
+          x.save(); x.globalAlpha = p;
+          x.fillStyle = on ? (i === 0 ? PAL.red : PAL.ink) : PAL.bone;
+          x.fillRect(cx, cy, size, size);
+          x.strokeStyle = PAL.ink; x.lineWidth = 3;
+          x.strokeRect(cx, cy, size, size);
+          text(`0${i + 1}`, cx + 18, cy + 38, M(18, 600), on ? 'rgba(245,242,234,0.58)' : PAL.muted, 'left');
+          text(on ? '■' : '□', cx + size - 18, cy + 38, M(22, 600), on ? PAL.bone : PAL.muted, 'right');
+          const lines = wrap(txt, size - 36, B(30, 700));
+          lines.forEach((ln, k) => text(ln, cx + 18, cy + size / 2 - (lines.length - 1) * 18 + k * 36 + 18, B(30, 700), on ? PAL.bone : PAL.muted, 'left'));
+          x.restore();
+        });
+        put(`${hitsCount} / ${DATA.bingo.length}`, 64, 1580, D, 210, 420, PAL.red, 'left');
+        text(S('СОВПАДЕНИЙ ЗА ГОД', 'SQUARES HIT THIS YEAR'), 64, 1650, M(24, 600), PAL.ink, 'left');
+        put(S('А У ТЕБЯ?', 'AND YOU?'), W - 64, 1580, D, 110, 420, PAL.ink, 'right');
+        swissPaper(x, false);
+      }
+    },
+
+    /* 10. RECEIPT */
+    { id: 'receipt', bg: PAL.bone, stage: '#1a1a18', dark: false,
+      names: waitsList.map(w => w[2].id),
+      label: () => S(`Итог года: ${DATA.applied} откликов, ${DATA.offers} офферов`, `Year summary: ${DATA.applied} applied, ${DATA.offers} offers`),
+      draw(t) {
+        masthead(9, S('ИТОГ ГОДА', 'YEAR IN REVIEW'), false);
+        put(`${DATA.applied} ${pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS')}`, 64, 340, D, 168, W - 128, PAL.ink, 'left');
+        put(`${DATA.rejected} ${pl(DATA.rejected, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS')}`, 64, 510, D, 168, W - 128, PAL.ink, 'left');
+        hrule(570, false, 64, W - 64, 3);
+        const stats = [
+          [S('ТИШИНА', 'GHOSTED'), num(DATA.silent)],
+          [S('ЕЩЁ ДУМАЮТ', 'STILL PENDING'), num(DATA.pending)],
+          [S('ИНТЕРВЬЮ', 'INTERVIEWS'), num(DATA.interviews)],
+          [S('ЧЕРЕЗ LINKEDIN', 'VIA LINKEDIN'), num(DATA.linkedin?.applied || 0)],
+        ];
+        stats.forEach(([k, v], i) => {
+          const y = 636 + i * 74;
+          text(k, 64, y, B(30, 500), PAL.ink, 'left');
+          text(v, W - 64, y, M(32, 600), PAL.ink, 'right');
+          hrule(y + 24, false, 64, W - 64, i === stats.length - 1 ? 3 : 1.5);
+        });
+        waitsList.forEach(([key, label, f], i) => {
+          const y = 955 + i * 150;
+          text(label.toUpperCase(), 64, y, B(30, 700), PAL.ink, 'left');
+          text(f.value.toUpperCase(), W - 64, y, M(32, 600), PAL.red, 'right');
+          drawCompany(f.id, 64, y + 54, 30, 380, false, M4, PAL.muted);
+          put(f.note, W - 64, y + 54, M4, 22, 470, PAL.muted, 'right');
+          hrule(y + 84, false, 64, W - 64, i === waitsList.length - 1 ? 3 : 1.5);
+        });
+        /* Iconic Swiss lower grid with monumental red 0 */
+        const splitX = 320;
+        const gridTop = 955 + Math.max(0, waitsList.length - 1) * 150 + 84;
+        vrule(splitX, gridTop, H - 118, false, 2);
+        put(num(DATA.offers), 64, 1690, D, 410, 230, PAL.red, 'left');
+        put(pl(DATA.offers, 'ОФФЕР', 'ОФФЕРА', 'ОФФЕРОВ', 'OFFER', 'OFFERS'), splitX + 42, 1485, D, 142, W - splitX - 106, PAL.ink, 'left');
+        put(DATA.offers ? S('ОДИН ЕСТЬ', 'ONE LANDED') : S(`СЕЗОН ПРОДЛЁН НА ${DATA.year + 1}`, `RENEWED FOR SEASON ${DATA.year + 1}`), splitX + 42, 1555, B5, 30, W - splitX - 106, PAL.muted, 'left');
+        const boxW = W - 64 - (splitX + 42);
+        x.fillStyle = PAL.ink; x.fillRect(splitX + 42, 1602, boxW, 68);
+        put(`${S('АРХЕТИП', 'ARCHETYPE')}: ${DATA.archetype.join(' ').toUpperCase()}`, splitX + 64, 1645, M6, 23, boxW - 44, PAL.bone, 'left');
+        swissPaper(x, false);
+      }
+    },
+  ].filter(c => !c.when || c.when());
+}
+
+return {
+  id: 'swiss',
+  nameRu: 'Швейцарский',
+  nameEn: 'Swiss Poster',
+  stageDefault: STYLE_META.stageDefault,
+  settled: 2.4,
+  len: 8.5,
+  fontSpecs: STYLE_META.fontSpecs,
+  buildCards,
+};
+})(),
+(() => {
+/* === AVANT-GARDE / CONSTRUCTIVIST POSTER (Rodchenko & Lissitzky, 10 bespoke cards) === */
+const STYLE_META = {
+  titleSuffix: 'Авангард',
+  stageDefault: '#181410',
+  fontsUrl: 'https://fonts.googleapis.com/css2?family=Golos+Text:wght@500;700;900&family=IBM+Plex+Mono:wght@500;700&family=Oswald:wght@600;700&display=swap',
+  fontSpecs: ['700 40px "Oswald"', '700 40px "Golos Text"', '500 40px "Golos Text"', '700 40px "IBM Plex Mono"', '500 40px "IBM Plex Mono"'],
+};
+
+const PAL = {
+  paper: '#efe2c8',
+  paper2: '#e4d3b3',
+  ink: '#151412',
+  red: '#c41e1e',
+  ochre: '#d69b24',
+  muted: '#5e5344',
+  cream: '#f5ead4',
+};
+
+const D = s => `700 ${s}px "Oswald","Arial Narrow",sans-serif`;
+const B = (s, w = 700) => `${w} ${s}px "Golos Text",system-ui,sans-serif`;
+const B5 = s => B(s, 500);
+const B7 = s => B(s, 700);
+const M = (s, w = 500) => `${w} ${s}px "IBM Plex Mono",monospace`;
+const M5 = s => M(s, 500);
+const M7 = s => M(s, 700);
+
+let lithoPat = null;
+function lithoGrain(ctx) {
+  if (!lithoPat) {
+    const c = document.createElement('canvas'); c.width = 240; c.height = 240;
+    const g = c.getContext('2d'), img = g.createImageData(240, 240), d = img.data;
+    let s = 1924; const r = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
+    for (let i = 0; i < d.length; i += 4) {
+      const v = r();
+      if (v > 0.45) continue;
+      const dark = v < 0.24;
+      d[i] = dark ? 24 : 248; d[i+1] = dark ? 20 : 238; d[i+2] = dark ? 14 : 210;
+      d[i+3] = Math.round((dark ? 22 : 16) * r());
+    }
+    g.putImageData(img, 0, 0);
+    lithoPat = ctx.createPattern(c, 'repeat');
+  }
+  ctx.fillStyle = lithoPat; ctx.fillRect(0, 0, W, H);
+  /* Subtle warm paper vignette */
+  const gr = ctx.createRadialGradient(W/2, H/2, 320, W/2, H/2, 1180);
+  gr.addColorStop(0, 'rgba(0,0,0,0)');
+  gr.addColorStop(1, 'rgba(38,24,8,0.14)');
+  ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
+}
+
+function posterFrame(idx, tag, dark = false) {
+  const border = dark ? PAL.red : PAL.ink;
+  const accent = dark ? PAL.cream : PAL.red;
+  const fg = dark ? PAL.paper : PAL.ink;
+  /* Heavy outer constructivist frame */
+  x.strokeStyle = border; x.lineWidth = 14;
+  x.strokeRect(32, 32, W - 64, H - 64);
+  x.strokeStyle = accent; x.lineWidth = 3;
+  x.strokeRect(50, 50, W - 100, H - 100);
+  /* Top masthead strip */
+  x.fillStyle = border; x.fillRect(50, 50, W - 100, 62);
+  text(`${S('К СОЖАЛЕНИЮ', 'UNFORTUNATELY')} · ${DATA.year}`, 74, 91, M7(24), PAL.paper, 'left');
+  text(tag.toUpperCase(), W - 74, 91, M7(22), PAL.ochre, 'right');
+  /* Bottom footer strip */
+  x.fillStyle = dark ? 'rgba(239,226,200,0.12)' : 'rgba(21,20,18,0.08)';
+  x.fillRect(50, H - 108, W - 100, 58);
+  x.fillStyle = border; x.fillRect(50, H - 111, W - 100, 4);
+  text(`${S('ЛИСТ', 'PLATE')} ${String(idx + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`, 74, H - 70, M7(22), fg, 'left');
+  text(S('ОТЧЁТ ПОИСКА РАБОТЫ', 'JOB SEARCH MANIFESTO'), W - 74, H - 70, M5(20), dark ? PAL.ochre : PAL.muted, 'right');
+}
+
+/* Tilted Constructivist Ribbon */
+function ribbon(cx, cy, w, h, angleDeg, bg, fg, label, size = 62, fontFn = D) {
+  x.save();
+  x.translate(cx, cy);
+  x.rotate(angleDeg * Math.PI / 180);
+  /* Subtle off-register litho drop */
+  x.fillStyle = 'rgba(21,20,18,0.22)';
+  x.fillRect(-w/2 + 8, -h/2 + 8, w, h);
+  x.fillStyle = bg;
+  x.fillRect(-w/2, -h/2, w, h);
+  put(label, 0, size * 0.34, fontFn, size, w - 48, fg, 'center');
+  x.restore();
+}
+
+/* 3-state Constructivist company block: full -> P▪▪▪▪y -> black censorship bar */
+function drawCompany(id, a, b, size, maxW, dark = false, fontFn = D, accentColor = null) {
+  const s = hid[id], name = DATA.companies[id];
+  const fg = accentColor || (dark ? PAL.paper : PAL.ink);
+  const z = fit(name.toUpperCase(), maxW, size, fontFn);
+  const disp = fontFn === D ? name.toUpperCase() : name;
+  x.font = fontFn(z);
+  const fullW = Math.min(maxW, x.measureText(disp).width);
+  const h = Math.max(38, z * 1.12);
+  hits.push({ id, a, b: b - h * 0.82, w: Math.max(fullW + 14, Math.min(maxW, 180)), h });
+
+  if (s.lv === 0) {
+    text(disp, a, b, fontFn(z), fg, 'left');
+  } else if (s.lv === 1) {
+    const maskedStr = mask(name).map(ch => ch ?? '▪').join('');
+    const md = fontFn === D ? maskedStr.toUpperCase() : maskedStr;
+    const mz = fit(md, maxW, size, fontFn);
+    text(md, a, b, fontFn(mz), fg, 'left');
+  } else {
+    const bw = Math.max(140, Math.min(maxW, fullW + 18));
+    const bh = Math.max(34, z * 0.92);
+    x.fillStyle = dark ? PAL.red : PAL.ink;
+    x.fillRect(a, b - bh * 0.86, bw, bh);
+    text(S('ЦЕНЗУРА', 'CENSORED'), a + 14, b - bh * 0.18, M7(Math.max(16, Math.min(24, bh * 0.44))), PAL.paper, 'left');
+  }
+}
+
+function buildCards() {
+  const pctSilent = Math.round(DATA.silent / DATA.applied * 100);
+  const waitsList = [['fastest', T.receipt.fastest, DATA.fastest], ['longest', T.receipt.longest, DATA.longest]].filter(w => w[2]);
+
+  return [
+    /* 1. INTRO — Aggressive 3-Act Rodchenko / Lissitzky Agitprop Montage */
+    { id: 'intro', bg: PAL.paper, stage: '#1a1410', dark: false, names: [], len: 10.5, end: 8.8,
+      label: () => S(`${DATA.year}: ${DATA.applied} откликов, ${DATA.rejected} отказов, ${DATA.offers} офферов`, `${DATA.year}: ${DATA.applied} applications, ${DATA.rejected} rejections, ${DATA.offers} offers`),
+      draw(t) {
+        const CUT1 = 1.75, CUT2 = 4.35, CUT3 = 6.55;
+        const rays = (cx, cy, c, n, sp) => {
+          for (let i = 0; i < n; i++) {
+            const q = (i / n) * TAU + t * sp, w = TAU / n / 4;
+            poly([[cx, cy], [cx + Math.cos(q - w) * 1650, cy + Math.sin(q - w) * 1650], [cx + Math.cos(q + w) * 1650, cy + Math.sin(q + w) * 1650]], c);
+          }
+        };
+
+        /* Act 1: Blazing Crimson Sunburst + Diagonal Agitprop Slam */
+        const actHello = () => {
+          const h1 = seg(t, .06, .30), h2 = seg(t, .44, .30);
+          const shake = (h1 > 0 && h1 < 1 ? (1 - h1) * 20 : 0) + (h2 > 0 && h2 < 1 ? (1 - h2) * 26 : 0);
+          x.save();
+          x.translate(Math.sin(t * 75) * shake, Math.cos(t * 68) * shake);
+          x.fillStyle = PAL.red; x.fillRect(-40, -40, W + 80, H + 80);
+          rays(540, 960, 'rgba(21,20,18,0.22)', 16, .62);
+          /* Piercing diagonal ochre beam */
+          poly([[0, 1280], [W, 760], [W, 980], [0, 1500]], PAL.ochre);
+
+          const words = [[S('НУ ЧТО,', 'HERE WE'), -7, 790, PAL.ink, PAL.paper], [S('ПОГНАЛИ!', 'GO AGAIN!'), 5, 1170, PAL.paper, PAL.ink]];
+          words.forEach(([word, deg, cy, bg, fg], i) => {
+            const p = seg(t, .06 + i * .38, .38); if (!p) return;
+            const sc = 1 + 2.6 * Math.pow(1 - p, 3);
+            const z = fit(word, 860, 240, D);
+            for (let e = 4; e >= 0; e--) {
+              at(540 + e * 12, cy + e * 14, (deg * Math.PI / 180) + Math.sin(t * 8 + i) * .018, sc * (1 + (1 - p) * e * .12), () => {
+                x.globalAlpha = cl(p * 6) * (e === 0 ? 1 : 0.45);
+                if (e === 0) {
+                  x.fillStyle = bg; x.fillRect(-470, -z * .72, 940, z * 1.12);
+                  x.strokeStyle = PAL.ink; x.lineWidth = 8; x.strokeRect(-470, -z * .72, 940, z * 1.12);
+                }
+                text(word, 0, z * .22, D(z), e === 0 ? fg : (e % 2 ? PAL.ochre : PAL.ink), 'center');
+              });
+            }
+            x.globalAlpha = 1;
+          });
+          x.restore();
+          posterFrame(0, S('АГИТПЛАКАТ · СТАРТ', 'AGITPROP · START'), true);
+          lithoGrain(x);
+        };
+
+        /* Act 2: Carbon Black Propaganda Storm + Exploding Crimson Disc 0 -> 183 */
+        const actCount = () => {
+          const past = Math.max(0, t - CUT1);
+          const pCnt = seg(t, CUT1 + .22, 1.08);
+          const nVal = Math.round(DATA.applied * out(pCnt));
+          const hit = seg(t, CUT1 + 1.30, .38);
+          const shake = hit > 0 && hit < 1 ? Math.sin(hit * Math.PI) * 26 : 0;
+
+          x.save();
+          x.translate(Math.sin(t * 88) * shake, Math.cos(t * 79) * shake);
+          x.fillStyle = PAL.ink; x.fillRect(-40, -40, W + 80, H + 80);
+          rays(540, 920, 'rgba(196,30,30,0.22)', 12, -.42);
+
+          /* 48 flying telegraph cards & Lissitzky red/ochre triangles */
+          const fly = past * .62 + past * past * .09;
+          [...Array(48).keys()].map(i => [(rnd(i * 2.7) + fly) % 1, i]).sort((a, b) => a[0] - b[0]).forEach(([z, i]) => {
+            const q = i * 2.4, d = 170 + Math.pow(z, 2.3) * 1320;
+            const sz = 24 + z * z * 230;
+            const px = 540 + Math.cos(q) * d * .74, py = 920 + Math.sin(q) * d;
+            x.save(); x.globalAlpha = cl(z * 5);
+            at(px, py, Math.sin(i * 5 + t * 2.8) * .65, 1, () => {
+              if (i % 3 === 0) {
+                poly([[0, -sz * .55], [sz * .55, sz * .45], [-sz * .55, sz * .45]], i % 2 ? PAL.red : PAL.ochre);
+              } else {
+                const h = sz * .66;
+                x.fillStyle = i % 4 === 1 ? PAL.paper : PAL.cream;
+                x.fillRect(-sz/2, -h/2, sz, h);
+                x.strokeStyle = PAL.ink; x.lineWidth = Math.max(2, sz * .03); x.strokeRect(-sz/2, -h/2, sz, h);
+                x.fillStyle = PAL.red; x.fillRect(-sz/2, -h/2, sz * .16, h);
+              }
+            });
+            x.restore();
+          });
+
+          /* Impact crimson disc behind counter */
+          const discR = 320 * back(seg(t, CUT1 + .15, .45)) * (1 + Math.sin(hit * Math.PI) * .18);
+          x.beginPath(); x.arc(540, 920, Math.max(0, discR), 0, TAU); x.fillStyle = PAL.red; x.fill();
+          if (hit > 0 && hit < .26) {
+            x.fillStyle = `rgba(214,155,36,${(1 - hit / .26) * 0.34})`;
+            x.fillRect(0, 0, W, H);
+          }
+
+          /* Giant counter 0 -> 183 */
+          const pop = back(seg(t, CUT1 + .14, .4)) * (1 + Math.sin(hit * Math.PI) * .16);
+          at(540, 1035, Math.sin(t * 10) * .025 * (1 - hit), pop, () => {
+            const z = fit(num(DATA.applied), 860, 520, D);
+            for (let e = 4; e >= 0; e--) {
+              text(num(nVal), e * 10, e * 12, D(z), e === 0 ? PAL.paper : (e <= 2 ? PAL.ink : PAL.ochre), 'center');
+            }
+          });
+
+          const ribSlam = (label, cy, start, deg, bg, fg) => {
+            const rp = seg(t, start, .36); if (!rp) return;
+            const s = back(rp);
+            x.save(); x.globalAlpha = cl(rp * 4);
+            at(540, cy + (1 - out(rp)) * 160, deg * Math.PI / 180, s, () => {
+              ribbon(0, 0, 910, 134, 0, bg, fg, label, 84, D);
+            });
+            x.restore();
+          };
+          ribSlam(`${pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS')} ${S('ЗА ГОД', 'THIS YEAR')}`, 1350, CUT1 + .46, -4, PAL.ochre, PAL.ink);
+          ribSlam(S('И ВОТ ЧТО ТЕБЕ ОТВЕТИЛИ', 'AND HERE IS WHAT CAME BACK'), 1555, CUT1 + 1.52, 3, PAL.paper, PAL.ink);
+          x.restore();
+          posterFrame(0, S('СВОДКА ОТКЛИКОВ', 'APPLICATION DISPATCH'), true);
+          lithoGrain(x);
+        };
+
+        /* Act 3A: Constructivist Kinetic Accordion Bands (4.35 -> 6.55s) */
+        const actBands = () => {
+          const rows = [
+            { c: PAL.red, ink: PAL.paper, a: .9 },
+            { c: PAL.paper, ink: PAL.ink, a: .6 },
+            { c: PAL.ink, ink: PAL.ochre, a: -1 },
+            { c: PAL.ochre, ink: PAL.ink, a: 1.1 },
+            { c: PAL.ink, ink: PAL.paper, a: .48 },
+            { c: PAL.red, ink: PAL.ochre, a: .78 },
+          ];
+          const wt = rows.map((q, i) => i === 3
+            ? 4.1 * back(seg(t, CUT2 + q.a, .48))
+            : (q.a < 0 ? 1 : back(seg(t, CUT2 + q.a, .42))) * (1 + .58 * Math.sin(t * 3.2 + i * 1.35)));
+          const sum = wt.reduce((a, b) => a + Math.max(0, b), 0);
+          let y = 0;
+          rows.forEach((q, i) => {
+            const h = Math.max(0, wt[i]) / sum * H; if (h < 2) return;
+            x.save(); x.beginPath(); x.rect(0, y, W, h + 1); x.clip();
+            x.fillStyle = q.c; x.fillRect(0, y, W, h + 1);
+            const s = i === 3 ? String(DATA.year) : S('К СОЖАЛЕНИЮ,', 'UNFORTUNATELY,');
+            x.font = D(200); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+            const m = x.measureText(s), up = m.actualBoundingBoxAscent, dn = Math.max(0, m.actualBoundingBoxDescent);
+            const kx = 1004 / m.width, sy = (h * .86) / (up + dn), by = y + h * .07 + up * sy;
+            x.fillStyle = q.ink;
+            [...s].forEach((ch, j) => {
+              x.save();
+              x.translate(38 + x.measureText(s.slice(0, j)).width * kx, by);
+              x.scale(kx, sy * (1 - (i === 3 ? .06 : .16) * (1 + Math.sin(t * 5.0 + j * .6 + i * 1.6))));
+              x.fillText(ch, 0, 0);
+              x.restore();
+            });
+            x.restore();
+            y += h;
+          });
+          lithoGrain(x);
+        };
+
+        /* Act 3B: Rodchenko Hero Poster Slam (6.55 -> 10.5s, settled at 8.8s) */
+        const actFinal = () => {
+          const lt = Math.max(0, t - CUT3);
+          const p1 = back(seg(lt, 0, .42)), p2 = back(seg(lt, .22, .45)), p3 = back(seg(lt, .68, .50));
+          const zeroHit = seg(lt, .78, .35);
+          const shake = zeroHit > 0 && zeroHit < 1 ? Math.sin(zeroHit * Math.PI) * 18 : 0;
+
+          x.save();
+          x.translate(Math.sin(t * 84) * shake, Math.cos(t * 76) * shake);
+          x.fillStyle = PAL.paper; x.fillRect(-40, -40, W + 80, H + 80);
+
+          /* Diagonal ochre beam slashing across */
+          const bp = out(seg(lt, 0, .38));
+          x.save();
+          x.fillStyle = PAL.ochre;
+          x.beginPath(); x.moveTo(50, 720); x.lineTo(50 + (W - 100) * bp, 720 - 240 * bp); x.lineTo(50 + (W - 100) * bp, 980 - 240 * bp); x.lineTo(50, 980); x.closePath(); x.fill();
+          /* Black geometric wedge piercing from right */
+          const wp = out(seg(lt, .2, .4));
+          x.fillStyle = PAL.ink;
+          x.beginPath(); x.moveTo(W - 50, 880); x.lineTo(W - 50 - (W - 440) * wp, 880 + 330 * wp); x.lineTo(W - 50, 1340); x.closePath(); x.fill();
+
+          /* Shockwave ring behind crimson disc */
+          if (zeroHit > 0 && zeroHit < 1) {
+            x.strokeStyle = PAL.ink; x.lineWidth = (1 - zeroHit) * 20;
+            x.globalAlpha = (1 - zeroHit) * 0.55;
+            x.beginPath(); x.arc(285, 1465, 215 + out(zeroHit) * 220, 0, TAU); x.stroke();
+            x.globalAlpha = 1;
+          }
+          x.beginPath(); x.arc(285, 1465, Math.max(0, 215 * p3), 0, TAU); x.fillStyle = PAL.red; x.fill();
+          x.restore();
+
+          /* Top monumental figures */
+          x.save(); x.globalAlpha = cl(lt * 5);
+          put(`${DATA.applied}`, 78 - (1 - cl(p1)) * 120, 420, D, 290, 460, PAL.ink, 'left');
+          put(pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS'), 78, 515, D, 84, 520, PAL.red, 'left');
+          text(S('ОТПРАВЛЕНО ЗА ГОД', 'SUBMITTED THIS YEAR'), 78, 560, M7(22), PAL.muted, 'left');
+          x.restore();
+
+          /* Slanted black ribbon slamming in */
+          x.save(); x.globalAlpha = cl((lt - .18) * 5);
+          at(540, 785, 0, mix(1.9, 1, cl(p2)), () => {
+            ribbon(0, 0, 920, 152, -7, PAL.ink, PAL.paper, `${DATA.rejected} ${pl(DATA.rejected, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS')}!`, 112, D);
+          });
+          x.restore();
+
+          /* Right breakdown blocks snapping in */
+          const mini = [
+            [S('ТИШИНА', 'GHOSTED'), num(DATA.silent), PAL.ink],
+            [S('ИНТЕРВЬЮ', 'INTERVIEWS'), num(DATA.interviews), PAL.red],
+            [S('ЕЩЁ ДУМАЮТ', 'PENDING'), num(DATA.pending), PAL.ink],
+            ['LINKEDIN', num(DATA.linkedin?.applied || 0), PAL.ochre],
+          ];
+          mini.forEach(([k, v, col], i) => {
+            const mp = out(seg(lt, .32 + i * .09, .32));
+            const y = 1020 + i * 94, dx = (1 - mp) * 260;
+            x.save(); x.globalAlpha = mp;
+            x.fillStyle = PAL.paper; x.fillRect(548 + dx, y - 54, 444, 76);
+            x.strokeStyle = PAL.ink; x.lineWidth = 4; x.strokeRect(548 + dx, y - 54, 444, 76);
+            x.fillStyle = col; x.fillRect(548 + dx, y - 54, 18, 76);
+            text(k, 584 + dx, y - 6, M7(24), PAL.ink, 'left');
+            text(v, 972 + dx, y - 4, D(52), col === PAL.ochre ? PAL.ink : col, 'right');
+            x.restore();
+          });
+
+          /* Giant 0 inside crimson disc */
+          x.save(); x.globalAlpha = cl((lt - .64) * 5);
+          at(285, 1465, 0, mix(2.1, 1, cl(p3)), () => {
+            put(num(DATA.offers), 0, 90, D, 290, 260, PAL.paper, 'center');
+          });
+          put(pl(DATA.offers, 'ОФФЕР', 'ОФФЕРА', 'ОФФЕРОВ', 'OFFER', 'OFFERS'), 548, 1535, D, 134, 440, PAL.ink, 'left');
+          put(DATA.offers ? S('ПОБЕДА!', 'VICTORY!') : S(`СЕЗОН ПРОДЛЁН НА ${DATA.year + 1}`, `RENEWED FOR ${DATA.year + 1}`), 548, 1605, M7, 24, 440, PAL.red, 'left');
+          x.fillStyle = PAL.ink; x.fillRect(548, 1635, 444, 62);
+          put(`${S('АРХЕТИП', 'ARCHETYPE')}: ${DATA.archetype.join(' ').toUpperCase()}`, 770, 1676, M7, 22, 412, PAL.ochre, 'center');
+          x.restore();
+          x.restore();
+
+          posterFrame(0, S('АГИТПЛАКАТ ПОИСКА', 'AGITPROP ARCHIVE'), false);
+          lithoGrain(x);
+        };
+
+        /* El Lissitzky Diagonal Wedge Wipe */
+        const wedgeWipe = (from, cols, nextFn) => {
+          if (t < from) return;
+          if (t > from + .68) { nextFn(); return; }
+          cols.forEach((col, j) => {
+            const p = out(seg(t, from + j * .09, .42));
+            if (p > 0) {
+              const e = p * (W + H) * 1.15;
+              poly([[0, 0], [e, 0], [0, e]], col);
+            }
+          });
+          const p = out(seg(t, from + cols.length * .09, .42));
+          if (!p) return;
+          const e = p * (W + H) * 1.18;
+          x.save();
+          x.beginPath(); x.moveTo(0, 0); x.lineTo(e, 0); x.lineTo(0, e); x.closePath(); x.clip();
+          nextFn();
+          x.restore();
+        };
+
+        if (t < CUT1 + .7) actHello();
+        if (t < CUT2 + .7) wedgeWipe(CUT1, [PAL.ochre, PAL.ink], actCount);
+        if (t < CUT3 + .7) wedgeWipe(CUT2, [PAL.red, PAL.ochre], actBands);
+        wedgeWipe(CUT3, [PAL.ink, PAL.red], actFinal);
+      }
+    },
+
+    /* 2. TRACK — Rodchenko Megaphone / Crimson Wedge */
+    { id: 'track', when: () => DATA.track, bg: PAL.ink, stage: '#0c0b0a', dark: true, names: [],
+      label: () => S(`Трек года: ${DATA.track.lines.join(' ')} — ${DATA.track.plays} раз`, `Top track: ${DATA.track.lines.join(' ')} — ${DATA.track.plays} plays`),
+      draw(t) {
+        const p = out(seg(t, 0, .55));
+        x.save();
+        x.fillStyle = PAL.red;
+        x.beginPath();
+        x.moveTo(50, 700);
+        x.lineTo(W - 50, 230);
+        x.lineTo(W - 50, 1120);
+        x.lineTo(50, 820);
+        x.closePath();
+        x.fill();
+        x.fillStyle = PAL.ochre;
+        x.beginPath(); x.arc(145, 760, 74, 0, Math.PI * 2); x.fill();
+        x.fillStyle = PAL.ink;
+        x.beginPath(); x.arc(145, 760, 34, 0, Math.PI * 2); x.fill();
+        x.restore();
+
+        text(S('ЛОЗУНГ ГОДА ИЗ ВХОДЯЩИХ:', 'SLOGAN OF THE YEAR FROM INBOX:'), 78, 185, M7(24), PAL.ochre, 'left');
+
+        x.save();
+        x.translate(580, 675);
+        x.rotate(-5 * Math.PI / 180);
+        DATA.track.lines.forEach((l, i) => {
+          const lp = out(seg(t, .08 * i, .48));
+          x.save(); x.globalAlpha = lp;
+          const by = -140 + i * 145;
+          x.fillStyle = i === 0 ? PAL.ink : (i === 1 ? PAL.paper : PAL.ink);
+          x.fillRect(-390, by - 95, 780, 122);
+          put(l.toUpperCase(), 0, by - 4, D, 92, 740, i === 1 ? PAL.ink : PAL.paper, 'center');
+          x.restore();
+        });
+        x.restore();
+
+        x.fillStyle = PAL.paper; x.fillRect(78, 1205, W - 156, 515);
+        x.fillStyle = PAL.red; x.fillRect(78, 1205, 340, 515);
+        put(`×${Math.round(DATA.track.plays * p)}`, 248, 1505, D, 220, 300, PAL.paper, 'center');
+        text(S('ПОВТОРЕНИЙ', 'REPEATS'), 248, 1585, M7(24), PAL.ochre, 'center');
+        text(S(`ЗА ${DATA.year} ГОД`, `IN ${DATA.year}`), 248, 1622, M5(20), PAL.paper, 'center');
+
+        text(S('ПРИМЕЧАНИЕ:', 'FIELD NOTE:'), 455, 1280, M7(24), PAL.red, 'left');
+        if (DATA.track.note) {
+          wrap(DATA.track.note, 510, B7(40)).forEach((ln, idx) => text(ln, 455, 1360 + idx * 54, B7(40), PAL.ink, 'left'));
+        }
+        x.fillStyle = PAL.ink; x.fillRect(455, 1605, 505, 72);
+        put(S('РЕЖИМ ПОВТОРА: ВКЛЮЧЁН', 'REPEAT MODE: ALWAYS ON'), 708, 1650, M7, 22, 470, PAL.ochre, 'center');
+
+        posterFrame(1, S('РУПОР ОТКАЗОВ', 'MEGAPHONE OF NO'), true);
+        lithoGrain(x);
+      }
+    },
+
+    /* 3. TRANSLATE — 3 Constructivist Propaganda Banners */
+    { id: 'translate', when: () => DATA.translate?.length, bg: PAL.paper, stage: '#1a1410', dark: false, names: [],
+      label: () => S('Переводчик с рекрутерского', 'Recruiter translator'),
+      draw(t) {
+        x.fillStyle = PAL.red; x.fillRect(50, 112, 185, H - 220);
+        put(S('СЛОВАРЬ', 'HR SPEAK'), 270, 275, D, 150, 720, PAL.ink, 'left');
+        put(S('РЕКРУТЕРСКОГО', 'DECODER'), 270, 390, D, 118, 720, PAL.red, 'left');
+        x.fillStyle = PAL.ink; x.fillRect(270, 425, 710, 10);
+
+        DATA.translate.forEach(([orig, mean, count], i) => {
+          const p = out(seg(t, .1 + i * .16, .48));
+          const y0 = 510 + i * 410;
+          x.save(); x.globalAlpha = p;
+          x.fillStyle = PAL.ink;
+          x.beginPath(); x.arc(142, y0 + 130, 74, 0, Math.PI * 2); x.fill();
+          put(`${count}×`, 142, y0 + 158, D, 78, 125, PAL.paper, 'center');
+          x.save();
+          x.translate(632, y0 + 82);
+          x.rotate((i % 2 === 0 ? -2.2 : 2.2) * Math.PI / 180);
+          x.fillStyle = PAL.ink; x.fillRect(-360, -64, 720, 128);
+          text(S('НАПИСАНО В ПИСЬМЕ:', 'WRITTEN IN EMAIL:'), -332, -26, M7(18), PAL.ochre, 'left');
+          put(S(`«${orig.toUpperCase()}»`, `“${orig.toUpperCase()}”`), -332, 34, D, 56, 660, PAL.paper, 'left');
+          x.restore();
+          x.fillStyle = PAL.paper2; x.fillRect(272, y0 + 170, 720, 134);
+          x.strokeStyle = PAL.ink; x.lineWidth = 4; x.strokeRect(272, y0 + 170, 720, 134);
+          x.fillStyle = PAL.red; x.fillRect(272, y0 + 170, 20, 134);
+          text(S('ПЕРЕВОД:', 'TRANSLATION:'), 314, y0 + 210, M7(20), PAL.red, 'left');
+          put(mean, 314, y0 + 268, B7, 38, 652, PAL.ink, 'left');
+          x.restore();
+        });
+
+        posterFrame(2, S('СЛОВАРЬ НОВОЯЗА', 'NEWSPEAK DICTIONARY'), false);
+        lithoGrain(x);
+      }
+    },
+
+    /* 4. ARTIST (TOP COMPANIES) — Constructivist Stepped Podium */
+    { id: 'artist', when: () => DATA.top?.length, bg: PAL.paper, stage: '#1a1410', dark: false,
+      names: (DATA.top ?? []).map(([id]) => id),
+      label: () => S('Топ компаний по отказам', 'Top rejecting companies'),
+      draw(t) {
+        const [firstId, firstN] = DATA.top[0];
+        x.fillStyle = PAL.red;
+        x.beginPath(); x.arc(795, 382, 194, 0, Math.PI * 2); x.fill();
+        x.fillStyle = PAL.ink; x.fillRect(50, 145, 540, 62);
+        text(S('ДОСКА ПОЧЁТА · № 01', 'HONOR BOARD · NO. 01'), 78, 186, M7(24), PAL.ochre, 'left');
+
+        drawCompany(firstId, 78, 415, 200, 500, false, D, PAL.ink);
+        put(`${firstN}×`, 795, 445, D, 184, 290, PAL.paper, 'center');
+        text(pl(firstN, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS'), 795, 502, M7(24), PAL.ochre, 'center');
+
+        if (DATA.topNote) {
+          x.fillStyle = PAL.ink; x.fillRect(78, 585, W - 156, 126);
+          wrap(DATA.topNote, W - 216, B5(34)).forEach((ln, idx) => text(ln, 108, 642 + idx * 46, B5(34), PAL.paper, 'left'));
+        }
+
+        const maxN = Math.max(...DATA.top.map(r => r[1]), 1);
+        DATA.top.slice(1).forEach(([id, n], idx) => {
+          const y = 800 + idx * 235;
+          const p = out(seg(t, .12 + idx * .12, .45));
+          const barW = Math.round((W - 220) * (n / maxN) * p);
+          x.save(); x.globalAlpha = p;
+          x.fillStyle = idx === 0 ? PAL.red : PAL.ink;
+          x.fillRect(78, y, 98, 165);
+          put(`0${idx + 2}`, 127, y + 108, D, 68, 84, PAL.paper, 'center');
+          x.fillStyle = PAL.paper2; x.fillRect(176, y, W - 254, 165);
+          x.strokeStyle = PAL.ink; x.lineWidth = 4; x.strokeRect(176, y, W - 254, 165);
+          x.fillStyle = idx % 2 === 0 ? PAL.ochre : PAL.red;
+          x.fillRect(176, y + 135, Math.min(W - 254, barW), 30);
+          drawCompany(id, 210, y + 98, 86, 560, false, D, PAL.ink);
+          put(`${n}×`, W - 108, y + 102, D, 96, 170, PAL.red, 'right');
+          x.restore();
+        });
+
+        posterFrame(3, S('УДАРНИКИ ОТКАЗОВ', 'TOP REJECTORS'), false);
+        lithoGrain(x);
+      }
+    },
+
+    /* 5. GHOST — El Lissitzky Eclipsed Circle */
+    { id: 'ghost', when: () => DATA.silent, bg: PAL.ink, stage: '#0c0b0a', dark: true, names: [],
+      label: () => S(`Тишина: ${DATA.silent} из ${DATA.applied} (${pctSilent}%)`, `Ghosted: ${DATA.silent} of ${DATA.applied} (${pctSilent}%)`),
+      draw(t) {
+        const p = out(seg(t, 0, .65));
+        x.save();
+        x.beginPath(); x.arc(540, 625, 360, 0, Math.PI * 2); x.fillStyle = PAL.paper; x.fill();
+        x.beginPath();
+        x.moveTo(540, 625);
+        x.arc(540, 625, 362, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (DATA.silent / DATA.applied) * p);
+        x.closePath();
+        x.fillStyle = PAL.red; x.fill();
+        x.fillStyle = PAL.ink;
+        x.beginPath(); x.moveTo(50, 960); x.lineTo(540, 625); x.lineTo(290, 1020); x.closePath(); x.fill();
+        x.restore();
+
+        x.fillStyle = PAL.ink; x.fillRect(240, 485, 600, 260);
+        x.strokeStyle = PAL.ochre; x.lineWidth = 6; x.strokeRect(240, 485, 600, 260);
+        put(`${Math.round(pctSilent * p)}%`, 540, 695, D, 240, 540, PAL.paper, 'center');
+
+        ribbon(540, 1085, 920, 118, -4, PAL.red, PAL.paper, S(`${DATA.silent} ИЗ ${DATA.applied} — ПОЛНАЯ ТИШИНА`, `${DATA.silent} OF ${DATA.applied} — TOTAL SILENCE`), 64, D);
+
+        x.fillStyle = PAL.paper; x.fillRect(78, 1245, W - 156, 360);
+        x.fillStyle = PAL.ochre; x.fillRect(78, 1245, 24, 360);
+        text(S('СВОДКА С ФРОНТА:', 'FRONT LINE REPORT:'), 132, 1310, M7(24), PAL.red, 'left');
+        if (DATA.ghostNote) {
+          wrap(DATA.ghostNote.toUpperCase(), W - 240, D(82)).forEach((ln, idx) => text(ln, 132, 1418 + idx * 96, D(82), PAL.ink, 'left'));
+        }
+        text(S('«МЫ ОБЯЗАТЕЛЬНО ВЕРНЁМСЯ С ОТВЕТОМ»', '“WE WILL DEFINITELY GET BACK TO YOU”'), 78, 1715, M7(24), PAL.ochre, 'left');
+
+        posterFrame(4, S('ЗОНА МОЛЧАНИЯ', 'RADIO SILENCE'), true);
+        lithoGrain(x);
+      }
+    },
+
+    /* 6. NOREPLY — Giant Red Typographic Stamp */
+    { id: 'noreply', when: () => DATA.noreply, bg: PAL.paper, stage: '#1a1410', dark: false, names: [],
+      label: () => S(`Писем от no-reply: ${DATA.noreply}`, `Emails from no-reply: ${DATA.noreply}`),
+      draw(t) {
+        const p = out(seg(t, .08, .55));
+        x.fillStyle = PAL.ochre;
+        x.beginPath(); x.moveTo(50, 320); x.lineTo(W - 50, 150); x.lineTo(W - 50, 420); x.lineTo(50, 590); x.closePath(); x.fill();
+
+        text(S('ГЛАВНЫЙ СОБЕСЕДНИК ГОДА:', 'CLOSEST RELATIONSHIP OF THE YEAR:'), 78, 210, M7(24), PAL.ink, 'left');
+        ribbon(540, 355, 930, 150, -5, PAL.ink, PAL.paper, 'NO-REPLY@', 124, D);
+
+        x.fillStyle = PAL.red; x.fillRect(78, 520, W - 156, 510);
+        x.strokeStyle = PAL.ink; x.lineWidth = 8; x.strokeRect(78, 520, W - 156, 510);
+        put(num(Math.round(DATA.noreply * p)), 540, 915, D, 410, 860, PAL.paper, 'center');
+        text(S('АВТОМАТИЧЕСКИХ ПИСЕМ БЕЗ ПРАВА ОТВЕТА', 'AUTOMATED EMAILS WITH NO REPLY ALLOWED'), 540, 990, M7(24), PAL.ochre, 'center');
+
+        const yB = 1100, hB = 420, halfW = (W - 186) / 2;
+        x.fillStyle = PAL.ink; x.fillRect(78, yB, halfW, hB);
+        text(S('РОБОТ НАПИСАЛ', 'BOT SENT'), 110, yB + 66, M7(22), PAL.ochre, 'left');
+        put(num(DATA.noreply), 78 + halfW/2, yB + 295, D, 200, halfW - 60, PAL.paper, 'center');
+        text(S('ПИСЕМ ЗА ГОД', 'EMAILS THIS YEAR'), 78 + halfW/2, yB + 365, M5(22), PAL.paper, 'center');
+
+        x.fillStyle = PAL.paper2; x.fillRect(78 + halfW + 30, yB, halfW, hB);
+        x.strokeStyle = PAL.ink; x.lineWidth = 8; x.strokeRect(78 + halfW + 30, yB, halfW, hB);
+        text(S('МОЖНО ОТВЕТИТЬ', 'REPLIES ALLOWED'), 78 + halfW + 62, yB + 66, M7(22), PAL.red, 'left');
+        put('0', 78 + halfW + 30 + halfW/2, yB + 295, D, 220, halfW - 60, PAL.red, 'center');
+        text(S('ОДНОСТОРОННЯЯ СВЯЗЬ', 'ONE-WAY TELEGRAPH'), 78 + halfW + 30 + halfW/2, yB + 365, M7(20), PAL.ink, 'center');
+
+        ribbon(540, 1665, 920, 98, 2.5, PAL.ink, PAL.ochre, S('САМЫЕ СТАБИЛЬНЫЕ ОТНОШЕНИЯ ГОДА', 'MOST CONSISTENT RELATIONSHIP OF THE YEAR'), 44, D);
+
+        posterFrame(5, S('ТЕЛЕГРАФ БЕЗ ОТВЕТА', 'ONE-WAY TELEGRAPH'), false);
+        lithoGrain(x);
+      }
+    },
+
+    /* 7. LINKEDIN — Diagonal Constructivist Signal Bars */
+    { id: 'linkedin', when: () => DATA.linkedin, bg: PAL.paper, stage: '#1a1410', dark: false, names: [],
+      label: () => S(`LinkedIn: ${DATA.linkedin.applied} откликов, ${DATA.linkedin.outreach} рекрутеров`, `LinkedIn: ${DATA.linkedin.applied} applied, ${DATA.linkedin.outreach} recruiters`),
+      draw(t) {
+        const l = DATA.linkedin;
+        x.fillStyle = PAL.red;
+        x.beginPath(); x.moveTo(W - 50, 112); x.lineTo(W - 50, 440); x.lineTo(660, 112); x.closePath(); x.fill();
+
+        put('LINKEDIN', 78, 305, D, 178, 720, PAL.ink, 'left');
+        x.fillStyle = PAL.ink; x.fillRect(78, 345, W - 156, 86);
+        put((l.quote || S('«Созвон на 15 минут?»', '“Quick 15-min chat?”')).toUpperCase(), 540, 405, D, 52, W - 210, PAL.ochre, 'center');
+
+        const bars = [
+          [S('ОТКЛИКОВ', 'APPLIED'), l.applied, `EASY APPLY: ${l.easyApply}`, PAL.ink, PAL.paper, PAL.ochre],
+          [S('ПИСАЛИ РЕКРУТЕРЫ', 'RECRUITER DMS'), l.outreach, `${S('ИЗ НИХ INMAIL', 'INMAILS')}: ${l.inmails}`, PAL.red, PAL.paper, PAL.paper],
+          [S('ТИШИНА В ЧАТАХ', 'GHOSTED IN CHAT'), l.ghosted, l.deduped ? `${S('ДУБЛЕЙ УБРАНО', 'DUPLICATES MERGED')}: ${l.deduped}` : S('ПОСЛЕ ПЕРЕПИСКИ', 'AFTER MESSAGING'), PAL.ochre, PAL.ink, PAL.ink],
+        ];
+        bars.forEach(([cap, val, sub, bg, fg, subC], i) => {
+          const p = out(seg(t, .08 + i * .14, .48));
+          const cy = 625 + i * 275;
+          x.save();
+          x.globalAlpha = p;
+          x.translate(540 + (1 - p) * (i % 2 === 0 ? -90 : 90), cy);
+          x.rotate((i % 2 === 0 ? -3 : 3) * Math.PI / 180);
+          x.fillStyle = 'rgba(21,20,18,0.22)'; x.fillRect(-442, -94, 892, 196);
+          x.fillStyle = bg; x.fillRect(-450, -102, 892, 196);
+          x.strokeStyle = PAL.ink; x.lineWidth = 5; x.strokeRect(-450, -102, 892, 196);
+          put(num(val), -410, 56, D, 168, 250, fg, 'left');
+          put(cap, -145, -14, D, 64, 560, fg, 'left');
+          put(sub, -145, 52, M7, 24, 560, subC, 'left');
+          x.restore();
+        });
+
+        x.fillStyle = PAL.ink; x.fillRect(78, 1420, W - 156, 265);
+        x.fillStyle = PAL.red; x.fillRect(78, 1420, 26, 265);
+        text(S('ПОЛЕВАЯ ЗАМЕТКА:', 'FIELD DISPATCH:'), 136, 1482, M7(22), PAL.ochre, 'left');
+        if (l.note) {
+          wrap(l.note, W - 260, B7(40)).forEach((ln, idx) => text(ln, 136, 1554 + idx * 54, B7(40), PAL.paper, 'left'));
+        }
+
+        posterFrame(6, S('КАНАЛ СВЯЗИ · LINKEDIN', 'SIGNAL CHANNEL · LINKEDIN'), false);
+        lithoGrain(x);
+      }
+    },
+
+    /* 8. SERIES — Dziga Vertov Kino-Eye Film Strip */
+    { id: 'series', when: () => DATA.series, bg: PAL.ink, stage: '#0c0b0a', dark: true,
+      names: DATA.series ? [DATA.series.id] : [],
+      label: () => S(`Сериал года: ${DATA.series.days} дней`, `Series of the year: ${DATA.series.days} days`),
+      draw(t) {
+        const s = DATA.series;
+        x.fillStyle = PAL.paper;
+        for (let sy = 148; sy < H - 140; sy += 64) {
+          x.fillRect(66, sy, 26, 36);
+          x.fillRect(W - 92, sy, 26, 36);
+        }
+        x.fillStyle = PAL.red; x.fillRect(114, 142, W - 228, 280);
+        text(S('КИНОХРОНИКА ГОДА · ПРОИЗВОДСТВО:', 'CHRONICLE OF THE YEAR · PRODUCED BY:'), 146, 198, M7(22), PAL.ochre, 'left');
+        drawCompany(s.id, 146, 345, 148, W - 292, true, D, PAL.paper);
+        put(`${s.days} ${pl(s.days, 'ДЕНЬ', 'ДНЯ', 'ДНЕЙ', 'DAY', 'DAYS')} · ${s.episodes.length} ${pl(s.episodes.length, 'СЕРИЯ', 'СЕРИИ', 'СЕРИЙ', 'EPISODE', 'EPISODES')}`, 146, 400, M7, 26, W - 292, PAL.ink, 'left');
+
+        s.episodes.forEach(([ep, dt], i) => {
+          const y = 472 + i * 280;
+          const p = out(seg(t, .1 + i * .15, .45));
+          x.save(); x.globalAlpha = p;
+          x.fillStyle = PAL.paper; x.fillRect(114, y, W - 228, 236);
+          x.fillStyle = PAL.ink; x.fillRect(114, y, 170, 236);
+          x.fillStyle = PAL.red; x.fillRect(114, y, 170, 54);
+          put(`${S('КАДР', 'REEL')} 0${i + 1}`, 199, y + 36, M7, 22, 150, PAL.paper, 'center');
+          wrap(dt.toUpperCase(), 140, M7(24)).forEach((ln, k) => text(ln, 199, y + 126 + k * 34, M7(24), PAL.ochre, 'center'));
+          wrap(ep, W - 454, B7(42)).forEach((ln, k) => text(ln, 316, y + 92 + k * 54, B7(42), PAL.ink, 'left'));
+          x.restore();
+        });
+
+        x.fillStyle = PAL.ochre; x.fillRect(114, 1345, W - 228, 235);
+        text(S('РЕЦЕНЗИЯ КРИТИКОВ:', 'CRITICS REVIEW:'), 146, 1396, M7(22), PAL.ink, 'left');
+        wrap(s.review.join(' '), W - 292, B7(36)).forEach((ln, idx) => text(ln, 146, 1458 + idx * 46, B7(36), PAL.ink, 'left'));
+
+        ribbon(540, 1690, 840, 90, -2.5, PAL.red, PAL.paper, (s.finale || S('ВТОРОГО СЕЗОНА НЕ БУДЕТ', 'NO SEASON TWO')).toUpperCase(), 42, D);
+
+        posterFrame(7, S('КИНО-ГЛАЗ · СЕРИАЛ', 'KINO-EYE · SERIES'), true);
+        lithoGrain(x);
+      }
+    },
+
+    /* 9. BINGO — Constructivist 3×3 Grid + Diagonal Red Strike */
+    { id: 'bingo', when: () => DATA.bingo, bg: PAL.paper, stage: '#1a1410', dark: false, names: [],
+      label: () => S('Бинго отказов', 'Rejection bingo'),
+      draw(t) {
+        const hitsCount = DATA.bingo.filter(c => c[1]).length;
+        put(S('БИНГО ОТКАЗОВ', 'REJECTION BINGO'), 78, 280, D, 146, W - 156, PAL.ink, 'left');
+        x.fillStyle = PAL.red; x.fillRect(78, 310, W - 156, 14);
+
+        const gx = 78, gy = 365, size = (W - 156) / 3;
+        DATA.bingo.slice(0, 9).forEach(([txt, on], i) => {
+          const cx = gx + (i % 3) * size, cy = gy + Math.floor(i / 3) * size;
+          const p = out(seg(t, i * .06, .35));
+          x.save(); x.globalAlpha = p;
+          x.fillStyle = on ? (i === 4 ? PAL.red : PAL.ink) : PAL.paper2;
+          x.fillRect(cx, cy, size, size);
+          x.strokeStyle = PAL.ink; x.lineWidth = 6;
+          x.strokeRect(cx, cy, size, size);
+          text(`0${i + 1}`, cx + 18, cy + 40, M7(22), on ? PAL.ochre : PAL.muted, 'left');
+          if (on) {
+            x.fillStyle = i === 4 ? PAL.ochre : PAL.red;
+            x.beginPath(); x.moveTo(cx + size, cy); x.lineTo(cx + size - 54, cy); x.lineTo(cx + size, cy + 54); x.closePath(); x.fill();
+          }
+          const lines = wrap(txt, size - 36, B7(29));
+          lines.forEach((ln, k) => text(ln, cx + 18, cy + size/2 - (lines.length - 1) * 18 + k * 36 + 18, B7(29), on ? PAL.paper : PAL.muted, 'left'));
+          x.restore();
+        });
+
+        x.fillStyle = PAL.red; x.fillRect(78, 1340, 390, 380);
+        put(`${hitsCount}/${DATA.bingo.length}`, 273, 1570, D, 200, 340, PAL.paper, 'center');
+        text(S('ЗАКРЫТО КЛЕТОК', 'SQUARES CHECKED'), 273, 1650, M7(22), PAL.ochre, 'center');
+
+        x.fillStyle = PAL.ink; x.fillRect(496, 1340, W - 574, 380);
+        put(S('БИНГО!', 'BINGO!'), 748, 1525, D, 150, 440, PAL.ochre, 'center');
+        put(S('НЕ ХВАТИЛО ТОЛЬКО ОФФЕРА', 'ONLY MISSING THE OFFER'), 748, 1615, M7, 22, 440, PAL.paper, 'center');
+        put(S('А У ТЕБЯ?', 'AND YOU?'), 748, 1672, D, 52, 440, PAL.red, 'center');
+
+        posterFrame(8, S('КАРТА СОВПАДЕНИЙ', 'BINGO CARD'), false);
+        lithoGrain(x);
+      }
+    },
+
+    /* 10. RECEIPT — Constructivist Manifesto Finale */
+    { id: 'receipt', bg: PAL.paper, stage: '#1a1410', dark: false,
+      names: waitsList.map(w => w[2].id),
+      label: () => S(`Итог года: ${DATA.applied} откликов, ${DATA.offers} офферов`, `Year summary: ${DATA.applied} applied, ${DATA.offers} offers`),
+      draw(t) {
+        x.fillStyle = PAL.ink; x.fillRect(78, 142, W - 156, 208);
+        put(`${DATA.applied} ${pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS')}`, 108, 262, D, 102, 420, PAL.paper, 'left');
+        put(`${DATA.rejected} ${pl(DATA.rejected, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS')}`, W - 108, 262, D, 102, 370, PAL.red, 'right');
+        text(S(`СВОДНЫЙ ОТЧЁТ ЗА ${DATA.year} ГОД · ВСЕ КАНАЛЫ`, `FULL ${DATA.year} DISPATCH · ALL CHANNELS`), 108, 322, M7(22), PAL.ochre, 'left');
+
+        const cols = [
+          [S('ТИШИНА', 'GHOSTED'), num(DATA.silent), PAL.ink],
+          [S('ДУМАЮТ', 'PENDING'), num(DATA.pending), PAL.ink],
+          [S('ИНТЕРВЬЮ', 'INTERVIEWS'), num(DATA.interviews), PAL.red],
+          ['LINKEDIN', num(DATA.linkedin?.applied || 0), PAL.ink],
+        ];
+        const cw = (W - 156) / 4;
+        cols.forEach(([k, v, c], i) => {
+          const cx = 78 + i * cw;
+          x.fillStyle = i % 2 === 0 ? PAL.paper2 : PAL.cream;
+          x.fillRect(cx, 378, cw, 186);
+          x.strokeStyle = PAL.ink; x.lineWidth = 4; x.strokeRect(cx, 378, cw, 186);
+          put(v, cx + cw/2, 492, D, 106, cw - 24, c, 'center');
+          text(k, cx + cw/2, 542, M7(20), PAL.muted, 'center');
+        });
+
+        waitsList.forEach(([key, label, f], i) => {
+          const y = 602 + i * 214;
+          x.fillStyle = PAL.paper2; x.fillRect(78, y, W - 156, 186);
+          x.strokeStyle = PAL.ink; x.lineWidth = 5; x.strokeRect(78, y, W - 156, 186);
+          x.fillStyle = i === 0 ? PAL.red : PAL.ink; x.fillRect(78, y, 22, 186);
+          text(label.toUpperCase(), 124, y + 52, M7(24), PAL.ink, 'left');
+          put(f.value.toUpperCase(), W - 108, y + 60, D, 56, 360, PAL.red, 'right');
+          drawCompany(f.id, 124, y + 122, 48, 420, false, M7, PAL.ink);
+          put(f.note, W - 108, y + 122, M5, 22, 410, PAL.muted, 'right');
+        });
+
+        const baseY = 1075;
+        x.fillStyle = PAL.red;
+        x.beginPath(); x.arc(280, baseY + 265, 200, 0, Math.PI * 2); x.fill();
+        put(num(DATA.offers), 280, baseY + 355, D, 290, 260, PAL.paper, 'center');
+
+        put(pl(DATA.offers, 'ОФФЕР', 'ОФФЕРА', 'ОФФЕРОВ', 'OFFER', 'OFFERS'), 520, baseY + 205, D, 152, 480, PAL.ink, 'left');
+        put(DATA.offers ? S('ОДИН ЕСТЬ!', 'ONE LANDED!') : S(`СЕЗОН ПРОДЛЁН НА ${DATA.year + 1}`, `RENEWED FOR ${DATA.year + 1}`), 520, baseY + 280, M7, 26, 480, PAL.red, 'left');
+
+        x.fillStyle = PAL.ochre; x.fillRect(520, baseY + 325, 480, 145);
+        x.strokeStyle = PAL.ink; x.lineWidth = 5; x.strokeRect(520, baseY + 325, 480, 145);
+        text(S('ТВОЙ АРХЕТИП:', 'YOUR ARCHETYPE:'), 550, baseY + 372, M7(20), PAL.ink, 'left');
+        put(DATA.archetype.join(' ').toUpperCase(), 550, baseY + 440, D, 64, 420, PAL.ink, 'left');
+
+        ribbon(540, 1680, 880, 86, -2, PAL.ink, PAL.paper, `UNFORTUNATELY · ${DATA.year} · ${S('ПОЛНЫЙ АРХИВ', 'FULL ARCHIVE')}`, 42, D);
+
+        posterFrame(9, S('ИТОГОВЫЙ МАНИФЕСТ', 'FINAL MANIFESTO'), false);
+        lithoGrain(x);
+      }
+    },
+  ].filter(c => !c.when || c.when());
+}
+
+return {
+  id: 'avantgarde',
+  nameRu: 'Авангард',
+  nameEn: 'Avant-Garde',
+  stageDefault: STYLE_META.stageDefault,
+  settled: 2.4,
+  len: 8.5,
+  fontSpecs: STYLE_META.fontSpecs,
+  buildCards,
+};
+})(),
+(() => {
+/* === CAREER BOY 89 — 4-Shade Olive DMG LCD RPG (10 bespoke interactive cards) === */
+const STYLE_META = {
+  titleSuffix: 'Career Boy 89',
+  stageDefault: '#10140e',
+  fontsUrl: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=Press+Start+2P&display=swap',
+  fontSpecs: ['400 28px "Press Start 2P"', '700 32px "IBM Plex Mono"', '500 32px "IBM Plex Mono"'],
+};
+
+/* Classic DMG-01 4-shade olive LCD + matte grey plastic shell */
+const GB = {
+  shell: '#c2bdb1',
+  shellHi: '#dcd8cd',
+  shellLo: '#969186',
+  bezel: '#5a5752',
+  bezelDark: '#3f3d39',
+  magenta: '#882b59',
+  navy: '#2c3c76',
+  ledOn: '#e62e25',
+  ledGlow: 'rgba(230,46,37,0.45)',
+  c0: '#cadc9f', /* lightest LCD olive */
+  c1: '#9bbc0f', /* mid-light LCD */
+  c2: '#306230', /* dark LCD green */
+  c3: '#0f380f', /* deepest LCD ink */
+};
+
+/* Screen inner bounds inside the 1080×1920 Career Boy shell */
+const SCR = { x: 112, y: 204, w: 856, h: 1476 };
+
+const P = s => `400 ${s}px "Press Start 2P",monospace`;
+const M = (s, w = 700) => `${w} ${s}px "IBM Plex Mono",monospace`;
+const M5 = s => M(s, 500);
+const M7 = s => M(s, 700);
+
+let lcdPat = null;
+function lcdGrid(ctx) {
+  if (!lcdPat) {
+    const c = document.createElement('canvas'); c.width = 6; c.height = 6;
+    const g = c.getContext('2d');
+    g.fillStyle = 'rgba(15,56,15,0.08)';
+    g.fillRect(0, 0, 6, 1);
+    g.fillRect(0, 0, 1, 6);
+    lcdPat = ctx.createPattern(c, 'repeat');
+  }
+  ctx.fillStyle = lcdPat;
+  ctx.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
+  /* Inner recessed shadow of the glass lens */
+  const topG = ctx.createLinearGradient(0, SCR.y, 0, SCR.y + 28);
+  topG.addColorStop(0, 'rgba(15,56,15,0.28)');
+  topG.addColorStop(1, 'rgba(15,56,15,0)');
+  ctx.fillStyle = topG; ctx.fillRect(SCR.x, SCR.y, SCR.w, 28);
+  const leftG = ctx.createLinearGradient(SCR.x, 0, SCR.x + 22, 0);
+  leftG.addColorStop(0, 'rgba(15,56,15,0.22)');
+  leftG.addColorStop(1, 'rgba(15,56,15,0)');
+  ctx.fillStyle = leftG; ctx.fillRect(SCR.x, SCR.y, 22, SCR.h);
+}
+
+/* Draw the authentic 1989 Career Boy plastic shell & screen bezel */
+function gbShell(idx, titleTag, t = 0) {
+  /* Outer matte grey plastic shell */
+  x.fillStyle = GB.shell; x.fillRect(0, 0, W, H);
+  /* Subtle molded plastic grooves at top */
+  x.fillStyle = GB.shellLo; x.fillRect(0, 44, W, 5);
+  x.fillStyle = GB.shellHi; x.fillRect(0, 49, W, 3);
+  x.fillStyle = GB.shellLo; x.fillRect(76, 0, 5, 44);
+  x.fillStyle = GB.shellLo; x.fillRect(W - 81, 0, 5, 44);
+
+  /* Dark grey recessed screen bezel with classic curved bottom-right corner */
+  const bx = 42, by = 78, bw = W - 84, bh = H - 228;
+  x.save();
+  x.beginPath();
+  x.moveTo(bx + 28, by);
+  x.lineTo(bx + bw - 28, by);
+  x.quadraticCurveTo(bx + bw, by, bx + bw, by + 28);
+  x.lineTo(bx + bw, by + bh - 86);
+  x.quadraticCurveTo(bx + bw, by + bh, bx + bw - 86, by + bh);
+  x.lineTo(bx + 28, by + bh);
+  x.quadraticCurveTo(bx, by + bh, bx, by + bh - 28);
+  x.lineTo(bx, by + 28);
+  x.quadraticCurveTo(bx, by, bx + 28, by);
+  x.closePath();
+  x.fillStyle = GB.bezel; x.fill();
+  x.lineWidth = 6; x.strokeStyle = GB.bezelDark; x.stroke();
+  x.restore();
+
+  /* Classic magenta + navy twin lines on top of bezel */
+  x.fillStyle = GB.magenta;
+  x.fillRect(bx + 36, by + 34, 210, 6);
+  x.fillRect(bx + bw - 246, by + 34, 210, 6);
+  x.fillStyle = GB.navy;
+  x.fillRect(bx + 36, by + 48, 210, 6);
+  x.fillRect(bx + bw - 246, by + 48, 210, 6);
+  text('DOT MATRIX WITH STEREO SOUND', W / 2, by + 51, M7(19), '#d4d0c5', 'center');
+
+  /* Glowing red BATTERY LED on left bezel */
+  const ledX = bx + 34, ledY = by + 335;
+  const pulse = 0.85 + 0.15 * Math.sin(t * 4);
+  x.save();
+  x.fillStyle = GB.ledGlow;
+  x.beginPath(); x.arc(ledX, ledY, 17, 0, Math.PI * 2); x.fill();
+  x.fillStyle = GB.ledOn; x.globalAlpha = pulse;
+  x.beginPath(); x.arc(ledX, ledY, 9, 0, Math.PI * 2); x.fill();
+  x.restore();
+  text('BAT', ledX, ledY + 34, M7(14), '#ccc7bc', 'center');
+
+  /* Bezel bottom embossed label */
+  text(`UNFORTUNATELY™  CAREER BOY  ·  STAGE ${String(idx + 1).padStart(2, '0')}/${String(cards.length).padStart(2, '0')}`, bx + 42, by + bh - 26, M7(20), '#ccc7bc', 'left');
+
+  /* Bottom molded plastic controls hint + speaker slots */
+  text(`CAREER BOY®  ${DATA.year}`, 64, H - 64, M7(30), '#3b4a7d', 'left');
+  /* Iconic diagonal speaker grill slots in bottom right */
+  x.save();
+  x.translate(W - 190, H - 96);
+  x.rotate(-28 * Math.PI / 180);
+  for (let i = 0; i < 6; i++) {
+    x.fillStyle = GB.shellLo;
+    x.fillRect(i * 24, 0, 11, 56);
+    x.fillStyle = '#5c5850';
+    x.fillRect(i * 24 + 2, 3, 7, 50);
+  }
+  x.restore();
+
+  /* Olive LCD screen surface */
+  x.fillStyle = GB.c0;
+  x.fillRect(SCR.x, SCR.y, SCR.w, SCR.h);
+  x.strokeStyle = GB.c3; x.lineWidth = 6;
+  x.strokeRect(SCR.x, SCR.y, SCR.w, SCR.h);
+
+  /* In-screen RPG top status bar */
+  x.fillStyle = GB.c3;
+  x.fillRect(SCR.x, SCR.y, SCR.w, 64);
+  put(titleTag.toUpperCase(), SCR.x + 22, SCR.y + 44, P, 22, SCR.w - 220, GB.c0, 'left');
+  put(`${String(idx + 1).padStart(2, '0')}/${String(cards.length).padStart(2, '0')}`, SCR.x + SCR.w - 22, SCR.y + 44, P, 20, 160, GB.c1, 'right');
+}
+
+/* Classic double-line Career Boy RPG window */
+function rpgBox(rx, ry, rw, rh, fill = GB.c0) {
+  x.fillStyle = fill; x.fillRect(rx, ry, rw, rh);
+  x.strokeStyle = GB.c3; x.lineWidth = 6; x.strokeRect(rx + 3, ry + 3, rw - 6, rh - 6);
+  x.strokeStyle = GB.c2; x.lineWidth = 3; x.strokeRect(rx + 12, ry + 12, rw - 24, rh - 24);
+}
+
+/* Pixelated segmented HP / stat bar */
+function hpBar(bx, by, bw, bh, frac, inverted = false) {
+  x.fillStyle = GB.c3; x.fillRect(bx, by, bw, bh);
+  x.fillStyle = inverted ? GB.c2 : GB.c0; x.fillRect(bx + 5, by + 5, bw - 10, bh - 10);
+  const innerW = bw - 14;
+  const filled = Math.max(0, Math.min(1, frac)) * innerW;
+  x.fillStyle = inverted ? GB.c0 : GB.c2;
+  x.fillRect(bx + 7, by + 7, filled, bh - 14);
+  /* Segment notches */
+  x.fillStyle = GB.c3;
+  const segs = 10;
+  for (let i = 1; i < segs; i++) {
+    x.fillRect(bx + 7 + (innerW / segs) * i, by + 5, 3, bh - 10);
+  }
+}
+
+/* Crisp pixel-matrix sprite renderer: '0'=transparent, '1'=c1, '2'=c2, '3'=c3, '4'=c0 */
+function drawSprite(rows, ox, oy, px) {
+  const map = { '1': GB.c1, '2': GB.c2, '3': GB.c3, '4': GB.c0 };
+  for (let r = 0; r < rows.length; r++) {
+    const row = rows[r];
+    for (let c = 0; c < row.length; c++) {
+      const col = map[row[c]];
+      if (!col) continue;
+      x.fillStyle = col;
+      x.fillRect(ox + c * px, oy + r * px, px, px);
+    }
+  }
+}
+
+/* Hand-crafted 8-bit sprites */
+const SPR_HERO = [
+  '00003333330000',
+  '00033333333000',
+  '00332222223300',
+  '00344444444300',
+  '00343444434300',
+  '00344444444300',
+  '00344333344300',
+  '00034444443000',
+  '00333244233300',
+  '03223233232230',
+  '03223233232230',
+  '03223222232230',
+  '00333333333300',
+  '00033000033000',
+];
+const SPR_GHOST = [
+  '000333333000',
+  '003444444300',
+  '034444444430',
+  '034334433430',
+  '034334433430',
+  '034444444430',
+  '034422224430',
+  '034444444430',
+  '034444444430',
+  '034344344330',
+  '033033033030',
+];
+const SPR_MAIL = [
+  '33333333333333',
+  '34444444444443',
+  '34344444444343',
+  '34434444443443',
+  '34443444434443',
+  '34444333344443',
+  '34443444434443',
+  '34434444443443',
+  '34444444444443',
+  '33333333333333',
+];
+const SPR_BOSS = [
+  '003333333300',
+  '032222222230',
+  '323322223323',
+  '323422224323',
+  '322223322223',
+  '323222222323',
+  '032333333230',
+  '003222222300',
+  '033323323330',
+  '322333333223',
+];
+const SPR_LINK = [
+  '003333000000',
+  '034444300000',
+  '344334430000',
+  '344334433300',
+  '034444344430',
+  '003333433443',
+  '000003433443',
+  '000000344443',
+  '000000033330',
+];
+
+function blinkArrow(ax, ay, t, col = GB.c3) {
+  if (Math.floor(t * 2.5) % 2 === 0) {
+    text('▼', ax, ay, P(20), col, 'right');
+  }
+}
+
+/* 3-state pixel company renderer: full -> P****y -> ███████ */
+function drawCompany(id, a, b, size, maxW, fontFn = P, color = GB.c3) {
+  const s = hid[id], name = DATA.companies[id];
+  const disp = fontFn === P ? name.toUpperCase() : name;
+  const z = fit(disp, maxW, size, fontFn);
+  x.font = fontFn(z);
+  const fullW = Math.min(maxW, x.measureText(disp).width);
+  const h = Math.max(34, z * 1.3);
+  hits.push({ id, a, b: b - h * 0.78, w: Math.max(fullW + 12, Math.min(maxW, 180)), h });
+
+  if (s.lv === 0) {
+    text(disp, a, b, fontFn(z), color, 'left');
+  } else if (s.lv === 1) {
+    const maskedStr = mask(name).map(ch => ch ?? '*').join('');
+    const md = fontFn === P ? maskedStr.toUpperCase() : maskedStr;
+    const mz = fit(md, maxW, size, fontFn);
+    text(md, a, b, fontFn(mz), color, 'left');
+  } else {
+    const bw = Math.max(120, Math.min(maxW, fullW + 12));
+    const bh = Math.max(28, z * 1.05);
+    x.fillStyle = GB.c3;
+    x.fillRect(a, b - bh * 0.85, bw, bh);
+    text('HIDDEN', a + 10, b - bh * 0.16, P(Math.max(12, Math.min(18, bh * 0.48))), GB.c0, 'left');
+  }
+}
+
+function buildCards() {
+  const pctSilent = Math.round(DATA.silent / DATA.applied * 100);
+  const waitsList = [['fastest', T.receipt.fastest, DATA.fastest], ['longest', T.receipt.longest, DATA.longest]].filter(w => w[2]);
+  const sx = SCR.x + 28, sw = SCR.w - 56;
+
+  return [
+    /* 1. INTRO — Aggressive 3-Act 1989 DMG-01 Boot + Encounter + RPG Character Sheet */
+    { id: 'intro', bg: GB.shell, stage: '#10140e', dark: false, names: [], len: 10.5, end: 8.8,
+      label: () => S(`${DATA.year}: ${DATA.applied} откликов, ${DATA.rejected} отказов, ${DATA.offers} офферов`, `${DATA.year}: ${DATA.applied} applications, ${DATA.rejected} rejections, ${DATA.offers} offers`),
+      draw(t) {
+        const CUT1 = 1.75, CUT2 = 4.35, CUT3 = 6.55;
+        const cx = SCR.x + SCR.w / 2, cy = SCR.y + SCR.h / 2;
+        gbShell(0, `UNFORTUNATELY ${DATA.year}`, t);
+
+        const lcdY = SCR.y + 64, lcdH = SCR.h - 64;
+
+        /* Act 1: DMG Boot Flash + Pixel Slam */
+        const actHello = () => {
+          const h1 = seg(t, .08, .28), h2 = seg(t, .46, .28);
+          const shake = (h1 > 0 && h1 < 1 ? (1 - h1) * 16 : 0) + (h2 > 0 && h2 < 1 ? (1 - h2) * 20 : 0);
+          const sxOff = Math.round((Math.sin(t * 72) * shake) / 6) * 6;
+          const syOff = Math.round((Math.cos(t * 64) * shake) / 6) * 6;
+          const inv = (h1 > 0 && h1 < .18) || (h2 > 0 && h2 < .18);
+
+          x.save();
+          x.translate(sxOff, syOff);
+          x.fillStyle = inv ? GB.c3 : GB.c1;
+          x.fillRect(SCR.x - 24, lcdY - 24, SCR.w + 48, lcdH + 48);
+
+          for (let i = 0; i < 12; i++) {
+            const q = (i / 12) * TAU + t * .65, w = TAU / 12 / 4;
+            poly([[cx, cy], [cx + Math.cos(q - w) * 1200, cy + Math.sin(q - w) * 1200], [cx + Math.cos(q + w) * 1200, cy + Math.sin(q + w) * 1200]], inv ? GB.c2 : GB.c0);
+          }
+
+          const drop = out(seg(t, 0, .28));
+          rpgBox(sx + 60, lcdY + 42 - (1 - drop) * 240, sw - 120, 86, inv ? GB.c0 : GB.c3);
+          put(`CAREER BOY™ ${DATA.year}`, cx, lcdY + 100 - (1 - drop) * 240, P, 24, sw - 160, inv ? GB.c3 : GB.c0, 'center');
+
+          S(['НУ ЧТО,', 'ПОГНАЛИ!'], ['HERE WE', 'GO AGAIN!']).forEach((word, i) => {
+            const p = seg(t, .08 + i * .38, .36); if (!p) return;
+            const sc = 1 + 2.4 * Math.pow(1 - p, 3);
+            const z = fit(word, sw - 48, 86, P);
+            const wy = lcdY + 540 + i * 280;
+            const pal = inv ? [GB.c0, GB.c1, GB.c2, GB.c2] : [GB.c3, GB.c2, GB.c1, GB.c0];
+            for (let e = 3; e >= 0; e--) {
+              at(cx + e * 10, wy + e * 10, [-.03, .03][i] * (1 - p * .5), sc * (1 + (1 - p) * e * .12), () => {
+                x.globalAlpha = cl(p * 6);
+                text(word, 0, 0, P(z), pal[e], 'center');
+              });
+            }
+            x.globalAlpha = 1;
+          });
+
+          /* Pixel hero cheering at bottom */
+          drawSprite(SPR_HERO, cx - 70, lcdY + lcdH - 250 + Math.round(Math.sin(t * 14) * 8), 10);
+          x.restore();
+        };
+
+        /* Act 2: Dark LCD 8-Bit Warp Tunnel + Counter 0 -> 183 Impact */
+        const actCount = () => {
+          const past = Math.max(0, t - CUT1);
+          const pCnt = seg(t, CUT1 + .22, 1.08);
+          const nVal = Math.round(DATA.applied * out(pCnt));
+          const hit = seg(t, CUT1 + 1.30, .38);
+          const inv = hit > 0 && hit < .24;
+          const shake = hit > 0 && hit < 1 ? Math.sin(hit * Math.PI) * 20 : 0;
+
+          x.save();
+          x.translate(Math.round(Math.sin(t * 86) * shake / 6) * 6, Math.round(Math.cos(t * 74) * shake / 6) * 6);
+          x.fillStyle = inv ? GB.c0 : GB.c3;
+          x.fillRect(SCR.x - 24, lcdY - 24, SCR.w + 48, lcdH + 48);
+
+          /* 36 flying 8-bit pixel mail envelopes & pixel blocks */
+          const fly = past * .65 + past * past * .09;
+          [...Array(36).keys()].map(i => [(rnd(i * 4.3) + fly) % 1, i]).sort((a, b) => a[0] - b[0]).forEach(([z, i]) => {
+            const q = i * 2.399, d = 110 + Math.pow(z, 2.25) * 880;
+            const px = Math.round((cx + Math.cos(q) * d * .68) / 6) * 6;
+            const py = Math.round((cy - 40 + Math.sin(q) * d) / 6) * 6;
+            const pw = Math.max(12, Math.round((16 + z * z * 110) / 6) * 6);
+            const ph = Math.max(10, Math.round(pw * .68 / 6) * 6);
+            x.fillStyle = inv ? (i % 2 ? GB.c3 : GB.c2) : (i % 3 === 0 ? GB.c0 : (i % 3 === 1 ? GB.c1 : GB.c2));
+            x.fillRect(px - pw/2, py - ph/2, pw, ph);
+            if (pw >= 36) {
+              x.strokeStyle = inv ? GB.c0 : GB.c3; x.lineWidth = 4;
+              x.strokeRect(px - pw/2, py - ph/2, pw, ph);
+              x.beginPath(); x.moveTo(px - pw/2, py - ph/2); x.lineTo(px, py); x.lineTo(px + pw/2, py - ph/2); x.stroke();
+            }
+          });
+
+          /* Giant pixel counter 0 -> 183 */
+          const pop = back(seg(t, CUT1 + .14, .38)) * (1 + Math.sin(hit * Math.PI) * .18);
+          at(cx, lcdY + 620, 0, pop, () => {
+            const z = fit(num(DATA.applied), sw - 60, 172, P);
+            for (let e = 3; e >= 0; e--) {
+              const col = inv ? [GB.c3, GB.c2, GB.c1, GB.c1][e] : [GB.c0, GB.c1, GB.c2, GB.c2][e];
+              text(num(nVal), e * 10, e * 10, P(z), col, 'center');
+            }
+          });
+
+          /* Slamming RPG caption banners */
+          const rpgSlam = (label, ry, start, dir, fill, fg) => {
+            const rp = seg(t, start, .34); if (!rp) return;
+            const shift = Math.round((1 - out(rp)) * 860 * dir / 6) * 6;
+            rpgBox(sx + shift, ry, sw, 118, fill);
+            put(label, cx + shift, ry + 76, P, 28, sw - 54, fg, 'center');
+          };
+          rpgSlam(`${pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS')} ${S('ЗА ГОД', 'THIS YEAR')}`, lcdY + 860, CUT1 + .46, -1, GB.c1, GB.c3);
+          rpgSlam(S('И ВОТ ЧТО ТЕБЕ ОТВЕТИЛИ', 'AND HERE IS WHAT CAME BACK'), lcdY + 1015, CUT1 + 1.52, 1, GB.c0, GB.c3);
+          x.restore();
+        };
+
+        /* Act 3A: 8-Bit Kinetic LCD Accordion Bands (4.35 -> 6.55s) */
+        const actBands = () => {
+          const rows = [
+            { c: GB.c3, ink: GB.c0, a: .9 },
+            { c: GB.c1, ink: GB.c3, a: .6 },
+            { c: GB.c2, ink: GB.c0, a: -1 },
+            { c: GB.c0, ink: GB.c3, a: 1.1 },
+            { c: GB.c3, ink: GB.c1, a: .48 },
+            { c: GB.c1, ink: GB.c3, a: .78 },
+          ];
+          const wt = rows.map((q, i) => i === 3
+            ? 3.8 * back(seg(t, CUT2 + q.a, .46))
+            : (q.a < 0 ? 1 : back(seg(t, CUT2 + q.a, .40))) * (1 + .52 * Math.sin(t * 3.4 + i * 1.4)));
+          const sum = wt.reduce((a, b) => a + Math.max(0, b), 0);
+          let y = lcdY;
+          rows.forEach((q, i) => {
+            const h = Math.max(0, wt[i]) / sum * lcdH; if (h < 2) return;
+            x.save(); x.beginPath(); x.rect(SCR.x, y, SCR.w, h + 1); x.clip();
+            x.fillStyle = q.c; x.fillRect(SCR.x, y, SCR.w, h + 1);
+            const s = i === 3 ? String(DATA.year) : 'UNFORTUNATELY';
+            x.font = P(72); x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+            const m = x.measureText(s), up = m.actualBoundingBoxAscent, dn = Math.max(0, m.actualBoundingBoxDescent);
+            const kx = (SCR.w - 48) / m.width, sy = (h * .76) / (up + dn), by = y + h * .12 + up * sy;
+            x.fillStyle = q.ink;
+            [...s].forEach((ch, j) => {
+              x.save();
+              x.translate(SCR.x + 24 + x.measureText(s.slice(0, j)).width * kx, by);
+              x.scale(kx, sy * (1 - (i === 3 ? .06 : .15) * (1 + Math.sin(t * 5.2 + j * .6 + i * 1.5))));
+              x.fillText(ch, 0, 0);
+              x.restore();
+            });
+            x.restore();
+            y += h;
+          });
+        };
+
+        /* Act 3B: Full Career Boy RPG Character Status Sheet slamming cleanly in (6.55 -> 10.5s, settled at 8.8s) */
+        const actFinal = () => {
+          const lt = Math.max(0, t - CUT3);
+          const p = out(seg(lt, 0, .55));
+          const pBox = back(seg(lt, .18, .44));
+          const zeroHit = seg(lt, .72, .32);
+          const shake = zeroHit > 0 && zeroHit < 1 ? Math.round(Math.sin(zeroHit * Math.PI) * 14 / 6) * 6 : 0;
+
+          x.save();
+          x.translate(shake, 0);
+          x.fillStyle = GB.c0; x.fillRect(SCR.x, lcdY, SCR.w, lcdH);
+
+          /* Character portrait + Name / Level box */
+          rpgBox(sx, SCR.y + 92, 224, 224, GB.c1);
+          drawSprite(SPR_HERO, sx + 28, SCR.y + 120, 12);
+
+          rpgBox(sx + 244, SCR.y + 92, sw - 244, 224, GB.c0);
+          put(S('ИГРОК: КАНДИДАТ', 'PLAYER: APPLICANT'), sx + 270, SCR.y + 148, P, 22, sw - 296, GB.c3, 'left');
+          put(`LVL ${DATA.year}`, sx + 270, SCR.y + 196, P, 24, sw - 296, GB.c2, 'left');
+          text(S('HP ОФФЕРОВ:', 'OFFER HP:'), sx + 270, SCR.y + 244, M7(22), GB.c3, 'left');
+          hpBar(sx + 270, SCR.y + 258, sw - 298, 34, DATA.offers > 0 ? 1 : 0.04);
+
+          x.save();
+          at(cx, SCR.y + 522, 0, mix(1.4, 1, cl(pBox)), () => {
+            x.translate(-cx, -(SCR.y + 522));
+            rpgBox(sx, SCR.y + 342, sw, 360, GB.c1);
+            put(`${Math.round(DATA.applied * p)}`, sx + 36, SCR.y + 492, P, 84, 340, GB.c3, 'left');
+            put(pl(DATA.applied, 'ОТКЛИК', 'ОТКЛИКА', 'ОТКЛИКОВ', 'APPLICATION', 'APPLICATIONS'), sx + 36, SCR.y + 545, P, 24, 340, GB.c2, 'left');
+
+            x.fillStyle = GB.c3; x.fillRect(sx + sw/2 - 3, SCR.y + 372, 6, 208);
+
+            put(`${Math.round(DATA.rejected * p)}`, sx + sw/2 + 34, SCR.y + 492, P, 84, 340, GB.c3, 'left');
+            put(pl(DATA.rejected, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS'), sx + sw/2 + 34, SCR.y + 545, P, 24, 340, GB.c2, 'left');
+
+            x.fillStyle = GB.c3; x.fillRect(sx + 24, SCR.y + 580, sw - 48, 4);
+            put(`${S('ОФФЕРОВ', 'OFFERS')}: ${DATA.offers}`, sx + sw/2, SCR.y + 654, P, 36, sw - 64, GB.c3, 'center');
+          });
+          x.restore();
+
+          rpgBox(sx, SCR.y + 728, sw, 420, GB.c0);
+          const stats = [
+            [S('ТИШИНА (GHOST)', 'GHOSTED'), `${DATA.silent}`, DATA.silent / DATA.applied],
+            [S('ЕЩЁ ДУМАЮТ', 'STILL PENDING'), `${DATA.pending}`, DATA.pending / DATA.applied],
+            [S('ИНТЕРВЬЮ', 'INTERVIEWS'), `${DATA.interviews}`, DATA.interviews / DATA.applied],
+            ['LINKEDIN', `${DATA.linkedin?.applied || 0}`, (DATA.linkedin?.applied || 0) / DATA.applied],
+          ];
+          stats.forEach(([k, v, f], i) => {
+            const sp = out(seg(lt, .32 + i * .09, .38));
+            const y = SCR.y + 792 + i * 88;
+            text(k, sx + 30, y, M7(26), GB.c3, 'left');
+            text(v, sx + sw - 30, y, P(24), GB.c3, 'right');
+            hpBar(sx + 30, y + 16, sw - 60, 22, f * sp);
+          });
+
+          rpgBox(sx, SCR.y + 1176, sw, 268, GB.c0);
+          put(`${S('КЛАСС', 'CLASS')}: ${DATA.archetype.join(' ').toUpperCase()}`, sx + 32, SCR.y + 1244, P, 22, sw - 64, GB.c2, 'left');
+          const msg = DATA.offers
+            ? S('КВЕСТ ПРОЙДЕН! ОФФЕР ПОЛУЧЕН!', 'QUEST COMPLETE! OFFER RECEIVED!')
+            : S(`СЕЗОН ПРОДЛЁН НА ${DATA.year + 1}. НАЖМИ → ЧТОБЫ ПРОДОЛЖИТЬ.`, `RENEWED FOR ${DATA.year + 1}. PRESS → TO CONTINUE.`);
+          wrap(msg, sw - 64, M7(28)).forEach((ln, k) => text(ln, sx + 32, SCR.y + 1308 + k * 42, M7(28), GB.c3, 'left'));
+          blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+          x.restore();
+        };
+
+        /* Classic Career Boy RPG Horizontal Venetian-Bars Encounter Wipe */
+        const encounterWipe = (from, nextFn) => {
+          if (t < from) return;
+          if (t > from + .68) { nextFn(); return; }
+          const bars = 12, bh = lcdH / bars;
+          /* Lead dark-olive shutter bars */
+          for (let i = 0; i < bars; i++) {
+            const p = out(seg(t, from + i * .025, .32));
+            const bw = SCR.w * p;
+            x.fillStyle = i % 2 ? GB.c3 : GB.c2;
+            x.fillRect(i % 2 ? SCR.x : SCR.x + SCR.w - bw, lcdY + i * bh, bw + 1, bh + 1);
+          }
+          /* Clip reveal of next act right behind the bars */
+          x.save();
+          x.beginPath();
+          for (let i = 0; i < bars; i++) {
+            const p = out(seg(t, from + .16 + i * .025, .34));
+            if (p <= 0) continue;
+            const bw = SCR.w * p;
+            x.rect(i % 2 ? SCR.x : SCR.x + SCR.w - bw, lcdY + i * bh, bw + 1, bh + 1);
+          }
+          x.clip();
+          nextFn();
+          x.restore();
+        };
+
+        x.save();
+        x.beginPath(); x.rect(SCR.x, lcdY, SCR.w, lcdH); x.clip();
+        if (t < CUT1 + .7) actHello();
+        if (t < CUT2 + .7) encounterWipe(CUT1, actCount);
+        if (t < CUT3 + .7) encounterWipe(CUT2, actBands);
+        encounterWipe(CUT3, actFinal);
+        x.restore();
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 2. TRACK — Classic Career Boy RPG Battle Encounter! */
+    { id: 'track', when: () => DATA.track, bg: GB.shell, stage: '#10140e', dark: false, names: [],
+      label: () => S(`Трек года: ${DATA.track.lines.join(' ')} — ${DATA.track.plays} раз`, `Top track: ${DATA.track.lines.join(' ')} — ${DATA.track.plays} plays`),
+      draw(t) {
+        gbShell(1, S('BATTLE · ТРЕК ГОДА', 'BATTLE · TOP TRACK'), t);
+        const p = out(seg(t, 0, .55));
+
+        rpgBox(sx, SCR.y + 94, 460, 175, GB.c0);
+        put(S('ДИКИЙ HR-БОТ', 'WILD HR BOT'), sx + 26, SCR.y + 148, P, 22, 408, GB.c3, 'left');
+        text(S('LVL 99 · АВТООТВЕТ', 'LVL 99 · AUTO-REPLY'), sx + 26, SCR.y + 188, M7(22), GB.c2, 'left');
+        hpBar(sx + 26, SCR.y + 206, 408, 32, 1);
+
+        const bob = Math.sin(t * 5) * 8;
+        drawSprite(SPR_BOSS, sx + 550, SCR.y + 104 + bob, 18);
+
+        rpgBox(sx, SCR.y + 332, sw, 390, GB.c3);
+        put(S('HR ИСПОЛЬЗОВАЛ АТАКУ:', 'HR BOT USED ATTACK:'), sx + 32, SCR.y + 394, P, 20, sw - 64, GB.c1, 'left');
+        DATA.track.lines.forEach((ln, i) => {
+          const lp = out(seg(t, .08 * i, .45));
+          x.save(); x.globalAlpha = lp;
+          put(ln.toUpperCase(), sx + 32, SCR.y + 478 + i * 74, P, 28, sw - 64, GB.c0, 'left');
+          x.restore();
+        });
+
+        rpgBox(sx + 240, SCR.y + 754, sw - 240, 210, GB.c0);
+        put(S('КАНДИДАТ', 'APPLICANT'), sx + 268, SCR.y + 808, P, 24, sw - 296, GB.c3, 'left');
+        text(`${S('ПОВТОРОВ ЗА ГОД', 'REPEATS THIS YEAR')}: ×${Math.round(DATA.track.plays * p)}`, sx + 268, SCR.y + 852, M7(24), GB.c2, 'left');
+        hpBar(sx + 268, SCR.y + 876, sw - 296, 34, Math.max(0.05, 1 - 0.92 * p));
+        text('HP  1 / 99', sx + sw - 28, SCR.y + 942, M7(22), GB.c3, 'right');
+
+        drawSprite(SPR_HERO, sx + 26, SCR.y + 774, 13);
+
+        rpgBox(sx, SCR.y + 1004, sw, 438, GB.c0);
+        put(S('ЭТО СУПЕР-ЭФФЕКТИВНО!', 'IT’S SUPER EFFECTIVE!'), sx + 32, SCR.y + 1072, P, 22, sw - 64, GB.c3, 'left');
+        if (DATA.track.note) {
+          wrap(DATA.track.note, sw - 64, M7(30)).forEach((ln, k) => text(ln, sx + 32, SCR.y + 1142 + k * 46, M7(30), GB.c2, 'left'));
+        }
+        x.fillStyle = GB.c3; x.fillRect(sx + 24, SCR.y + 1280, sw - 48, 4);
+        put(S('▶ ОТКЛИКНУТЬСЯ ЕЩЁ', '▶ APPLY AGAIN'), sx + 34, SCR.y + 1344, P, 20, 400, GB.c3, 'left');
+        put(S('  ПОПЛАКАТЬ', '  CRY A BIT'), sx + 470, SCR.y + 1344, P, 20, 300, GB.c2, 'left');
+        put(S('  КОФЕ +10 HP', '  COFFEE +10 HP'), sx + 34, SCR.y + 1404, P, 20, 400, GB.c2, 'left');
+        put(S(`  В ${DATA.year + 1}`, `  RUN TO ${DATA.year + 1}`), sx + 470, SCR.y + 1404, P, 20, 300, GB.c2, 'left');
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 3. TRANSLATE — Pokédex / HR Lore Dictionary */
+    { id: 'translate', when: () => DATA.translate?.length, bg: GB.shell, stage: '#10140e', dark: false, names: [],
+      label: () => S('Переводчик с рекрутерского', 'Recruiter translator'),
+      draw(t) {
+        gbShell(2, S('HR-DEX · СЛОВАРЬ', 'HR-DEX · LORE'), t);
+        rpgBox(sx, SCR.y + 92, sw, 140, GB.c1);
+        put(S('ПЕРЕВОДЧИК HR', 'HR TRANSLATOR'), sx + 30, SCR.y + 158, P, 30, sw - 60, GB.c3, 'left');
+        text(S('РАСШИФРОВКА ШАБЛОНОВ ИЗ ПОЧТЫ', 'DECODING EMAIL TEMPLATES'), sx + 30, SCR.y + 206, M7(24), GB.c2, 'left');
+
+        DATA.translate.forEach(([orig, mean, count], i) => {
+          const p = out(seg(t, .1 + i * .16, .45));
+          const y = SCR.y + 264 + i * 384;
+          x.save(); x.globalAlpha = p;
+          rpgBox(sx, y, sw, 352, GB.c0);
+          x.fillStyle = GB.c3; x.fillRect(sx + 18, y + 18, sw - 36, 54);
+          put(`${S('ЗАПИСЬ', 'ENTRY')} #0${i + 1}`, sx + 34, y + 54, P, 20, 260, GB.c0, 'left');
+          put(`${S('ВСТРЕТИЛОСЬ', 'SEEN')}: ${count}×`, sx + sw - 34, y + 54, P, 20, 360, GB.c1, 'right');
+
+          text(S('ПИСЬМО:', 'EMAIL:'), sx + 34, y + 118, M7(22), GB.c2, 'left');
+          wrap(S(`«${orig}»`, `“${orig}”`), sw - 68, M7(32)).forEach((ln, k) => text(ln, sx + 34, y + 162 + k * 42, M7(32), GB.c3, 'left'));
+
+          x.fillStyle = GB.c2; x.fillRect(sx + 34, y + 230, sw - 68, 4);
+          text(S('РЕАЛЬНЫЙ СМЫСЛ:', 'REAL MEANING:'), sx + 34, y + 266, M7(22), GB.c2, 'left');
+          put(`▶ ${mean}`, sx + 34, y + 314, M7, 30, sw - 68, GB.c3, 'left');
+          x.restore();
+        });
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 4. ARTIST (TOP COMPANIES) — High-Score Boss Leaderboard */
+    { id: 'artist', when: () => DATA.top?.length, bg: GB.shell, stage: '#10140e', dark: false,
+      names: (DATA.top ?? []).map(([id]) => id),
+      label: () => S('Топ компаний по отказам', 'Top rejecting companies'),
+      draw(t) {
+        gbShell(3, S('HI-SCORE · БОССЫ', 'HI-SCORE · BOSSES'), t);
+        const [firstId, firstN] = DATA.top[0];
+        const maxN = Math.max(...DATA.top.map(r => r[1]), 1);
+
+        rpgBox(sx, SCR.y + 92, sw, 340, GB.c3);
+        put(S('★ БОСС ГОДА · RANK 01', '★ FINAL BOSS · RANK 01'), sx + 30, SCR.y + 148, P, 20, sw - 60, GB.c1, 'left');
+        drawCompany(firstId, sx + 30, SCR.y + 248, 56, sw - 220, P, GB.c0);
+        put(`${firstN}×`, sx + sw - 30, SCR.y + 248, P, 56, 170, GB.c1, 'right');
+        if (DATA.topNote) {
+          wrap(DATA.topNote, sw - 60, M7(26)).forEach((ln, k) => text(ln, sx + 30, SCR.y + 322 + k * 38, M7(26), GB.c0, 'left'));
+        }
+
+        DATA.top.slice(1).forEach(([id, n], idx) => {
+          const y = SCR.y + 462 + idx * 238;
+          const p = out(seg(t, .1 + idx * .12, .45));
+          x.save(); x.globalAlpha = p;
+          rpgBox(sx, y, sw, 208, idx % 2 === 0 ? GB.c0 : GB.c1);
+          put(`0${idx + 2}.`, sx + 28, y + 84, P, 28, 92, GB.c2, 'left');
+          drawCompany(id, sx + 128, y + 86, 34, 460, P, GB.c3);
+          put(`${n}×`, sx + sw - 30, y + 86, P, 34, 150, GB.c3, 'right');
+          hpBar(sx + 28, y + 124, sw - 56, 36, (n / maxN) * p);
+          text(`${n} ${pl(n, 'ОТКАЗ', 'ОТКАЗА', 'ОТКАЗОВ', 'REJECTION', 'REJECTIONS')} · ${S('ТАП ПО ИМЕНИ СКРЫВАЕТ', 'TAP NAME TO HIDE')}`, sx + 28, y + 188, M7(19), GB.c2, 'left');
+          x.restore();
+        });
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 5. GHOST — Lavender Town Pixel Ghost */
+    { id: 'ghost', when: () => DATA.silent, bg: GB.shell, stage: '#10140e', dark: false, names: [],
+      label: () => S(`Тишина: ${DATA.silent} из ${DATA.applied} (${pctSilent}%)`, `Ghosted: ${DATA.silent} of ${DATA.applied} (${pctSilent}%)`),
+      draw(t) {
+        gbShell(4, S('GHOST TOWER · ТИШИНА', 'GHOST TOWER · SILENCE'), t);
+        const p = out(seg(t, 0, .65));
+
+        rpgBox(sx, SCR.y + 92, sw, 470, GB.c1);
+        const floatY = Math.sin(t * 3.5) * 14;
+        drawSprite(SPR_GHOST, sx + sw/2 - 132, SCR.y + 150 + floatY, 22);
+        put(S('ПРИЗРАК РЕКРУТЕРА', 'RECRUITER GHOST'), sx + sw/2, SCR.y + 520, P, 24, sw - 60, GB.c3, 'center');
+
+        rpgBox(sx, SCR.y + 594, sw, 330, GB.c3);
+        put(`${Math.round(pctSilent * p)}%`, sx + sw/2, SCR.y + 770, P, 108, sw - 80, GB.c0, 'center');
+        put(S(`${DATA.silent} ИЗ ${DATA.applied} БЕЗ ОТВЕТА`, `${DATA.silent} OF ${DATA.applied} NO REPLY`), sx + sw/2, SCR.y + 855, P, 24, sw - 64, GB.c1, 'center');
+        hpBar(sx + 40, SCR.y + 876, sw - 80, 28, (DATA.silent / DATA.applied) * p, true);
+
+        rpgBox(sx, SCR.y + 956, sw, 488, GB.c0);
+        put(S('СООБЩЕНИЕ В ПУСТОТУ:', 'MESSAGE INTO THE VOID:'), sx + 32, SCR.y + 1022, P, 22, sw - 64, GB.c2, 'left');
+        if (DATA.ghostNote) {
+          wrap(DATA.ghostNote, sw - 64, M7(36)).forEach((ln, k) => text(ln, sx + 32, SCR.y + 1106 + k * 52, M7(36), GB.c3, 'left'));
+        }
+        x.fillStyle = GB.c3; x.fillRect(sx + 32, SCR.y + 1280, sw - 64, 4);
+        wrap(S('«МЫ ОБЯЗАТЕЛЬНО ВЕРНЁМСЯ С ОБРАТНОЙ СВЯЗЬЮ...»', '“WE WILL DEFINITELY GET BACK TO YOU SOON...”'), sw - 64, M7(26)).forEach((ln, k) => text(ln, sx + 32, SCR.y + 1336 + k * 38, M7(26), GB.c2, 'left'));
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 6. NOREPLY — Pixel Inbox Cartridge */
+    { id: 'noreply', when: () => DATA.noreply, bg: GB.shell, stage: '#10140e', dark: false, names: [],
+      label: () => S(`Писем от no-reply: ${DATA.noreply}`, `Emails from no-reply: ${DATA.noreply}`),
+      draw(t) {
+        gbShell(5, 'INBOX · NO-REPLY@', t);
+        const p = out(seg(t, .08, .55));
+
+        rpgBox(sx, SCR.y + 92, sw, 380, GB.c1);
+        drawSprite(SPR_MAIL, sx + sw/2 - 140, SCR.y + 145, 20);
+        put('NO-REPLY@', sx + sw/2, SCR.y + 422, P, 40, sw - 64, GB.c3, 'center');
+
+        rpgBox(sx, SCR.y + 502, sw, 360, GB.c3);
+        put(num(Math.round(DATA.noreply * p)), sx + sw/2, SCR.y + 695, P, 120, sw - 80, GB.c0, 'center');
+        put(S('ПИСЕМ ОТ РОБОТА ЗА ГОД', 'AUTOMATED BOT EMAILS'), sx + sw/2, SCR.y + 792, P, 22, sw - 60, GB.c1, 'center');
+
+        const half = (sw - 24) / 2;
+        rpgBox(sx, SCR.y + 894, half, 270, GB.c0);
+        put(S('ПРИСЛАЛ:', 'BOT SENT:'), sx + 26, SCR.y + 956, P, 20, half - 52, GB.c2, 'left');
+        put(num(DATA.noreply), sx + half/2, SCR.y + 1084, P, 62, half - 40, GB.c3, 'center');
+
+        rpgBox(sx + half + 24, SCR.y + 894, half, 270, GB.c0);
+        put(S('ОТВЕТИТЬ:', 'REPLIES:'), sx + half + 50, SCR.y + 956, P, 20, half - 52, GB.c2, 'left');
+        put('0', sx + half + 24 + half/2, SCR.y + 1084, P, 62, half - 40, GB.c3, 'center');
+
+        rpgBox(sx, SCR.y + 1196, sw, 248, GB.c1);
+        put(S('ОШИБКА 403:', 'ERROR 403:'), sx + 32, SCR.y + 1260, P, 22, sw - 64, GB.c3, 'left');
+        wrap(S('ЭТОТ ПОЧТОВЫЙ ЯЩИК НЕ ПРИНИМАЕТ ОТВЕТЫ. ИДЕАЛЬНЫЕ ОТНОШЕНИЯ.', 'THIS MAILBOX DOES NOT ACCEPT REPLIES. IDEAL RELATIONSHIP.'), sw - 64, M7(28)).forEach((ln, k) => text(ln, sx + 32, SCR.y + 1322 + k * 42, M7(28), GB.c3, 'left'));
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 7. LINKEDIN — Link Cable Menu */
+    { id: 'linkedin', when: () => DATA.linkedin, bg: GB.shell, stage: '#10140e', dark: false, names: [],
+      label: () => S(`LinkedIn: ${DATA.linkedin.applied} откликов, ${DATA.linkedin.outreach} рекрутеров`, `LinkedIn: ${DATA.linkedin.applied} applied, ${DATA.linkedin.outreach} recruiters`),
+      draw(t) {
+        const l = DATA.linkedin;
+        gbShell(6, 'LINK CABLE · LINKEDIN', t);
+
+        rpgBox(sx, SCR.y + 92, sw, 220, GB.c3);
+        drawSprite(SPR_LINK, sx + 30, SCR.y + 130, 14);
+        put('LINKEDIN', sx + 228, SCR.y + 188, P, 44, sw - 260, GB.c0, 'left');
+        put(l.quote || S('«Созвон на 15 минут?»', '“Quick 15-min chat?”'), sx + 228, SCR.y + 258, M7, 28, sw - 260, GB.c1, 'left');
+
+        const half = (sw - 24) / 2;
+        const cells = [
+          [0, 0, S('ОТКЛИКОВ', 'APPLIED'), l.applied, `EASY APPLY: ${l.easyApply}`],
+          [1, 0, S('РЕКРУТЕРЫ', 'RECRUITERS'), l.outreach, `INMAIL: ${l.inmails}`],
+          [0, 1, S('ТИШИНА', 'GHOSTED'), l.ghosted, S('В ПЕРЕПИСКЕ', 'IN DMS')],
+          [1, 1, S('ДУБЛЕЙ', 'MERGED'), l.deduped || 0, S('УБРАНО ИЗ ПОЧТЫ', 'EMAIL DUPES')],
+        ];
+        cells.forEach(([col, row, cap, val, sub], idx) => {
+          const p = out(seg(t, idx * .1, .45));
+          const cx = sx + col * (half + 24), cy = SCR.y + 344 + row * 356;
+          x.save(); x.globalAlpha = p;
+          rpgBox(cx, cy, half, 326, idx === 2 ? GB.c1 : GB.c0);
+          put(cap, cx + 24, cy + 64, P, 22, half - 48, GB.c2, 'left');
+          put(num(val), cx + half/2, cy + 206, P, 82, half - 48, GB.c3, 'center');
+          put(sub, cx + 24, cy + 286, M7, 22, half - 48, GB.c2, 'left');
+          x.restore();
+        });
+
+        rpgBox(sx, SCR.y + 1072, sw, 372, GB.c0);
+        put(S('ЛОГ СОЕДИНЕНИЯ:', 'CONNECTION LOG:'), sx + 32, SCR.y + 1140, P, 22, sw - 64, GB.c2, 'left');
+        if (l.note) {
+          wrap(l.note, sw - 64, M7(32)).forEach((ln, k) => text(ln, sx + 32, SCR.y + 1214 + k * 48, M7(32), GB.c3, 'left'));
+        }
+        text(`${S('СТАТУС', 'STATUS')}: OPEN TO WORK [ON]`, sx + 32, SCR.y + 1404, M7(22), GB.c2, 'left');
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 8. SERIES — Main Quest Log */
+    { id: 'series', when: () => DATA.series, bg: GB.shell, stage: '#10140e', dark: false,
+      names: DATA.series ? [DATA.series.id] : [],
+      label: () => S(`Сериал года: ${DATA.series.days} дней`, `Series of the year: ${DATA.series.days} days`),
+      draw(t) {
+        const s = DATA.series;
+        gbShell(7, S('QUEST LOG · СЕРИАЛ', 'QUEST LOG · SERIES'), t);
+
+        rpgBox(sx, SCR.y + 92, sw, 250, GB.c3);
+        put(S('САМЫЙ ДОЛГИЙ КВЕСТ:', 'LONGEST MAIN QUEST:'), sx + 30, SCR.y + 148, P, 20, sw - 60, GB.c1, 'left');
+        drawCompany(s.id, sx + 30, SCR.y + 240, 48, sw - 60, P, GB.c0);
+        put(`${s.days} ${pl(s.days, 'ДЕНЬ', 'ДНЯ', 'ДНЕЙ', 'DAY', 'DAYS')} · ${s.episodes.length} ${pl(s.episodes.length, 'ЭТАП', 'ЭТАПА', 'ЭТАПОВ', 'STAGE', 'STAGES')}`, sx + 30, SCR.y + 304, M7, 26, sw - 60, GB.c1, 'left');
+
+        s.episodes.forEach(([ep, dt], i) => {
+          const y = SCR.y + 372 + i * 246;
+          const p = out(seg(t, .1 + i * .15, .45));
+          x.save(); x.globalAlpha = p;
+          rpgBox(sx, y, sw, 218, i === s.episodes.length - 1 ? GB.c1 : GB.c0);
+          put(`[✓] ${S('ЭТАП', 'STAGE')} 0${i + 1}`, sx + 28, y + 58, P, 20, 280, GB.c2, 'left');
+          put(dt.toUpperCase(), sx + sw - 28, y + 58, M7, 24, 380, GB.c3, 'right');
+          wrap(ep, sw - 60, M7(30)).forEach((ln, k) => text(ln, sx + 28, y + 118 + k * 42, M7(30), GB.c3, 'left'));
+          x.restore();
+        });
+
+        rpgBox(sx, SCR.y + 1120, sw, 324, GB.c0);
+        put(S('ИТОГ КВЕСТА:', 'QUEST OUTCOME:'), sx + 30, SCR.y + 1180, P, 20, sw - 60, GB.c2, 'left');
+        wrap(s.review.join(' '), sw - 60, M7(28)).forEach((ln, k) => text(ln, sx + 30, SCR.y + 1242 + k * 40, M7(28), GB.c3, 'left'));
+        if (s.finale) {
+          put(`▶ ${s.finale.toUpperCase()}`, sx + 30, SCR.y + 1404, M7, 24, sw - 90, GB.c3, 'left');
+        }
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 9. BINGO — 3×3 Achievements Matrix */
+    { id: 'bingo', when: () => DATA.bingo, bg: GB.shell, stage: '#10140e', dark: false, names: [],
+      label: () => S('Бинго отказов', 'Rejection bingo'),
+      draw(t) {
+        gbShell(8, S('TROPHIES · БИНГО', 'TROPHIES · BINGO'), t);
+        const hitsCount = DATA.bingo.filter(c => c[1]).length;
+
+        rpgBox(sx, SCR.y + 92, sw, 118, GB.c1);
+        put(`${S('ДОСТИЖЕНИЯ', 'ACHIEVEMENTS')} ${DATA.year}`, sx + 28, SCR.y + 168, P, 28, sw - 56, GB.c3, 'left');
+
+        const cell = (sw - 24) / 3;
+        DATA.bingo.slice(0, 9).forEach(([txt, on], i) => {
+          const cx = sx + (i % 3) * (cell + 12), cy = SCR.y + 236 + Math.floor(i / 3) * (cell + 12);
+          const p = out(seg(t, i * .06, .35));
+          x.save(); x.globalAlpha = p;
+          x.fillStyle = on ? GB.c3 : GB.c0;
+          x.fillRect(cx, cy, cell, cell);
+          x.strokeStyle = GB.c3; x.lineWidth = 5; x.strokeRect(cx, cy, cell, cell);
+          put(on ? '[★]' : '[ ]', cx + 14, cy + 40, P, 18, 90, on ? GB.c1 : GB.c2, 'left');
+          text(`0${i + 1}`, cx + cell - 14, cy + 38, M7(18), on ? GB.c1 : GB.c2, 'right');
+          const lines = wrap(txt, cell - 26, M7(22));
+          lines.forEach((ln, k) => text(ln, cx + 14, cy + cell/2 - (lines.length - 1) * 14 + k * 28 + 18, M7(22), on ? GB.c0 : GB.c2, 'left'));
+          x.restore();
+        });
+
+        rpgBox(sx, SCR.y + 1094, sw, 350, GB.c0);
+        put(`${S('ОТКРЫТО', 'UNLOCKED')}: ${hitsCount}/${DATA.bingo.length}`, sx + 32, SCR.y + 1172, P, 34, sw - 64, GB.c3, 'left');
+        hpBar(sx + 32, SCR.y + 1206, sw - 64, 42, hitsCount / DATA.bingo.length);
+        put(S('БИНГО СОБРАНО!', 'BINGO UNLOCKED!'), sx + 32, SCR.y + 1318, P, 24, sw - 64, GB.c2, 'left');
+        text(S('НЕ ХВАТИЛО ТОЛЬКО ОФФЕРА В ТОТ ЖЕ ДЕНЬ.', 'ONLY MISSING THE SAME-DAY OFFER.'), sx + 32, SCR.y + 1378, M7(24), GB.c3, 'left');
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t);
+
+        lcdGrid(x);
+      }
+    },
+
+    /* 10. RECEIPT — Save File / New Game+ */
+    { id: 'receipt', bg: GB.shell, stage: '#10140e', dark: false,
+      names: waitsList.map(w => w[2].id),
+      label: () => S(`Итог года: ${DATA.applied} откликов, ${DATA.offers} офферов`, `Year summary: ${DATA.applied} applied, ${DATA.offers} offers`),
+      draw(t) {
+        gbShell(9, S('SAVE FILE · ИТОГ', 'SAVE FILE · SUMMARY'), t);
+
+        rpgBox(sx, SCR.y + 92, sw, 456, GB.c0);
+        put(`${S('СОХРАНЕНИЕ', 'SAVE DATA')} · ${DATA.year}`, sx + 28, SCR.y + 150, P, 24, sw - 56, GB.c2, 'left');
+        x.fillStyle = GB.c3; x.fillRect(sx + 24, SCR.y + 172, sw - 48, 4);
+
+        const rows = [
+          [S('ОТКЛИКОВ', 'APPLIED'), num(DATA.applied)],
+          [S('ОТКАЗОВ', 'REJECTED'), num(DATA.rejected)],
+          [S('ТИШИНА', 'GHOSTED'), num(DATA.silent)],
+          [S('ЕЩЁ ДУМАЮТ', 'STILL PENDING'), num(DATA.pending)],
+          [S('ИНТЕРВЬЮ', 'INTERVIEWS'), num(DATA.interviews)],
+          [S('ЧЕРЕЗ LINKEDIN', 'VIA LINKEDIN'), num(DATA.linkedin?.applied || 0)],
+        ];
+        rows.forEach(([k, v], i) => {
+          const y = SCR.y + 224 + i * 52;
+          text(k, sx + 28, y, M7(26), GB.c3, 'left');
+          text('.'.repeat(12), sx + sw - 180, y, M5(24), GB.c2, 'right');
+          text(v, sx + sw - 28, y, P(24), GB.c3, 'right');
+        });
+
+        waitsList.forEach(([key, label, f], i) => {
+          const y = SCR.y + 574 + i * 194;
+          rpgBox(sx, y, sw, 170, GB.c1);
+          text(label.toUpperCase(), sx + 26, y + 54, M7(24), GB.c2, 'left');
+          put(f.value.toUpperCase(), sx + sw - 26, y + 56, P, 22, 320, GB.c3, 'right');
+          drawCompany(f.id, sx + 26, y + 120, 26, 360, P, GB.c3);
+          put(f.note, sx + sw - 26, y + 120, M7, 20, 380, GB.c2, 'right');
+        });
+
+        rpgBox(sx, SCR.y + 984, sw, 460, GB.c3);
+        put(`${S('ОФФЕРОВ', 'OFFERS')}: ${DATA.offers}`, sx + sw/2, SCR.y + 1110, P, 48, sw - 64, GB.c0, 'center');
+        put(DATA.offers ? S('ПОБЕДА!', 'VICTORY!') : `${S('НОВАЯ ИГРА+', 'NEW GAME+')} ${DATA.year + 1}`, sx + sw/2, SCR.y + 1188, P, 24, sw - 64, GB.c1, 'center');
+
+        x.fillStyle = GB.c0; x.fillRect(sx + 36, SCR.y + 1236, sw - 72, 110);
+        text(S('ТВОЙ АРХЕТИП:', 'YOUR ARCHETYPE:'), sx + 58, SCR.y + 1278, M7(20), GB.c2, 'left');
+        put(DATA.archetype.join(' ').toUpperCase(), sx + 58, SCR.y + 1324, P, 24, sw - 116, GB.c3, 'left');
+
+        put(S('▶ ПРОДОЛЖИТЬ   СОХРАНИТЬ', '▶ CONTINUE     SAVE'), sx + 40, SCR.y + 1412, P, 20, sw - 100, GB.c1, 'left');
+        blinkArrow(sx + sw - 30, SCR.y + 1418, t, GB.c1);
+
+        lcdGrid(x);
+      }
+    },
+  ].filter(c => !c.when || c.when());
+}
+
+return {
+  id: 'careerboy',
+  nameRu: 'Career Boy 89',
+  nameEn: 'Career Boy 89',
+  stageDefault: STYLE_META.stageDefault,
+  settled: 2.4,
+  len: 8.5,
+  fontSpecs: STYLE_META.fontSpecs,
+  buildCards,
+};
+})()
+];
+
+const THEME_MAP = Object.fromEntries(THEME_LIST.map(th => [th.id, th]));
+let themeIdx = THEME_MAP[INITIAL_THEME]
+  ? THEME_LIST.findIndex(th => th.id === INITIAL_THEME)
+  : Math.floor(Math.random() * THEME_LIST.length);
+let activeTheme = THEME_LIST[themeIdx];
+cards = activeTheme.buildCards();
+
+const endOf = i => cards[i]?.end ?? activeTheme.settled ?? SETTLED;
+const lenOf = i => cards[i]?.len ?? activeTheme.len ?? LEN;
+
+function paint(ctx, i, t, frozen) {
+  if (!cards[i]) return [];
+  const keep = [x, still, mirror, hits, fx];
+  x = ctx; still = frozen; mirror = RTL && !cards[i].ltr; hits = []; fx = [];
+  if ('lang' in ctx) ctx.lang = T.lang;
+  ctx.direction = RTL ? 'rtl' : 'ltr';
+  const k = ctx.canvas.width / W;
+  x.setTransform(mirror ? -k : k, 0, 0, k, mirror ? ctx.canvas.width : 0, 0);
+  x.globalAlpha = 1;
+  x.fillStyle = cards[i].bg;
+  x.fillRect(0, 0, W, H);
+  cards[i].draw(t);
+  fx.forEach(f => f());
+  const zones = hits;
+  [x, still, mirror, hits, fx] = keep;
+  return zones;
+}
+
+/* ---------- navigation & live theme switching ---------- */
+document.documentElement.lang = T.lang;
+document.documentElement.dir = RTL ? 'rtl' : 'ltr';
+document.title = `Unfortunately, ${DATA.year}`;
+document.querySelectorAll('[data-t]').forEach(e => { if (T.ui[e.dataset.t]) e.textContent = T.ui[e.dataset.t]; });
+document.querySelectorAll('[data-l]').forEach(e => { if (T.ui[e.dataset.l]) e.setAttribute('aria-label', T.ui[e.dataset.l]); });
+
+const main = $('main'), mc = main.getContext('2d'), sides = [$('prev'), $('next')];
+let cur = 0, t0 = 0, age = 0, playing = !calm.matches, held = false, zones = [], last = performance.now(), msgT;
+let fills = [];
+
+function rebuildBars() {
+  $('bars').innerHTML = cards.map(() => '<i><b></b></i>').join('');
+  fills = [...document.querySelectorAll('#bars b')];
+}
+rebuildBars();
+
+function themeName(th) { return EN ? th.nameEn : th.nameRu; }
+
+function neighbours() {
+  sides.forEach((s, j) => {
+    const i = cur + (j ? 1 : -1);
+    s.hidden = !cards[i];
+    if (cards[i]) paint(s.firstElementChild.getContext('2d'), i, endOf(i), true);
+  });
+}
+
+function go(i) {
+  if (!cards[i]) return;
+  cur = i; t0 = now; age = 0;
+  document.body.style.setProperty('--stage', cards[i].stage || activeTheme.stageDefault);
+  sync(); neighbours();
+}
+
+function play(v) {
+  playing = v;
+  $('play').setAttribute('aria-label', v ? T.ui.pause : T.ui.play);
+  $('play').innerHTML = `<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="${v ? 'M4 2h4v16H4zM12 2h4v16h-4z' : 'M5 2l13 8-13 8z'}"/></svg>`;
+}
+
+function say(s) { $('msg').textContent = s; clearTimeout(msgT); msgT = setTimeout(sync, 2800); }
+
+function sync() {
+  const ids = cards[cur]?.names || [];
+  const allIds = Object.keys(hid);
+  const all = allIds.length ? Math.min(2, level(allIds)) : 0;
+  const here = ids.length ? level(ids) : 0;
+  $('anon').dataset.lv = all;
+  $('anon').querySelector('span').textContent = [T.ui.hide, T.ui.hideAll, T.ui.show][all];
+  $('style').querySelector('span').textContent = themeName(activeTheme);
+  $('msg').textContent = here ? [T.ui.partly, T.ui.full][here - 1] : DATA.demo ? T.ui.demo : ids.length ? T.ui.real : '\u00a0';
+  if (cards[cur]?.label) main.setAttribute('aria-label', cards[cur].label());
+}
+
+function setTheme(idOrIdx, announce = true) {
+  const idx = typeof idOrIdx === 'number'
+    ? ((idOrIdx % THEME_LIST.length) + THEME_LIST.length) % THEME_LIST.length
+    : THEME_LIST.findIndex(th => th.id === idOrIdx);
+  if (idx < 0) return;
+  const keepCardId = cards[cur]?.id;
+  themeIdx = idx;
+  activeTheme = THEME_LIST[themeIdx];
+  cards = activeTheme.buildCards();
+  const nextCur = keepCardId ? cards.findIndex(c => c.id === keepCardId) : cur;
+  cur = cl(nextCur >= 0 ? nextCur : cur, 0, cards.length - 1);
+  rebuildBars();
+  document.body.style.setProperty('--stage', cards[cur].stage || activeTheme.stageDefault);
+  sync();
+  neighbours();
+  zones = paint(mc, cur, calm.matches ? endOf(cur) : (cur === 0 ? Math.min(now - t0, endOf(0)) : endOf(cur)), false);
+  if (announce) say(`${T.ui.style || S('Стиль', 'Style')}: ${themeName(activeTheme)}`);
+}
+
+function setHid(ids, lv) {
+  ids.filter(k => lv ? hid[k].lv < lv : hid[k].lv).forEach((k, i) => hid[k] = { lv, from: hid[k].lv, t: now + i * .13 });
+  sync(); neighbours();
+}
+
+function frame(ms) {
+  const dt = Math.min(.1, (ms - last) / 1000); last = ms; now += dt;
+  if (playing && !held && !$('ask').open) {
+    age += dt;
+    if (age >= lenOf(cur)) {
+      if (cards[cur + 1]) go(cur + 1);
+      else { age = lenOf(cur); play(false); }
+    }
+  }
+  fills.forEach((f, i) => f.style.transform = `scaleX(${i < cur ? 1 : i > cur ? 0 : cl(age / lenOf(cur))})`);
+  zones = paint(mc, cur, calm.matches ? endOf(cur) : now - t0, false);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- PNG export ---------- */
+async function share() {
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  cv.lang = T.lang; cv.style.cssText = 'position:fixed;left:-9999px;top:0;width:10px;height:18px';
+  document.body.append(cv);
+  paint(cv.getContext('2d'), cur, endOf(cur), true);
+  cv.remove();
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const name = `unfortunately-${DATA.year}-${activeTheme.id}-${cur + 1}-${cards[cur].id}.png`;
+  const file = new File([blob], name, { type: 'image/png' });
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  say(T.ui.saved);
+}
+
+/* ---------- controls ---------- */
+let downAt = 0;
+main.addEventListener('pointerdown', () => { held = true; downAt = performance.now(); });
+addEventListener('pointerup', () => held = false);
+addEventListener('pointercancel', () => held = false);
+main.addEventListener('click', e => {
+  if (performance.now() - downAt > 350) return;
+  const b = main.getBoundingClientRect();
+  const l = (e.clientX - b.left) / b.width * W;
+  const a = RTL ? W - l : l;
+  const y = (e.clientY - b.top) / b.height * H;
+  const z = zones.find(z => a > z.a - 10 && a < z.a + z.w + 10 && y > z.b - 8 && y < z.b + z.h + 8);
+  if (z) { play(false); setHid([z.id], (hid[z.id].lv + 1) % 3); }
+  else go(cur + (a < W * .33 ? -1 : 1));
+});
+sides.forEach((s, j) => s.addEventListener('click', () => go(cur + (j ? 1 : -1))));
+$('play').addEventListener('click', () => { if (!playing && age >= lenOf(cur)) go(0); play(!playing); });
+$('anon').addEventListener('click', () => {
+  play(false);
+  const lv = (+$('anon').dataset.lv + 1) % 3;
+  const first = cards[cur].names || [];
+  setHid([...first, ...Object.keys(hid).filter(k => !first.includes(k))], lv);
+  if (!first.length) say(lv ? T.ui.hidden : T.ui.shown);
+});
+$('style').addEventListener('click', () => setTheme(themeIdx + 1, true));
+$('share').addEventListener('click', () => {
+  play(false);
+  const names = cards[cur].names || [];
+  if (names.length && level(names) === 0) $('ask').showModal();
+  else share();
+});
+[['askhide', 1], ['askall', 2]].forEach(([b, lv]) => $(b).addEventListener('click', () => { $('ask').close(); setHid(Object.keys(hid), lv); share(); }));
+$('askshow').addEventListener('click', () => { $('ask').close(); share(); });
+$('ask').addEventListener('click', e => { if (e.target === $('ask')) $('ask').close(); });
+addEventListener('keydown', e => {
+  if ($('ask').open) return;
+  if (e.key === 'ArrowRight') go(cur + (RTL ? -1 : 1));
+  else if (e.key === 'ArrowLeft') go(cur + (RTL ? 1 : -1));
+  else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); $('play').click(); }
+  else if ((e.key === 't' || e.key === 'T') && e.target === document.body) setTheme(themeIdx + 1, true);
+});
+
+/* Debug / automated verification hook */
+window.__STORY = {
+  go(i, t = null) { cur = cl(i, 0, cards.length - 1); play(false); const useT = t ?? endOf(cur); t0 = now - useT; age = useT; document.body.style.setProperty('--stage', cards[cur].stage || activeTheme.stageDefault); sync(); neighbours(); zones = paint(mc, cur, useT, false); },
+  count: () => cards.length,
+  themes: () => THEME_LIST.map(th => th.id),
+  getTheme: () => activeTheme.id,
+  setTheme: id => setTheme(id, false),
+  setPrivacy(lv) { Object.keys(hid).forEach(k => hid[k] = { lv, from: lv, t: -99 }); sync(); neighbours(); zones = paint(mc, cur, now - t0, false); },
+};
+
+/* Load fonts across all 4 themes + optional Noto fallback */
+const glyphs = [...new Set(JSON.stringify([T, DATA]) + '0123456789×%')].join('');
+const css = extra && new Promise(r => { const l = document.createElement('link'); l.rel = 'stylesheet'; l.onload = l.onerror = r; l.href = `https://fonts.googleapis.com/css2?family=${extra.replaceAll(' ', '+')}:wght@400;500;700;900&display=swap`; document.head.append(l); });
+const allFontSpecs = [...new Set(THEME_LIST.flatMap(th => th.fontSpecs || []))];
+const fonts = Promise.resolve(css).then(() => Promise.all(allFontSpecs.map(s => document.fonts.load(s, glyphs)))).then(() => neighbours());
+Promise.race([fonts, new Promise(r => setTimeout(r, 2500))])
+  .catch(() => {}).then(() => { play(playing); go(0); last = performance.now(); requestAnimationFrame(frame); });
+document.fonts.ready.then(() => neighbours());
+}
+</script>
+</body>
+</html>

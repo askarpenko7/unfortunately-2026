@@ -1,0 +1,19 @@
+# Письма и всё, что из них получено: только локально, никогда в репозиторий
+*.mbox
+*.mbox/
+*.eml
+*.emlx
+mail/
+mailbox/
+private/
+*.private.*
+
+# Система и инструменты
+.DS_Store
+.claude/settings.local.json
+.venv/
+venv/
+node_modules/
+__pycache__/
+dist/
+.claude/

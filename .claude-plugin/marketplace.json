@@ -1,0 +1,12 @@
+{
+  "name": "unfortunately",
+  "description": "Your year of job rejections as a funny set of shareable stories",
+  "owner": { "name": "unfortunately" },
+  "plugins": [
+    {
+      "name": "unfortunately",
+      "source": "./",
+      "description": "Your year of job rejections as a funny set of shareable stories, made from your own email"
+    }
+  ]
+}

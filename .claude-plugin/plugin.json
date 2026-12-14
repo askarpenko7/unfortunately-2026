@@ -1,0 +1,8 @@
+{
+  "name": "unfortunately",
+  "displayName": "Unfortunately",
+  "version": "1.0.0",
+  "description": "Your year of job rejections as a funny set of shareable stories, made from your own email and optional LinkedIn",
+  "license": "MIT",
+  "keywords": ["job-search", "rejections", "year-in-review", "stories", "gmail", "linkedin"]
+}
